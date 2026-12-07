@@ -43,3 +43,10 @@ and then reviewed by a human before it is committed.
 12. Eval question wording must NOT appear verbatim in any doc. Unanswerable items are
     3 questions about entities in the corpus whose answer is NOT in any doc:
     `{"question", "why_unanswerable"}`.
+
+## Review status
+
+v0 (60 docs, 5 topics, 56 eval items): drafted by Claude Sonnet 5.5, then reviewed and
+approved in full by Sourav Dhar on 2026-12-08 using `scripts/build_review.py`.
+Automatic checks at review time: 0 unverified numbers, 0 eval-leakage, 18 docs flagged
+for real-person/allegation language (all read by the reviewer).
