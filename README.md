@@ -1,161 +1,117 @@
+<img src="assets/banner.svg" alt="MEMo — Memory as a Model. The corpus moves into a small model's weights, and the frozen executive simply learns to ask better questions." width="100%"/>
+
 <div align="center">
 
-<img src="assets/banner.svg" alt="MEMo — Memory as a Model" width="100%"/>
+[![Paper](https://img.shields.io/badge/the_paper-arXiv_2605.15156-1c1a17?style=flat-square&labelColor=f6f1e7&color=c73e1d)](https://arxiv.org/abs/2605.15156)
+[![Compute](https://img.shields.io/badge/compute-Modal,_~%2460-1c1a17?style=flat-square&labelColor=f6f1e7&color=1c1a17)](https://modal.com)
+[![License](https://img.shields.io/badge/license-MIT-1c1a17?style=flat-square&labelColor=f6f1e7&color=1c1a17)](LICENSE)
+[![Status](https://img.shields.io/badge/issue_no.-001_·_scaffolding-1c1a17?style=flat-square&labelColor=f6f1e7&color=1c1a17)](#iv--the-roadmap)
 
-# MEMo — Memory as a Model
-
-**A from-scratch reproduction of [arXiv 2605.15156](https://arxiv.org/abs/2605.15156) on a $60 Modal budget.**
-*Knowledge lives in a tiny model's weights. The big LLM never retrains — it just asks good questions.*
-
-[![Paper](https://img.shields.io/badge/paper-arXiv%202605.15156-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.15156)
-[![Compute](https://img.shields.io/badge/compute-Modal%20~%2460-7c3aed?logo=modal&logoColor=white)](https://modal.com)
-[![Python](https://img.shields.io/badge/python-3.12-3776ab?logo=python&logoColor=white)](#)
-[![License](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
-[![Status](https://img.shields.io/badge/status-phase%200%20·%20scaffolding-f59e0b)](#-roadmap)
+*A from-scratch reproduction of* [MEMO: Memory as a Model](https://arxiv.org/abs/2605.15156) *at one-thousandth of the paper's compute — ablations and honest measurement first, a working artifact you can talk to second.*
 
 </div>
+
+<br/>
+
+<div align="center">
+
+**In this issue**
+
+[I · The premise](#i--the-premise) · [II · The method](#ii--the-method) · [III · The study](#iii--the-study) · [IV · The roadmap](#iv--the-roadmap) · [V · Field notes](#v--field-notes) · [Colophon](#colophon)
+
+</div>
+
+<br/>
 
 ---
 
-## 💡 The idea in 30 seconds
+## I · The premise
 
-RAG retrieves text chunks and prays the right ones land in context. Fine-tuning rewrites a huge model's brain for every corpus update. **MeMo does neither:**
+Retrieval systems fetch text chunks and hope the right ones land in context. Fine-tuning rewrites an enormous model's brain for every corpus update. MeMo proposes a third thing: **put the knowledge in a second, small model, and let the big one stay exactly as it is.**
 
-1. 🏭 A **generator** LLM distills a corpus into *reflections* — thousands of self-contained QA pairs capturing facts, entities, and **cross-document connections**.
-2. 🧠 A small **memory** model (~0.5–2B) is fine-tuned on those reflections until the knowledge lives *in its weights*.
-3. 🧊 A frozen **executive** LLM answers user queries by interrogating the memory through a structured 3-stage protocol — grounding → entity identification → answer synthesis.
+A *generator* LLM distills a corpus into *reflections* — thousands of self-contained question–answer pairs capturing facts, entities, and cross-document connections. A *memory* model of modest size (half a billion to two billion parameters) is fine-tuned until those reflections live in its weights. At inference, a frozen *executive* LLM answers user queries by interrogating the memory in plain language through a structured, three-stage protocol.
 
-The executive is never trained, so you can swap it for a stronger model (or a closed API) anytime. Retrieval cost is **independent of corpus size**. No vector DB, no context stuffing, no catastrophic forgetting.
+The consequences are the interesting part. The executive needs no weights, no gradients, no logits — a closed-source API works. Retrieval cost is independent of corpus size. There is no vector index to maintain, no context window to stuff, and no catastrophic forgetting, because nothing that knew anything is ever retrained.
 
-<div align="center">
-<img src="assets/protocol.svg" alt="The 3-stage inference protocol" width="100%"/>
-</div>
-
-## 🗺️ Architecture
-
-```mermaid
-flowchart LR
-    subgraph TRAIN["🏭 training time"]
-        D[("📚 corpus")] --> S1["1️⃣ fact extraction<br/><sub>direct + indirect</sub>"]
-        S1 --> S2["2️⃣ consolidation"]
-        S2 --> S3["3️⃣ verification<br/><sub>self-containment</sub>"]
-        S3 --> S4["4️⃣ entity surfacing<br/><sub>anti reversal-curse</sub>"]
-        S4 --> S5["5️⃣ cross-document<br/>synthesis ⭐"]
-        S5 --> QA[["reflection QA dataset"]]
-        QA -->|"LoRA SFT<br/>answer tokens only"| MEM["🧠 memory model"]
-    end
-    subgraph INFER["🔮 inference time"]
-        U["👤 user query"] --> EXE["🧊 frozen executive"]
-        EXE <-->|"sub-queries ↔ answers<br/>(1 + 7 + 8 turn budget)"| MEM2["🧠 memory model"]
-        EXE --> A["✅ answer"]
-    end
-    MEM -.deploy.-> MEM2
-    style S5 stroke:#a78bfa,stroke-width:3px
-```
-
-> ⭐ The paper's leave-one-out ablation shows **step 5 is the load-bearing wall**: removing cross-document synthesis collapses NarrativeQA accuracy from 24.0% → 6.4%.
-
-## ⚔️ Why not just RAG?
-
-| | RAG / ICL | Fine-tune the LLM | Latent memory (Gist, ICAE) | **MeMo** |
+| | RAG / in-context | Fine-tune the LLM | Latent memory | MeMo |
 |---|:---:|:---:|:---:|:---:|
-| Base LLM stays frozen | ✅ | ❌ | ✅ | ✅ |
-| No retrieval index | ❌ | ✅ | ✅ | ✅ |
-| Works with closed-source APIs | ✅ | ❌ | ❌ | ✅ |
-| No catastrophic forgetting | ✅ | ❌ | ✅ | ✅ |
-| Constant-size memory | ❌ | ✅ | ❌ | ✅ |
-| Transfers across LLMs | ⚠️ | ❌ | ❌ | ✅ |
-| Robust to retrieval noise | ❌ | ✅ | ⚠️ | ✅ |
+| Base LLM stays frozen | yes | no | yes | yes |
+| No retrieval index | no | yes | yes | yes |
+| Works with closed APIs | yes | no | no | yes |
+| No catastrophic forgetting | yes | no | yes | yes |
+| Constant-size memory | no | yes | no | yes |
+| Transfers across LLMs | partly | no | no | yes |
 
-*(Adapted from Table 1 of the paper.)*
+<sub><i>Adapted from Table 1 of the paper. Latent memory: AutoCompressor, Gist tokens, ICAE.</i></sub>
 
-## 🔬 What this repo will test
+## II · The method
 
-The paper trained 14B memories on millions of QA pairs with H200 clusters. We're rebuilding the **full method faithfully at 1/1000th the compute** — and measuring what survives the diet. Ablations and benchmarking are first-class citizens here, not afterthoughts.
+The generator works in five steps: direct and indirect fact extraction, consolidation of related facts, verification that every pair stands alone without its source text, entity surfacing to defeat the reversal curse, and — last and most important — cross-document synthesis. The paper's own leave-one-out ablation shows that fifth step is the load-bearing wall: remove it and NarrativeQA accuracy collapses from 24.0 to 6.4 percent.
 
-**Planned experiment matrix** (MuSiQue subset + one long-document corpus):
+<img src="assets/protocol.svg" alt="Fig. 2 — The structured multi-turn protocol: grounding, entity identification, synthesis." width="100%"/>
+
+What an exchange actually looks like — the executive thinking aloud at a memory trained on a novel:
+
+> **Executive.** *Who is Earl?*
+> **Memory.** Earl is a retired machinist; his final illness is described in the closing chapters.
+> **Executive.** *Who cared for Earl during that illness?*
+> **Memory.** His wife, Linda, cared for him at home.
+> **Executive.** — entity pinned. *What is Linda's relation to Earl?*
+> **Memory.** Linda is Earl's wife.
+> **To the reader.** Linda is Earl's wife, and his caregiver during his final illness.
+
+<img src="assets/pullquote.svg" alt="The executive is never trained. When a stronger mind arrives, the memory simply answers to it." width="100%"/>
+
+The paper bears the quote out: swapping the executive from Qwen2.5-32B to Gemini-3-Flash — same memory, not a weight changed — lifts accuracy by 12 to 27 points across its three benchmarks.
+
+## III · The study
+
+The paper trained 14-billion-parameter memories on over a million QA pairs with H200 clusters. This study rebuilds the method faithfully on roughly sixty dollars of Modal compute, and measures what survives the diet. Measurement is the point: every number will ship with the harness that produced it, every paid call lands in a committed cost ledger, and a hard stop guards the budget.
+
+**The planned matrix.**
 
 | Axis | Variants |
 |---|---|
-| 🧠 Memory family (~0.5–2B) | Qwen3 · Gemma-3 · LFM2 · SmolLM3 |
-| 🧊 Executive | Qwen (local/API) · Gemini Flash · Kimi K2 |
-| 📜 Protocol | single-turn vs unstructured multi-turn vs structured 3-stage |
-| 🏭 Synthesis | full 5-step pipeline vs −step5 (cross-doc) vs raw-QA baseline |
-| 🥊 Baselines | closed-book · BM25 · dense retrieval · perfect retrieval (ceiling) |
-| 🔀 Continual learning | TIES model merging vs full retrain *(stretch)* |
+| Memory family, ~0.5–2B | Qwen3 · Gemma-3 · LFM2 · SmolLM3 |
+| Executive | Qwen (local or API) · Gemini Flash · Kimi K2 |
+| Protocol | single-turn · unstructured multi-turn · structured three-stage |
+| Synthesis | full five steps · without cross-document synthesis · raw-QA baseline |
+| Baselines | closed-book · BM25 · dense retrieval · perfect retrieval (the ceiling) |
 
-**Honest prior art:** [memo-vs-rag](https://github.com/FareedKhan-dev/memo-vs-rag) found that on MuSiQue exact-match, agentic RAG under the same protocol *beats* a 1.5B memory. We're not here to pretend otherwise — we're here to map **where** memory-as-weights wins (noise robustness, cross-document reasoning, no-index deployment) and where it doesn't.
+**Questions nobody has answered yet.** One careful reproduction already exists ([memo-vs-rag](https://github.com/FareedKhan-dev/memo-vs-rag)), and its finding was sobering: on MuSiQue exact-match, agentic retrieval under the same protocol beats the trained memory. This study does not re-litigate that race. It goes after what remains open — the memory-family comparison under per-architecture LoRA (the paper flags this as future work), honest corpus-only document grouping for the cross-document step, abstention-trained memories that know what they don't know, whether the knowledge survives quantization, and the untuned interaction budgets the paper itself admits to.
 
-## 🧪 Pipeline at a glance
+## IV · The roadmap
 
-```mermaid
-sequenceDiagram
-    participant U as 👤 user
-    participant E as 🧊 executive
-    participant M as 🧠 memory
-    U->>E: Who is Linda to Earl?
-    Note over E: stage 1 · grounding (1 turn)
-    E->>M: Who is Earl?
-    M-->>E: Earl is a retired machinist…
-    Note over E: stage 2 · entity pinning (≤7 turns)
-    E->>M: Who cared for Earl during his illness?
-    M-->>E: His wife, Linda.
-    Note over E: stage 3 · answer seeking (≤8 turns)
-    E->>M: What is Linda's relation to Earl?
-    M-->>E: Linda is Earl's wife.
-    E->>U: ✅ Linda is Earl's wife (and caregiver during his final illness).
-```
+The artifact comes first — a complete, tiny, end-to-end run of the whole method that you can talk to — because it exercises every component the measurements will later need.
 
-## 🛣️ Roadmap
+| | Act | Deliverable | |
+|---|---|---|---|
+| 001 | Scaffolding | repo, design doc, paper digest | done |
+| 002 | The artifact | full pipeline at demo scale: a memory trained on a fresh corpus, an interactive CLI where the executive interrogates it before your eyes | — |
+| 003 | The measurements | MuSiQue subset, all baselines, LLM judge and exact match, the matrix above | — |
+| 004 | The unexplored | the open questions of §III, two or three chosen and answered properly | — |
+| 005 | The dispatch | write-up of what held and what didn't | — |
 
-- [x] **Phase 0 — Scaffolding** · repo, design doc, paper digest
-- [ ] **Phase 1 — Synthesis engine** · 5-step reflection QA pipeline (generator = API LLM), tested on a toy corpus
-- [ ] **Phase 2 — Memory training** · LoRA SFT on Modal (answer-token loss only), loss curves + recall probes
-- [ ] **Phase 3 — Executive protocol** · 3-stage multi-turn interrogation with streak tracker, candidate fallback, entity pivot
-- [ ] **Phase 4 — Benchmark & ablate** · MuSiQue subset, LLM-judge + exact-match, full experiment matrix above
-- [ ] **Phase 5 — Demo** · train a memory on a live corpus and ship an interactive "ask the memory" CLI/web demo
-- [ ] **Phase 6 — Stretch** · TIES merging for continual knowledge updates, memory-size scaling curve
+**The ledger, planned.** Reflection synthesis ~$15 · memory training, four families ~$25 · evaluation and judging ~$12 · headroom ~$8.
 
-## 💰 Budget plan (~$60 Modal)
+## V · Field notes
 
-| Item | Est. |
-|---|---|
-| Reflection QA generation (API / Modal vLLM) | ~$15 |
-| Memory LoRA training · 4 families × ~3 configs | ~$25 |
-| Evaluation runs + LLM judge | ~$12 |
-| Headroom for re-runs | ~$8 |
+- [MEMO: Memory as a Model](https://arxiv.org/abs/2605.15156) — Quek, Lee, Leong, Verma, et al. NUS, MIT CSAIL, SMART, A*STAR, Liquid AI. The paper itself, kept in [`paper/`](paper/).
+- [memo-vs-rag](https://github.com/FareedKhan-dev/memo-vs-rag) — Fareed Khan's $27 reproduction on 200 MuSiQue questions, with hypotheses sealed by hash before the first answer. The standard this study holds itself to.
+- [Smriti](https://github.com/arun250492/Smriti) — Arun Kumar Singh's MeMo memory of his own professional profile, trained on a free CPU runner. Proof the method fits in a very small box.
 
-Every paid call will be logged to a cost ledger. Hard stop at budget.
-
-## 📁 Repo layout
-
-```
-├── assets/        # infographics (hand-built animated SVGs)
-├── data/          # corpora & benchmark subsets (gitignored where large)
-├── docs/          # design doc, experiment notes
-├── paper/         # the paper itself
-├── scripts/       # entrypoints: synthesize / train / evaluate
-├── src/memo/      # the package: synth · memory · executive · eval
-└── tests/         # offline tests, no GPU or API needed
-```
-
-## 🙏 Prior art & credits
-
-- 📄 [**MEMO: Memory as a Model**](https://arxiv.org/abs/2605.15156) — Quek, Lee, Leong, Verma, et al. (NUS · MIT CSAIL · SMART · A*STAR · Liquid AI)
-- 🧪 [**memo-vs-rag**](https://github.com/FareedKhan-dev/memo-vs-rag) — rigorous independent reproduction with sealed hypotheses
-- 🪔 [**Smriti**](https://github.com/arun250492/Smriti) — MeMo applied to a personal profile on CPU-only compute
-
-## 📜 Citation
+## Colophon
 
 ```bibtex
 @article{quek2026memo,
-  title={MEMO: Memory as a Model},
-  author={Quek, Ryan Wei Heng and Lee, Sanghyuk and Leong, Alfred Wei Lun and Verma, Arun and others},
-  journal={arXiv preprint arXiv:2605.15156},
-  year={2026}
+  title   = {MEMO: Memory as a Model},
+  author  = {Quek, Ryan Wei Heng and Lee, Sanghyuk and Leong, Alfred Wei Lun and Verma, Arun and others},
+  journal = {arXiv preprint arXiv:2605.15156},
+  year    = {2026}
 }
 ```
 
 <div align="center">
-<sub>Built by <a href="https://github.com/sourav-dhar">Sourav Dhar</a> · MIT licensed · paper reproduction for learning in public</sub>
+<sub>Written and built by <a href="https://github.com/sourav-dhar">Sourav Dhar</a>, learning in public · MIT licensed<br/>
+Figures are hand-built animated SVG, set in Playfair Display (OFL), subset and embedded — no external requests.</sub>
 </div>
