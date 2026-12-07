@@ -81,3 +81,61 @@ def test_step2_returns_merged_kind():
 
     assert len(merged) == 1
     assert merged[0].kind == "merged"
+
+
+# ---- steps 3-4 ----
+
+from memo.synth.steps import step3_verify, step4_entities  # noqa: E402
+
+
+def test_step3_drops_and_rewrites():
+    pairs = [
+        QAPair(question="What did they propose?", answer="A memory model.", kind="direct"),
+        QAPair(question="Who released Qwen3?", answer="Alibaba.", kind="direct"),
+        QAPair(question="As noted above, why?", answer="Edge devices.", kind="indirect"),
+    ]
+    fake = FakeClient(
+        [
+            json.dumps(
+                [
+                    {"index": 0, "verdict": "rewrite", "question": "What did the MeMo authors propose?"},
+                    {"index": 1, "verdict": "keep"},
+                    {"index": 2, "verdict": "drop"},
+                ]
+            )
+        ]
+    )
+    verified = step3_verify(fake, pairs, chunk=CHUNK)
+
+    assert len(verified) == 2
+    assert verified[0].question == "What did the MeMo authors propose?"
+    assert verified[0].answer == "A memory model."
+    assert verified[1].question == "Who released Qwen3?"
+
+
+def test_step3_malformed_verdict_keeps_pair():
+    pairs = [QAPair(question="q?", answer="a", kind="direct")]
+    fake = FakeClient(["not json at all"])
+    assert step3_verify(fake, pairs, chunk=CHUNK) == pairs
+
+
+def test_step4_entity_pairs_answer_names_entity():
+    pairs = [QAPair(question="Who released Qwen3?", answer="Alibaba.", kind="direct")]
+    fake = FakeClient(
+        [
+            json.dumps(
+                [
+                    {
+                        "question": "Which company, known for its cloud arm and the Qwen model family, released Qwen3?",
+                        "answer": "Alibaba.",
+                        "kind": "entity",
+                    }
+                ]
+            )
+        ]
+    )
+    entity_pairs = step4_entities(fake, pairs)
+
+    assert len(entity_pairs) == 1
+    assert entity_pairs[0].kind == "entity"
+    assert "Alibaba" in entity_pairs[0].answer

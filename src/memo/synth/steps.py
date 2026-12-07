@@ -34,3 +34,46 @@ def step2_consolidate(client: Chat, pairs: list[QAPair]) -> list[QAPair]:
         return []
     text = _ask(client, prompts.STEP2_CONSOLIDATE.replace("{pairs}", _pairs_json(pairs)))
     return parse_qa_json(text, allowed_kinds={"merged"})
+
+
+def step3_verify(client: Chat, pairs: list[QAPair], chunk: str) -> list[QAPair]:
+    """Keep / rewrite / drop each pair for self-containment.
+
+    On an unparseable verdict response, keeps all pairs unchanged: a flaky
+    generator must never destroy upstream work.
+    """
+    if not pairs:
+        return []
+    prompt = (
+        prompts.STEP3_VERIFY
+        .replace("{chunk}", chunk)
+        .replace("{pairs}", _pairs_json(pairs))
+    )
+    text = _ask(client, prompt)
+    try:
+        raw = text.strip()
+        start, end = raw.find("["), raw.rfind("]")
+        verdicts = json.loads(raw[start : end + 1]) if start != -1 and end > start else None
+    except json.JSONDecodeError:
+        verdicts = None
+    if not isinstance(verdicts, list):
+        return pairs
+
+    by_index = {v.get("index"): v for v in verdicts if isinstance(v, dict)}
+    kept: list[QAPair] = []
+    for i, pair in enumerate(pairs):
+        verdict = by_index.get(i, {"verdict": "keep"})
+        action = verdict.get("verdict", "keep")
+        if action == "drop":
+            continue
+        if action == "rewrite" and verdict.get("question"):
+            pair = QAPair(question=str(verdict["question"]).strip(), answer=pair.answer, kind=pair.kind)
+        kept.append(pair)
+    return kept
+
+
+def step4_entities(client: Chat, pairs: list[QAPair]) -> list[QAPair]:
+    if not pairs:
+        return []
+    text = _ask(client, prompts.STEP4_ENTITIES.replace("{pairs}", _pairs_json(pairs)))
+    return parse_qa_json(text, allowed_kinds={"entity"})

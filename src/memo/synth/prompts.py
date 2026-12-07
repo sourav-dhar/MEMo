@@ -40,3 +40,34 @@ pairs. If nothing meaningfully combines, output [].
 PAIRS:
 {pairs}"""
 )
+
+STEP3_VERIFY = """Below are question-answer pairs generated from a text chunk, with their index numbers.
+Judge each pair for SELF-CONTAINMENT: can the question be fully understood and correctly
+answered by someone who has never seen the source text? Failures include unresolved pronouns
+("they", "it"), and implicit references ("as noted above", "the passage").
+
+For each pair output {"index": <i>, "verdict": "keep"} if self-contained,
+{"index": <i>, "verdict": "rewrite", "question": "<rewritten self-contained question>"} if fixable,
+or {"index": <i>, "verdict": "drop"} if it cannot be made self-contained.
+Respond with ONLY a JSON array of those objects.
+
+SOURCE CHUNK (for rewriting context only):
+{chunk}
+
+PAIRS:
+{pairs}"""
+
+STEP4_ENTITIES = (
+    """Below are verified question-answer pairs from one text chunk. For each named entity
+appearing in them, aggregate everything the pairs say about it, then write NEW pairs of
+kind "entity" where the QUESTION describes the entity through its attributes and
+relationships (without naming it) and the ANSWER reveals the entity's name. Vary the
+difficulty: some questions use one attribute, some combine several. Output only the new pairs.
+
+"""
+    + JSON_RULES
+    + """
+
+PAIRS:
+{pairs}"""
+)
