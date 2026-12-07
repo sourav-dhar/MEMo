@@ -246,3 +246,29 @@
 [YouTube] ScrapeCreators transcript fallback rescued kQUZe0RxFrU after the keyless fetch cascade failed
 [YouTube] Got transcripts for 6/6 videos (0 failed, 3 rescued via ScrapeCreators fallback)
 [YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] ScrapeCreators transcript fallback rescued kQUZe0RxFrU after the keyless fetch cascade failed
+[YouTube] Got transcripts for 6/6 videos (0 failed, 3 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[Instagram] Got captions for 5/5 reels
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[HN] Searching for 'manchester united' (raw: 'manchester united', since 2026-11-07, count=30)
+[HN] Found 2 stories
+[HN] Prefix filter removed 2/2 false-positive hits for 'manchester united'
+[GitHub] Star enrichment: fetching 1 repos
+[GitHub] Star enrichment: annotated 0 candidates
+✓ Research complete (252.1s) - Reddit: 24 threads, YouTube: 13 videos, TikTok: 19 videos, Instagram: 17 reels, HN: 0 stories, Polymarket: 12 markets, Github: 27 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - Your SC key also powers Threads, Pinterest and YouTube comments. Add them to INCLUDE_SOURCES in your .env to enable.
+
+last30days has no affiliation with any API provider.
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/manchester-united-raw-manutd-r2.md

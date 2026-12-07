@@ -1,5 +1,5 @@
 ---
-base_model: Qwen/Qwen3-0.6B
+base_model: Qwen/Qwen2.5-1.5B-Instruct
 library_name: peft
 ---
 

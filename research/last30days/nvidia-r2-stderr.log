@@ -1,0 +1,199 @@
+/last30days · researching: Nvidia Jensen Huang
+⏳ [95mProcessing[0m Organizing findings...
+[Planner] Plan: intent=breaking_news, freshness=strict_recent, cluster_mode=story, subqueries=3, source=external
+[Planner]   sq1 label=primary search="Nvidia Jensen Huang" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq2 label=legal search="Nvidia lawsuit trial court" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq3 label=business search="Nvidia earnings China export chips" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[TikTok] Searching TikTok for 'nvidia jensen huang' (depth=default, count=20)
+[Instagram] Searching Instagram for 'nvidia jensen huang' (depth=default, count=20)
+[HN] Searching for 'nvidia jensen huang' (raw: 'Nvidia Jensen Huang', since 2026-11-07, count=30)
+[PM] Searching for 'Nvidia Jensen Huang' with queries: ['Nvidia Jensen Huang', 'Nvidia', 'Jensen', 'Huang'] (pages=3)
+[YouTube] Searching YouTube for 'nvidia jensen huang' (since 2026-11-07, count=8)
+[TikTok] Searching TikTok for 'nvidia jensen huang' (depth=default, count=20)
+[Instagram] Searching Instagram for 'nvidia jensen huang' (depth=default, count=20)
+[HN] Searching for 'nvidia lawsuit trial court' (raw: 'Nvidia lawsuit trial court', since 2026-11-07, count=30)
+[YouTube] YouTube search awaiting in-flight query for 'nvidia jensen huang'
+[PM] Searching for 'Nvidia lawsuit trial court' with queries: ['Nvidia lawsuit trial court', 'Nvidia', 'lawsuit', 'trial', 'court'] (pages=3)
+[GitHub] Searching for 'nvidia jensen huang' (raw: 'Nvidia Jensen Huang', since 2026-11-07, count=30)
+[GitHub] Searching for 'nvidia lawsuit trial court' (raw: 'Nvidia lawsuit trial court', since 2026-11-07, count=30)
+[HN] Filtered 3/60 low-engagement stories
+[HN] Found 30 stories
+[TikTok] Searching TikTok for 'nvidia jensen huang' (depth=default, count=20)
+[HN] Found 30 stories
+[Instagram] Searching Instagram for 'nvidia jensen huang' (depth=default, count=20)
+[GitHub] Found 14 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Domain expansion queries: ['Tech', 'AI']
+[PM] Domain expansion queries: ['Tech', 'Jensen Huang']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[YouTube] YouTube search awaiting in-flight query for 'nvidia jensen huang'
+[HN] Searching for 'nvidia earnings china export chips' (raw: 'Nvidia earnings China export chips', since 2026-11-07, count=30)
+[PM] Found 35 unique events across 6 queries
+[PM] Filtered 22 noise events (topic: 'Nvidia Jensen Huang')
+[PM] Searching for 'Nvidia earnings China export chips' with queries: ['Nvidia earnings China export chips', 'Nvidia', 'earnings', 'China', 'export', 'chips'] (pages=3)
+[PM] Found 44 unique events across 7 queries
+[PM] Filtered 42 noise events (topic: 'Nvidia Jensen Huang')
+[GitHub] Searching for 'nvidia earnings china export chips' (raw: 'Nvidia earnings China export chips', since 2026-11-07, count=30)
+[HN] Filtered 7/60 low-engagement stories
+[HN] Found 30 stories
+[HN] Prefix filter removed 6/30 false-positive hits for 'Nvidia earnings China export chips'
+[PM] Domain expansion queries: ['Finance', 'Tech']
+[TikTok] Found 12 TikTok videos
+[TikTok] Searching TikTok for 'nvidia jensen huang edit reaction trend' (depth=default, count=20)
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[TikTok] Found 12 TikTok videos
+[TikTok] Searching TikTok for 'nvidia jensen huang edit reaction trend' (depth=default, count=20)
+[TikTok] Found 12 TikTok videos
+[TikTok] Searching TikTok for 'nvidia jensen huang edit reaction trend' (depth=default, count=20)
+[PM] Found 58 unique events across 8 queries
+[PM] Filtered 54 noise events (topic: 'Nvidia Jensen Huang')
+[TikTok] Found 10 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[TikTok] Found 10 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[TikTok] Found 11 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[Instagram] Found 10 Instagram reels
+[Instagram] Searching Instagram for 'nvidia jensen huang reaction edit' (depth=default, count=20)
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Nvidia Jensen Huang' into 1 queries: ['nvidia jensen huang']
+[Reddit] Searching pre-resolved subreddits: ['nvidia', 'technology', 'stocks']
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Nvidia Jensen Huang' into 1 queries: ['nvidia jensen huang']
+[Reddit] Searching pre-resolved subreddits: ['nvidia', 'technology', 'stocks']
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Nvidia Jensen Huang' into 1 queries: ['nvidia jensen huang']
+[Reddit] Searching pre-resolved subreddits: ['nvidia', 'technology', 'stocks']
+[Instagram] Found 10 Instagram reels
+[Instagram] Searching Instagram for 'nvidia jensen huang reaction edit' (depth=default, count=20)
+[Reddit]   -> 7 results from pre-resolved r/nvidia
+[Reddit]   -> 7 results from pre-resolved r/nvidia
+[Reddit]   -> 7 results from pre-resolved r/technology
+[YouTube] Found 7 videos within date range
+[Reddit]   -> 7 results from pre-resolved r/nvidia
+[YouTube] Searching YouTube for 'nvidia jensen huang review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'nvidia jensen huang review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'nvidia jensen huang review reaction breakdown'
+[Instagram] Found 10 Instagram reels
+[Instagram] Searching Instagram for 'nvidia jensen huang reaction edit' (depth=default, count=20)
+[Reddit]   -> 7 results from pre-resolved r/stocks
+[Reddit]   -> 7 results from pre-resolved r/technology
+[Reddit] Global search 1/2: 'nvidia jensen huang' (sort=relevance)
+[Reddit]   -> 7 results from pre-resolved r/stocks
+[Reddit] Global search 1/2: 'nvidia jensen huang' (sort=relevance)
+[Reddit]   -> 7 results from pre-resolved r/technology
+[Reddit]   -> 25 results for 'nvidia jensen huang'
+[Reddit] Discovered subreddits: ['NvidiaStock', 'nvidia', 'technology']
+[Reddit] Subreddit search: r/NvidiaStock for 'nvidia jensen huang'
+[Reddit] Subreddit search: r/nvidia for 'nvidia jensen huang'
+[Reddit] Subreddit search: r/technology for 'nvidia jensen huang'
+[Reddit]   -> 25 results for 'nvidia jensen huang'
+[Reddit] Discovered subreddits: ['NvidiaStock', 'nvidia', 'technology']
+[Reddit] Subreddit search: r/NvidiaStock for 'nvidia jensen huang'
+[Reddit] Subreddit search: r/nvidia for 'nvidia jensen huang'
+[Reddit] Subreddit search: r/technology for 'nvidia jensen huang'
+[Reddit]   -> 7 results from pre-resolved r/stocks
+[Reddit] Global search 1/2: 'nvidia jensen huang' (sort=relevance)
+[Instagram] Found 10 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Reddit]   -> 7 results from r/technology
+[TikTok] Transcript fetch failed for 7716208547259747598: HTTP 400: Bad Request
+[Reddit]   -> 7 results from r/nvidia
+[Reddit]   -> 7 results from r/technology
+[Reddit]   -> 7 results from r/nvidia
+[Reddit]   -> 7 results from r/NvidiaStock
+[Reddit] After dedup: 50 unique posts
+[Reddit] Relevance floor dropped 2 off-topic posts
+[Reddit] Final: 48 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit]   -> 7 results from r/NvidiaStock
+[Reddit] After dedup: 48 unique posts
+[Reddit] Relevance floor dropped 2 off-topic posts
+[Reddit] Final: 46 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit]   -> 25 results for 'nvidia jensen huang'
+[Reddit] Discovered subreddits: ['NvidiaStock', 'nvidia', 'technology']
+[Reddit] Subreddit search: r/NvidiaStock for 'nvidia jensen huang'
+[Reddit] Subreddit search: r/nvidia for 'nvidia jensen huang'
+[Reddit] Subreddit search: r/technology for 'nvidia jensen huang'
+[Instagram] Found 10 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[TikTok] Transcript fetch failed for 7715233229619416334: HTTP 400: Bad Request
+[TikTok] Transcript fetch failed for 7715233229619416334: HTTP 400: Bad Request
+[Instagram] Found 10 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Reddit]   -> 7 results from r/NvidiaStock
+[Reddit]   -> 7 results from r/nvidia
+[TikTok] Got captions for 5/5 videos
+[Reddit]   -> 7 results from r/technology
+[Reddit] After dedup: 47 unique posts
+[Reddit] Relevance floor dropped 2 off-topic posts
+[Reddit] Final: 45 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit] Enriched 4/5 posts in 8.3s
+[TikTok] Transcript fetch failed for 7716208547259747598: HTTP 400: Bad Request
+[TikTok] Got captions for 5/5 videos
+[TikTok] Got captions for 5/5 videos
+[Reddit] Enriched 5/5 posts in 9.3s
+[YouTube] Found 8 videos within date range
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['_WePxzq1kC8', '-gD7V4V5M4c', '6SzPVpLXdIs', 'hi9Uugh_aoQ', '5W75hignb0s', 'HkVD71o5dOg']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['_WePxzq1kC8', '-gD7V4V5M4c', '6SzPVpLXdIs', 'hi9Uugh_aoQ', '5W75hignb0s', 'HkVD71o5dOg']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['_WePxzq1kC8', '-gD7V4V5M4c', '6SzPVpLXdIs', 'hi9Uugh_aoQ', '5W75hignb0s', 'HkVD71o5dOg']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] yt-dlp found no captions for _WePxzq1kC8, trying direct HTTP fallback
+[YouTube] ScrapeCreators transcript fallback rescued _WePxzq1kC8 after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for 5W75hignb0s (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 5W75hignb0s: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp found no captions for hi9Uugh_aoQ, trying direct HTTP fallback
+[Reddit] Enriched 5/5 posts in 13.1s
+[YouTube] Direct transcript: no caption tracks for hi9Uugh_aoQ
+[YouTube] No transcript available for hi9Uugh_aoQ
+[YouTube] ScrapeCreators transcript fallback rescued 5W75hignb0s after the keyless fetch cascade failed
+[YouTube] yt-dlp found no captions for _WePxzq1kC8, trying direct HTTP fallback
+[YouTube] yt-dlp found no captions for hi9Uugh_aoQ, trying direct HTTP fallback
+[YouTube] Direct transcript: no caption tracks for hi9Uugh_aoQ
+[YouTube] No transcript available for hi9Uugh_aoQ
+[YouTube] ScrapeCreators transcript fallback rescued _WePxzq1kC8 after the keyless fetch cascade failed
+[YouTube] yt-dlp found no captions for _WePxzq1kC8, trying direct HTTP fallback
+[Instagram] Transcript fetch failed for 4044153758438704682: HTTP 404: Not Found
+[YouTube] yt-dlp transcript failed for 5W75hignb0s (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 5W75hignb0s: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp found no captions for hi9Uugh_aoQ, trying direct HTTP fallback
+[YouTube] Direct transcript: no caption tracks for hi9Uugh_aoQ
+[YouTube] No transcript available for hi9Uugh_aoQ
+[YouTube] ScrapeCreators transcript fallback rescued 5W75hignb0s after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for 5W75hignb0s (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 5W75hignb0s: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued _WePxzq1kC8 after the keyless fetch cascade failed
+[YouTube] Got transcripts for 5/6 videos (1 failed, 2 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Got transcripts for 5/6 videos (1 failed, 2 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[Instagram] Got captions for 5/5 reels
+[YouTube] ScrapeCreators transcript fallback rescued 5W75hignb0s after the keyless fetch cascade failed
+[YouTube] Got transcripts for 5/6 videos (1 failed, 2 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[Instagram] Got captions for 5/5 reels
+[Instagram] Got captions for 5/5 reels
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[GitHub] Star enrichment: fetching 2 repos
+[GitHub] Star enrichment: annotated 2 candidates
+✓ Research complete (86.6s) - Reddit: 16 threads, YouTube: 13 videos, TikTok: 24 videos, Instagram: 21 reels, HN: 35 stories, Polymarket: 6 markets, Github: 12 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - Your SC key also powers Threads, Pinterest and YouTube comments. Add them to INCLUDE_SOURCES in your .env to enable.
+
+last30days has no affiliation with any API provider.
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/nvidia-jensen-huang-raw-nvidia-r2.md

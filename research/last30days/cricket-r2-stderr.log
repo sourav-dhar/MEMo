@@ -1,0 +1,228 @@
+/last30days · researching: Gautam Gambhir India cricket
+⏳ [95mProcessing[0m Crunching the data...
+[Planner] Plan: intent=breaking_news, freshness=strict_recent, cluster_mode=story, subqueries=3, source=external
+[Planner]   sq1 label=primary search="Gautam Gambhir India head coach" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq2 label=team search="Indian cricket team Test series" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq3 label=stars search="Virat Kohli Rohit Sharma Shubman Gill" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[TikTok] Searching TikTok for 'gautam gambhir india cricket' (depth=default, count=20)
+[Instagram] Searching Instagram for 'gautam gambhir india cricket' (depth=default, count=20)
+[HN] Searching for 'gautam gambhir india head coach' (raw: 'Gautam Gambhir India head coach', since 2026-11-07, count=30)
+[PM] Searching for 'Gautam Gambhir India head coach' with queries: ['Gautam Gambhir India head coach', 'Gautam', 'Gambhir', 'India', 'head', 'coach'] (pages=3)
+[YouTube] Searching YouTube for 'gautam gambhir india cricket' (since 2026-11-07, count=8)
+[TikTok] Searching TikTok for 'gautam gambhir india cricket' (depth=default, count=20)
+[Instagram] Searching Instagram for 'gautam gambhir india cricket' (depth=default, count=20)
+[HN] Searching for 'indian cricket team test series' (raw: 'Indian cricket team Test series', since 2026-11-07, count=30)
+[PM] Searching for 'Indian cricket team Test series' with queries: ['Indian cricket team Test series', 'Indian', 'cricket', 'Test'] (pages=3)
+[YouTube] YouTube search awaiting in-flight query for 'gautam gambhir india cricket'
+[GitHub] Searching for 'gautam gambhir india head coach' (raw: 'Gautam Gambhir India head coach', since 2026-11-07, count=30)
+[GitHub] Searching for 'indian cricket team test series' (raw: 'Indian cricket team Test series', since 2026-11-07, count=30)
+[HN] Filtered 1/1 low-engagement stories
+[HN] Found 0 stories
+[TikTok] Searching TikTok for 'gautam gambhir india cricket' (depth=default, count=20)
+[GitHub] Found 0 issues/PRs
+[Instagram] Searching Instagram for 'gautam gambhir india cricket' (depth=default, count=20)
+[HN] Filtered 31/60 low-engagement stories
+[HN] Found 29 stories
+[HN] Prefix filter removed 18/29 false-positive hits for 'Indian cricket team Test series'
+[YouTube] YouTube search awaiting in-flight query for 'gautam gambhir india cricket'
+[GitHub] Found 15 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Domain expansion queries: ['Games', 'International Cricket']
+[HN] Searching for 'virat kohli rohit sharma shubman gill' (raw: 'Virat Kohli Rohit Sharma Shubman Gill', since 2026-11-07, count=30)
+[PM] Domain expansion queries: ['Geopolitics', 'Hide From New']
+[HN] Filtered 6/13 low-engagement stories
+[HN] Found 7 stories
+[HN] Prefix filter removed 7/7 false-positive hits for 'Virat Kohli Rohit Sharma Shubman Gill'
+[PM] Searching for 'Virat Kohli Rohit Sharma Shubman Gill' with queries: ['Virat Kohli Rohit Sharma Shubman Gill', 'Virat', 'Kohli', 'Rohit', 'Sharma', 'Shubman'] (pages=3)
+[PM] Found 59 unique events across 6 queries
+[PM] Filtered 40 noise events (topic: 'Gautam Gambhir India cricket')
+[GitHub] Searching for 'virat kohli rohit sharma shubman gill' (raw: 'Virat Kohli Rohit Sharma Shubman Gill', since 2026-11-07, count=30)
+[PM] Found 51 unique events across 8 queries
+[PM] Filtered 51 noise events (topic: 'Gautam Gambhir India cricket')
+[GitHub] Found 1 issues/PRs
+[GitHub] Enriching top 1 items with comments
+[TikTok] Found 10 TikTok videos
+[TikTok] Searching TikTok for 'gautam gambhir india cricket edit reaction trend' (depth=default, count=20)
+[TikTok] Found 10 TikTok videos
+[TikTok] Searching TikTok for 'gautam gambhir india cricket edit reaction trend' (depth=default, count=20)
+[PM] Domain expansion queries: ['Games', 'Tennis']
+[TikTok] Filtered 1 videos outside date range
+[TikTok] Found 9 TikTok videos
+[TikTok] Searching TikTok for 'gautam gambhir india cricket edit reaction trend' (depth=default, count=20)
+[PM] Found 43 unique events across 8 queries
+[PM] Filtered 41 noise events (topic: 'Gautam Gambhir India cricket')
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Gautam Gambhir India cricket' into 1 queries: ['gautam gambhir india cricket']
+[Reddit] Searching pre-resolved subreddits: ['Cricket', 'indiancricket']
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Gautam Gambhir India cricket' into 1 queries: ['gautam gambhir india cricket']
+[Reddit] Searching pre-resolved subreddits: ['Cricket', 'indiancricket']
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Gautam Gambhir India cricket' into 1 queries: ['gautam gambhir india cricket']
+[Reddit] Searching pre-resolved subreddits: ['Cricket', 'indiancricket']
+[TikTok] Filtered 1 videos outside date range
+[TikTok] Found 9 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[TikTok] Found 10 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[Reddit]   -> 7 results from pre-resolved r/Cricket
+[TikTok] Found 10 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[Reddit]   -> 7 results from pre-resolved r/indiancricket
+[Reddit]   -> 7 results from pre-resolved r/Cricket
+[Reddit]   -> 7 results from pre-resolved r/indiancricket
+[Reddit] Global search 1/2: 'gautam gambhir india cricket' (sort=relevance)
+[Instagram] Found 10 Instagram reels
+[Instagram] Searching Instagram for 'gautam gambhir india cricket reaction edit' (depth=default, count=20)
+[Reddit]   -> 7 results from pre-resolved r/indiancricket
+[Reddit] Global search 1/2: 'gautam gambhir india cricket' (sort=relevance)
+[Instagram] Found 10 Instagram reels
+[Instagram] Searching Instagram for 'gautam gambhir india cricket reaction edit' (depth=default, count=20)
+[Instagram] Found 10 Instagram reels
+[Instagram] Searching Instagram for 'gautam gambhir india cricket reaction edit' (depth=default, count=20)
+[Reddit]   -> 25 results for 'gautam gambhir india cricket'
+[Reddit] Discovered subreddits: ['IndianCricket', 'IndiaCricket', 'Cricket']
+[Reddit] Subreddit search: r/IndianCricket for 'gautam gambhir india cricket'
+[Reddit] Subreddit search: r/IndiaCricket for 'gautam gambhir india cricket'
+[Reddit] Subreddit search: r/Cricket for 'gautam gambhir india cricket'
+[Reddit]   -> 25 results for 'gautam gambhir india cricket'
+[Reddit] Discovered subreddits: ['IndianCricket', 'IndiaCricket', 'Cricket']
+[Reddit] Subreddit search: r/IndianCricket for 'gautam gambhir india cricket'
+[Reddit] Subreddit search: r/IndiaCricket for 'gautam gambhir india cricket'
+[Reddit] Subreddit search: r/Cricket for 'gautam gambhir india cricket'
+[Reddit]   -> 7 results from pre-resolved r/Cricket
+[Reddit] Global search 1/2: 'gautam gambhir india cricket' (sort=relevance)
+[YouTube] Found 7 videos within date range
+[YouTube] Searching YouTube for 'gautam gambhir india cricket review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'gautam gambhir india cricket review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'gautam gambhir india cricket review reaction breakdown'
+[Reddit]   -> 25 results for 'gautam gambhir india cricket'
+[Reddit] Discovered subreddits: ['IndianCricket', 'IndiaCricket', 'Cricket']
+[Reddit] Subreddit search: r/IndianCricket for 'gautam gambhir india cricket'
+[Reddit] Subreddit search: r/IndiaCricket for 'gautam gambhir india cricket'
+[Reddit] Subreddit search: r/Cricket for 'gautam gambhir india cricket'
+[Reddit]   -> 7 results from r/IndiaCricket
+[Reddit]   -> 7 results from r/IndiaCricket
+[Reddit]   -> 7 results from r/IndianCricket
+[Reddit]   -> 7 results from r/Cricket
+[Reddit]   -> 7 results from r/Cricket
+[Reddit] After dedup: 35 unique posts
+[Reddit] Final: 35 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit]   -> 7 results from r/IndianCricket
+[Reddit] After dedup: 36 unique posts
+[Reddit] Final: 36 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit]   -> 7 results from r/IndiaCricket
+[Reddit]   -> 7 results from r/Cricket
+[Instagram] Filtered 1 reels outside date range
+[Instagram] Found 8 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Reddit]   -> 7 results from r/IndianCricket
+[Reddit] After dedup: 35 unique posts
+[Reddit] Final: 35 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit] Enriched 5/5 posts in 9.0s
+[Instagram] Found 10 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Instagram] Transcript fetch failed for 4040191496134757696: HTTP 400: Bad Request
+[Reddit] Enriched 4/5 posts in 11.6s
+[YouTube] Found 7 videos within date range
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['MYtb9GYHjRA', 'YcUPTY7HsDc', 'z233BDpDpQg', 'hg_o97J1DoA', 'CQ14s6LD4Bg', 'o835zSNdUDc']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['MYtb9GYHjRA', 'YcUPTY7HsDc', 'z233BDpDpQg', 'hg_o97J1DoA', 'CQ14s6LD4Bg', 'o835zSNdUDc']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['MYtb9GYHjRA', 'YcUPTY7HsDc', 'z233BDpDpQg', 'hg_o97J1DoA', 'CQ14s6LD4Bg', 'o835zSNdUDc']
+[YouTube] Fetching transcripts for 6 videos
+[Instagram] Found 10 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[YouTube] yt-dlp transcript failed for hg_o97J1DoA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for hg_o97J1DoA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[Instagram] Transcript fetch failed for 4040191496134757696: HTTP 400: Bad Request
+[YouTube] yt-dlp transcript failed for YcUPTY7HsDc (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for YcUPTY7HsDc: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[Instagram] Transcript fetch failed for 4040191496134757696: HTTP 400: Bad Request
+[Reddit] Enriched 5/5 posts in 9.0s
+[YouTube] yt-dlp transcript failed for z233BDpDpQg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for z233BDpDpQg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for MYtb9GYHjRA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for MYtb9GYHjRA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[TikTok] Got captions for 5/5 videos
+[YouTube] ScrapeCreators transcript fallback rescued hg_o97J1DoA after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued YcUPTY7HsDc after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for MYtb9GYHjRA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for MYtb9GYHjRA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for CQ14s6LD4Bg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for CQ14s6LD4Bg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[TikTok] Got captions for 5/5 videos
+[YouTube] ScrapeCreators transcript fallback rescued MYtb9GYHjRA after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued z233BDpDpQg after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued MYtb9GYHjRA after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for YcUPTY7HsDc (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for YcUPTY7HsDc: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[TikTok] Got captions for 5/5 videos
+[YouTube] yt-dlp transcript failed for hg_o97J1DoA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for hg_o97J1DoA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for z233BDpDpQg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for z233BDpDpQg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for CQ14s6LD4Bg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for CQ14s6LD4Bg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued CQ14s6LD4Bg after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued hg_o97J1DoA after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for YcUPTY7HsDc (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for YcUPTY7HsDc: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for MYtb9GYHjRA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for MYtb9GYHjRA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[Instagram] Transcript fetch failed for 4042295429869451819: HTTP 404: Not Found
+[YouTube] ScrapeCreators transcript fallback rescued z233BDpDpQg after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued YcUPTY7HsDc after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for z233BDpDpQg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for z233BDpDpQg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for hg_o97J1DoA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for hg_o97J1DoA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued MYtb9GYHjRA after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued CQ14s6LD4Bg after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued YcUPTY7HsDc after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for o835zSNdUDc (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for o835zSNdUDc: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for CQ14s6LD4Bg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for CQ14s6LD4Bg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued hg_o97J1DoA after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for o835zSNdUDc (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for o835zSNdUDc: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for o835zSNdUDc (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for o835zSNdUDc: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[Instagram] Got captions for 5/5 reels
+[YouTube] ScrapeCreators transcript fallback rescued z233BDpDpQg after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued CQ14s6LD4Bg after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued o835zSNdUDc after the keyless fetch cascade failed
+[YouTube] Got transcripts for 6/6 videos (0 failed, 6 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] ScrapeCreators transcript fallback rescued o835zSNdUDc after the keyless fetch cascade failed
+[YouTube] Got transcripts for 6/6 videos (0 failed, 6 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[Instagram] Got captions for 5/5 reels
+[YouTube] ScrapeCreators transcript fallback rescued o835zSNdUDc after the keyless fetch cascade failed
+[YouTube] Got transcripts for 6/6 videos (0 failed, 6 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[Instagram] Got captions for 5/5 reels
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[PM] Searching for 'gautam gambhir india' with queries: ['gautam gambhir india', 'gautam', 'gambhir', 'india'] (pages=3)
+[PM] Domain expansion queries: ['Main Election', 'Global Elections']
+[PM] Found 29 unique events across 6 queries
+[PM] Filtered 29 noise events (topic: 'Gautam Gambhir India cricket')
+✓ Research complete (93.0s) - Reddit: 17 threads, YouTube: 12 videos, TikTok: 15 videos, Instagram: 17 reels, HN: 11 stories, Polymarket: 0 markets, Github: 13 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - Your SC key also powers Threads, Pinterest and YouTube comments. Add them to INCLUDE_SOURCES in your .env to enable.
+
+last30days has no affiliation with any API provider.
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/gautam-gambhir-india-cricket-raw-cricket-r2.md

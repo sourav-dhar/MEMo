@@ -1,7 +1,7 @@
 """Modal LoRA trainer for the memory model.
 
 Usage:
-    modal run scripts/train_modal.py --train-file runs/train/freshcorpus.jsonl --base Qwen/Qwen3-0.6B --run-name freshcorpus
+    modal run scripts/train_modal.py --train-file runs/train/freshcorpus.jsonl --base Qwen/Qwen2.5-1.5B-Instruct --run-name freshcorpus
     modal run scripts/train_modal.py --smoke          # 10 steps on 32 pairs
 
 Hyperparameters follow the plan's Global Constraints (paper App. F + O):
@@ -39,7 +39,7 @@ LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", 
 @app.function(image=image, gpu=GPU, volumes={"/vol": volume}, timeout=4 * 3600)
 def train(
     train_jsonl: str,
-    base_model: str = "Qwen/Qwen3-0.6B",
+    base_model: str = "Qwen/Qwen2.5-1.5B-Instruct",
     run_name: str = "run",
     epochs: int = 4,
     lora_r: int = 32,
@@ -144,7 +144,7 @@ def train(
 @app.local_entrypoint()
 def main(
     train_file: str = "",
-    base: str = "Qwen/Qwen3-0.6B",
+    base: str = "Qwen/Qwen2.5-1.5B-Instruct",
     run_name: str = "",
     epochs: int = 4,
     smoke: bool = False,
