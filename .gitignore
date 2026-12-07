@@ -1,0 +1,22 @@
+# local artifacts
+paper.txt
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# secrets & env
+.env
+*.key
+
+# large / generated data
+data/raw/
+*.safetensors
+*.gguf
+*.sqlite
+
+# OS noise
+.DS_Store

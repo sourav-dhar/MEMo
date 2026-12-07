@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" font-family="'SF Mono','Fira Code',Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1021"/>
+      <stop offset="100%" stop-color="#101a3a"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="corePulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="980" height="300" rx="14" fill="url(#bg)"/>
+
+  <!-- faint grid -->
+  <g stroke="#334155" stroke-opacity="0.18">
+    <path d="M0 60 H980 M0 120 H980 M0 180 H980 M0 240 H980"/>
+    <path d="M140 0 V300 M280 0 V300 M420 0 V300 M560 0 V300 M700 0 V300 M840 0 V300"/>
+  </g>
+
+  <!-- title -->
+  <text x="40" y="78" font-size="52" font-weight="bold" fill="url(#title)" filter="url(#glow)">MEMo</text>
+  <text x="200" y="76" font-size="17" fill="#94a3b8">Memory as a Model &#183; arXiv 2605.15156</text>
+  <text x="42" y="106" font-size="14" fill="#64748b">knowledge lives in a tiny model&#8217;s weights &#8212; the big LLM just asks good questions
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="5s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- ====== pipeline diagram ====== -->
+  <!-- corpus -->
+  <g transform="translate(60,170)">
+    <rect x="0" y="0" width="120" height="76" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="60" y="30" font-size="13" fill="#7dd3fc" text-anchor="middle">&#128218; corpus</text>
+    <text x="60" y="52" font-size="10" fill="#64748b" text-anchor="middle">documents D</text>
+    <rect x="0" y="0" width="120" height="76" rx="10" fill="none" stroke="#38bdf8" stroke-opacity="0.5">
+      <animate attributeName="stroke-opacity" values="0.1;0.6;0.1" dur="3s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- generator -->
+  <g transform="translate(250,170)">
+    <rect x="0" y="0" width="150" height="76" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="75" y="26" font-size="13" fill="#fcd34d" text-anchor="middle">&#9881;&#65039; generator</text>
+    <text x="75" y="46" font-size="10" fill="#64748b" text-anchor="middle">5-step reflection</text>
+    <text x="75" y="62" font-size="10" fill="#64748b" text-anchor="middle">QA synthesis</text>
+  </g>
+
+  <!-- memory core -->
+  <g transform="translate(500,208)">
+    <circle r="56" fill="url(#corePulse)">
+      <animate attributeName="r" values="46;62;46" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="40" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2" filter="url(#glow)"/>
+    <circle r="40" fill="none" stroke="#c4b5fd" stroke-width="1" stroke-dasharray="6 10">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <text y="-2" font-size="12" fill="#ddd6fe" text-anchor="middle">memory</text>
+    <text y="14" font-size="9" fill="#8b85c1" text-anchor="middle">~1B params</text>
+  </g>
+
+  <!-- executive -->
+  <g transform="translate(660,170)">
+    <rect x="0" y="0" width="150" height="76" rx="10" fill="#0f172a" stroke="#f472b6" stroke-width="1.5"/>
+    <text x="75" y="26" font-size="13" fill="#f9a8d4" text-anchor="middle">&#129504; executive</text>
+    <text x="75" y="46" font-size="10" fill="#64748b" text-anchor="middle">frozen LLM</text>
+    <text x="75" y="62" font-size="10" fill="#64748b" text-anchor="middle">3-stage protocol</text>
+  </g>
+
+  <!-- user -->
+  <g transform="translate(880,186)">
+    <circle cx="22" cy="22" r="26" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="22" y="20" font-size="14" text-anchor="middle" fill="#6ee7b7">&#128100;</text>
+    <text x="22" y="38" font-size="9" fill="#64748b" text-anchor="middle">user</text>
+  </g>
+
+  <!-- flows: corpus -> generator -> memory (training) -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path d="M182 208 H248" stroke="#38bdf8" stroke-dasharray="7 7">
+      <animate attributeName="stroke-dashoffset" values="28;0" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M402 208 H456" stroke="#fbbf24" stroke-dasharray="7 7">
+      <animate attributeName="stroke-dashoffset" values="28;0" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <!-- executive <-> memory (query / answer) -->
+    <path d="M658 196 Q600 180 548 196" stroke="#f472b6" stroke-dasharray="6 8">
+      <animate attributeName="stroke-dashoffset" values="0;-28" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M548 226 Q600 244 658 226" stroke="#a78bfa" stroke-dasharray="6 8">
+      <animate attributeName="stroke-dashoffset" values="28;0" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+    <!-- user <-> executive -->
+    <path d="M812 200 H872" stroke="#34d399" stroke-dasharray="5 7">
+      <animate attributeName="stroke-dashoffset" values="0;-24" dur="1.6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M872 218 H812" stroke="#34d399" stroke-opacity="0.5" stroke-dasharray="5 7">
+      <animate attributeName="stroke-dashoffset" values="0;-24" dur="1.6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- flow labels -->
+  <text x="215" y="196" font-size="9" fill="#38bdf8" text-anchor="middle">facts</text>
+  <text x="429" y="196" font-size="9" fill="#fbbf24" text-anchor="middle">SFT</text>
+  <text x="603" y="176" font-size="9" fill="#f472b6" text-anchor="middle">sub-queries</text>
+  <text x="603" y="258" font-size="9" fill="#a78bfa" text-anchor="middle">answers</text>
+
+  <!-- traveling knowledge particles -->
+  <circle r="3.5" fill="#7dd3fc" filter="url(#glow)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M182 208 H456"/>
+  </circle>
+  <circle r="3" fill="#f472b6" filter="url(#glow)">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M658 196 Q600 180 548 196"/>
+  </circle>
+  <circle r="3" fill="#a78bfa" filter="url(#glow)">
+    <animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M548 226 Q600 244 658 226"/>
+  </circle>
+</svg>
