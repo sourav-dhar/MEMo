@@ -59,7 +59,7 @@
       ]
     },
     {
-      "question": "What was the reported valuation target for the Chinese AI lab behind the Kimi K3 model, and which US company accused it of holding about 23 million conversations with Claude?",
+      "question": "Which American AI developer claimed that Moonshot, maker of Kimi K3, ran roughly 23 million exchanges with its chatbot, and what top-end valuation was Moonshot reported to be seeking?",
       "answer": "As much as $50 billion; Anthropic made the accusation.",
       "hops": 2,
       "docs": [
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "question": "Which three organizations were named as looking to bring Claude on-premises with AWS AI Factories?",
+      "question": "Name the three customers that Amazon Web Services said want Claude running inside their own data centers through its AI Factories offering.",
       "answer": "Akbank, Forlex and Petrobras.",
       "hops": 1,
       "docs": [

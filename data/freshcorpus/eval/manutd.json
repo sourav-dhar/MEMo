@@ -1,7 +1,7 @@
 {
   "answerable": [
     {
-      "question": "Which opponent did Manchester United lose 4-1 to in the Champions League on 21 October 2026, extending a winless run to seven games?",
+      "question": "Who handed Manchester United a 4-1 Champions League defeat on 21 October 2026, leaving them seven games without a win?",
       "answer": "Como",
       "hops": 1,
       "docs": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "question": "Which defender, monitored by United for January, is described as being unlikely to be offered fresh terms, and what did Pochettino say new signings would need to do in the Premier League?",
+      "question": "According to Sky Sports, which United defender is unlikely to receive a contract extension, and what did Pochettino say new arrivals must show in the Premier League?",
       "answer": "Lisandro Martinez is unlikely to be offered fresh terms (Sky Sports); Pochettino said any new signings need to perform perfectly in the Premier League and that the profile will be important.",
       "hops": 2,
       "docs": [
