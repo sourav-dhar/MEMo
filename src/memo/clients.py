@@ -1,0 +1,111 @@
+"""LLM clients: one OpenAI-compatible implementation covers Groq, Gemini,
+Anthropic, and any vLLM endpoint; a FakeClient keeps every test offline.
+
+Each paid call is cached in sqlite (keyed on model + temperature + messages)
+and recorded in the cost ledger before the response is returned.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+from pathlib import Path
+from typing import Protocol
+
+from memo.config import RoleConfig, price
+from memo.ledger import Ledger
+
+
+class Chat(Protocol):
+    def complete(
+        self, messages: list[dict], temperature: float, max_tokens: int = 1024
+    ) -> str: ...
+
+
+class FakeClient:
+    """Scripted responses for tests. A list plays in order; a dict maps
+    a substring of the last user message to its response."""
+
+    def __init__(self, responses: list[str] | dict[str, str]):
+        self.responses = responses
+        self.calls: list[dict] = []
+        self._i = 0
+
+    def complete(self, messages: list[dict], temperature: float, max_tokens: int = 1024) -> str:
+        self.calls.append({"messages": messages, "temperature": temperature})
+        if isinstance(self.responses, dict):
+            last = messages[-1]["content"]
+            for key, value in self.responses.items():
+                if key in last:
+                    return value
+            raise KeyError(f"FakeClient has no response for: {last[:120]!r}")
+        out = self.responses[self._i]
+        self._i += 1
+        return out
+
+
+class OpenAICompatClient:
+    def __init__(
+        self,
+        cfg: RoleConfig,
+        ledger: Ledger,
+        cache_path: Path | str,
+        kind: str,
+        cap: float | None = None,
+    ):
+        self.cfg = cfg
+        self.ledger = ledger
+        self.kind = kind
+        self.cap = cap
+        self._db = sqlite3.connect(str(cache_path))
+        self._db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT)")
+        self._db.commit()
+        self._sdk = None
+
+    def _cache_key(self, messages: list[dict], temperature: float, max_tokens: int) -> str:
+        payload = json.dumps(
+            [self.cfg.model, temperature, max_tokens, messages], sort_keys=True
+        )
+        return hashlib.sha256(payload.encode()).hexdigest()
+
+    def _api_call(
+        self, messages: list[dict], temperature: float, max_tokens: int
+    ) -> tuple[str, int, int]:
+        """Returns (text, prompt_tokens, completion_tokens). Monkeypatched in tests."""
+        if self._sdk is None:
+            from openai import OpenAI
+
+            self._sdk = OpenAI(base_url=self.cfg.base_url, api_key=self.cfg.api_key)
+        resp = self._sdk.chat.completions.create(
+            model=self.cfg.model,
+            messages=messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
+        usage = resp.usage
+        return (
+            resp.choices[0].message.content or "",
+            usage.prompt_tokens if usage else 0,
+            usage.completion_tokens if usage else 0,
+        )
+
+    def complete(self, messages: list[dict], temperature: float, max_tokens: int = 1024) -> str:
+        key = self._cache_key(messages, temperature, max_tokens)
+        row = self._db.execute("SELECT value FROM cache WHERE key = ?", (key,)).fetchone()
+        if row is not None:
+            return row[0]
+
+        if self.cap is not None:
+            self.ledger.check(self.kind, self.cap)
+        text, prompt_tokens, completion_tokens = self._api_call(messages, temperature, max_tokens)
+        usd = price(self.cfg.model, prompt_tokens, completion_tokens)
+        self.ledger.record(
+            self.kind,
+            self.cfg.model,
+            usd,
+            {"prompt_tokens": prompt_tokens, "completion_tokens": completion_tokens},
+        )
+        self._db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, text))
+        self._db.commit()
+        return text
