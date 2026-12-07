@@ -54,3 +54,41 @@ def test_call_appends_ledger_before_return(tmp_path, monkeypatch):
 
     assert ledger.spent("synth") >= 0.0
     assert len(ledger.path.read_text().splitlines()) == 1
+
+
+def _bad_request(message: str):
+    """An openai.BadRequestError without needing an HTTP response object."""
+    import openai
+
+    class _Err(openai.BadRequestError):
+        def __init__(self, msg):
+            Exception.__init__(self, msg)
+
+    return _Err(message)
+
+
+def test_retries_without_temperature_when_model_rejects_it(tmp_path):
+    """Newer models reject `temperature`; the client must retry once without it."""
+    import types
+
+    import openai
+
+    seen = []
+
+    class FakeCompletions:
+        def create(self, **kwargs):
+            seen.append(dict(kwargs))
+            if "temperature" in kwargs:
+                raise _bad_request("`temperature` is deprecated for this model.")
+            msg = types.SimpleNamespace(content="ok")
+            usage = types.SimpleNamespace(prompt_tokens=3, completion_tokens=1)
+            return types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=msg)], usage=usage
+            )
+
+    cfg = RoleConfig(base_url="http://x", api_key="k", model="claude-sonnet-5-5")
+    client = OpenAICompatClient(cfg, Ledger(tmp_path / "l.jsonl"), tmp_path / "c.sqlite", "corpus")
+    client._sdk = types.SimpleNamespace(chat=types.SimpleNamespace(completions=FakeCompletions()))
+
+    assert client.complete(MSGS, temperature=0.2) == "ok"
+    assert "temperature" in seen[0] and "temperature" not in seen[1]

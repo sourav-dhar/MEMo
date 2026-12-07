@@ -1,0 +1,154 @@
+/last30days · researching: Gautam Gambhir India cricket
+⏳ [95mProcessing[0m Finding patterns...
+[Planner] Plan: intent=breaking_news, freshness=strict_recent, cluster_mode=story, subqueries=3, source=external
+[Planner]   sq1 label=primary search="Gautam Gambhir India head coach" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq2 label=team search="Indian cricket team Test series" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq3 label=stars search="Virat Kohli Rohit Sharma Shubman Gill" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[HN] Searching for 'gautam gambhir india head coach' (raw: 'Gautam Gambhir India head coach', since 2026-11-07, count=30)
+[YouTube] Searching YouTube for 'gautam gambhir india cricket' (since 2026-11-07, count=8)
+[PM] Searching for 'Gautam Gambhir India head coach' with queries: ['Gautam Gambhir India head coach', 'Gautam', 'Gambhir', 'India', 'head', 'coach'] (pages=3)
+[HN] Searching for 'indian cricket team test series' (raw: 'Indian cricket team Test series', since 2026-11-07, count=30)
+[YouTube] YouTube search awaiting in-flight query for 'gautam gambhir india cricket'
+[PM] Searching for 'Indian cricket team Test series' with queries: ['Indian cricket team Test series', 'Indian', 'cricket', 'Test'] (pages=3)
+[HN] Searching for 'virat kohli rohit sharma shubman gill' (raw: 'Virat Kohli Rohit Sharma Shubman Gill', since 2026-11-07, count=30)
+[PM] Searching for 'Virat Kohli Rohit Sharma Shubman Gill' with queries: ['Virat Kohli Rohit Sharma Shubman Gill', 'Virat', 'Kohli', 'Rohit', 'Sharma', 'Shubman'] (pages=3)
+[YouTube] YouTube search awaiting in-flight query for 'gautam gambhir india cricket'
+[GitHub] Searching for 'gautam gambhir india head coach' (raw: 'Gautam Gambhir India head coach', since 2026-11-07, count=30)
+[GitHub] Searching for 'indian cricket team test series' (raw: 'Indian cricket team Test series', since 2026-11-07, count=30)
+[GitHub] Searching for 'virat kohli rohit sharma shubman gill' (raw: 'Virat Kohli Rohit Sharma Shubman Gill', since 2026-11-07, count=30)
+[HN] Filtered 1/1 low-engagement stories
+[HN] Found 0 stories
+[HN] Filtered 6/13 low-engagement stories
+[HN] Found 7 stories
+[HN] Prefix filter removed 7/7 false-positive hits for 'Virat Kohli Rohit Sharma Shubman Gill'
+[GitHub] Found 0 issues/PRs
+[HN] Filtered 31/60 low-engagement stories
+[HN] Found 29 stories
+[HN] Prefix filter removed 18/29 false-positive hits for 'Indian cricket team Test series'
+[GitHub] Found 1 issues/PRs
+[GitHub] Enriching top 1 items with comments
+[PM] Domain expansion queries: ['Games', 'International Cricket']
+[PM] Domain expansion queries: ['Games', 'Tennis']
+[PM] Domain expansion queries: ['Geopolitics', 'Hide From New']
+[GitHub] Found 15 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Found 59 unique events across 6 queries
+[PM] Filtered 40 noise events (topic: 'Gautam Gambhir India cricket')
+[PM] Found 43 unique events across 8 queries
+[PM] Filtered 40 noise events (topic: 'Gautam Gambhir India cricket')
+[PM] Found 51 unique events across 8 queries
+[PM] Filtered 51 noise events (topic: 'Gautam Gambhir India cricket')
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[YouTube] Found 7 videos within date range
+[YouTube] Searching YouTube for 'gautam gambhir india cricket review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'gautam gambhir india cricket review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'gautam gambhir india cricket review reaction breakdown'
+[YouTube] Found 7 videos within date range
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['MYtb9GYHjRA', 'YcUPTY7HsDc', 'z233BDpDpQg', 'hg_o97J1DoA', 'CQ14s6LD4Bg', '66IPSGXSaL0']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['MYtb9GYHjRA', 'YcUPTY7HsDc', 'z233BDpDpQg', 'hg_o97J1DoA', 'CQ14s6LD4Bg', '66IPSGXSaL0']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['MYtb9GYHjRA', 'YcUPTY7HsDc', 'z233BDpDpQg', 'hg_o97J1DoA', 'CQ14s6LD4Bg', '66IPSGXSaL0']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] yt-dlp transcript transient failure for z233BDpDpQg (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for hg_o97J1DoA (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for MYtb9GYHjRA (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for MYtb9GYHjRA (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for YcUPTY7HsDc (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for YcUPTY7HsDc (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for z233BDpDpQg (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for hg_o97J1DoA (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for CQ14s6LD4Bg (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for MYtb9GYHjRA (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for YcUPTY7HsDc (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for z233BDpDpQg (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for hg_o97J1DoA (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for CQ14s6LD4Bg (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for z233BDpDpQg (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for hg_o97J1DoA (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 66IPSGXSaL0 (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for MYtb9GYHjRA (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for MYtb9GYHjRA (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for YcUPTY7HsDc (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for YcUPTY7HsDc (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for z233BDpDpQg (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for hg_o97J1DoA (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for CQ14s6LD4Bg (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for MYtb9GYHjRA (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for z233BDpDpQg (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for hg_o97J1DoA (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for CQ14s6LD4Bg (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for z233BDpDpQg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for z233BDpDpQg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for z233BDpDpQg
+[YouTube] yt-dlp transcript transient failure for 66IPSGXSaL0 (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for MYtb9GYHjRA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for MYtb9GYHjRA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for MYtb9GYHjRA
+[YouTube] yt-dlp transcript failed for MYtb9GYHjRA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for MYtb9GYHjRA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for MYtb9GYHjRA
+[YouTube] yt-dlp transcript failed for YcUPTY7HsDc (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for YcUPTY7HsDc: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for YcUPTY7HsDc
+[YouTube] yt-dlp transcript failed for YcUPTY7HsDc (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for YcUPTY7HsDc: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for YcUPTY7HsDc
+[YouTube] yt-dlp transcript failed for z233BDpDpQg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for z233BDpDpQg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for z233BDpDpQg
+[YouTube] yt-dlp transcript failed for hg_o97J1DoA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for hg_o97J1DoA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for hg_o97J1DoA
+[YouTube] yt-dlp transcript failed for CQ14s6LD4Bg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for CQ14s6LD4Bg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for CQ14s6LD4Bg
+[YouTube] yt-dlp transcript transient failure for 66IPSGXSaL0 (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for z233BDpDpQg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for z233BDpDpQg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for z233BDpDpQg
+[YouTube] yt-dlp transcript failed for hg_o97J1DoA (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for hg_o97J1DoA: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for hg_o97J1DoA
+[YouTube] yt-dlp transcript failed for CQ14s6LD4Bg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for CQ14s6LD4Bg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for CQ14s6LD4Bg
+[YouTube] yt-dlp transcript failed for 66IPSGXSaL0 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 66IPSGXSaL0: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 66IPSGXSaL0
+[YouTube] Got transcripts for 2/6 videos (4 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript transient failure for 66IPSGXSaL0 (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Got transcripts for 1/6 videos (5 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] yt-dlp transcript failed for 66IPSGXSaL0 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 66IPSGXSaL0: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 66IPSGXSaL0
+[YouTube] Got transcripts for 2/6 videos (4 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[PM] Searching for 'gautam gambhir india' with queries: ['gautam gambhir india', 'gautam', 'gambhir', 'india'] (pages=3)
+[PM] Domain expansion queries: ['Main Election', 'Global Elections']
+[PM] Found 29 unique events across 6 queries
+[PM] Filtered 29 noise events (topic: 'Gautam Gambhir India cricket')
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[GitHub] Star enrichment: fetching 1 repos
+[GitHub] Star enrichment: annotated 1 candidates
+✓ Research complete (149.8s) - Reddit: 0 threads, YouTube: 17 videos, HN: 11 stories, Polymarket: 0 markets, Github: 13 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+Degraded: YouTube.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - YouTube returned 17 videos but only 5 transcripts captured. The most common remaining cause is a stale yt-dlp binary - YouTube's caption format changes frequently and old binaries silently fail every transcript. Update via your package manager: scoop update yt-dlp (Windows), brew upgrade yt-dlp (macOS), or pip install -U yt-dlp.
+
+Bonus: TikTok and Instagram are available with a free ScrapeCreators key at scrapecreators.com (no affiliation).
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/gautam-gambhir-india-cricket-raw-cricket.md

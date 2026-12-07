@@ -1,0 +1,109 @@
+/last30days · researching: Nvidia Jensen Huang
+⏳ [95mProcessing[0m Finding patterns...
+[Planner] Plan: intent=breaking_news, freshness=strict_recent, cluster_mode=story, subqueries=3, source=external
+[Planner]   sq1 label=primary search="Nvidia Jensen Huang" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq2 label=legal search="Nvidia lawsuit trial court" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq3 label=business search="Nvidia earnings China export chips" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[HN] Searching for 'nvidia jensen huang' (raw: 'Nvidia Jensen Huang', since 2026-11-07, count=30)
+[PM] Searching for 'Nvidia Jensen Huang' with queries: ['Nvidia Jensen Huang', 'Nvidia', 'Jensen', 'Huang'] (pages=3)
+[YouTube] Searching YouTube for 'nvidia jensen huang' (since 2026-11-07, count=8)
+[HN] Searching for 'nvidia lawsuit trial court' (raw: 'Nvidia lawsuit trial court', since 2026-11-07, count=30)
+[PM] Searching for 'Nvidia lawsuit trial court' with queries: ['Nvidia lawsuit trial court', 'Nvidia', 'lawsuit', 'trial', 'court'] (pages=3)
+[YouTube] YouTube search awaiting in-flight query for 'nvidia jensen huang'
+[YouTube] YouTube search awaiting in-flight query for 'nvidia jensen huang'
+[HN] Searching for 'nvidia earnings china export chips' (raw: 'Nvidia earnings China export chips', since 2026-11-07, count=30)
+[PM] Searching for 'Nvidia earnings China export chips' with queries: ['Nvidia earnings China export chips', 'Nvidia', 'earnings', 'China', 'export', 'chips'] (pages=3)
+[GitHub] Searching for 'nvidia lawsuit trial court' (raw: 'Nvidia lawsuit trial court', since 2026-11-07, count=30)
+[GitHub] Searching for 'nvidia jensen huang' (raw: 'Nvidia Jensen Huang', since 2026-11-07, count=30)
+[GitHub] Searching for 'nvidia earnings china export chips' (raw: 'Nvidia earnings China export chips', since 2026-11-07, count=30)
+[HN] Filtered 7/60 low-engagement stories
+[HN] Found 30 stories
+[HN] Prefix filter removed 6/30 false-positive hits for 'Nvidia earnings China export chips'
+[HN] Filtered 3/60 low-engagement stories
+[HN] Found 30 stories
+[HN] Found 30 stories
+[GitHub] Found 14 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Domain expansion queries: ['Tech', 'AI']
+[PM] Domain expansion queries: ['Tech', 'Jensen Huang']
+[PM] Domain expansion queries: ['Finance', 'Tech']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Found 35 unique events across 6 queries
+[PM] Filtered 22 noise events (topic: 'Nvidia Jensen Huang')
+[PM] Found 44 unique events across 7 queries
+[PM] Filtered 42 noise events (topic: 'Nvidia Jensen Huang')
+[RedditKeyless] Tier 1 (RSS) 0 posts; score-only; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; score-only; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; score-only; 0 scored cards
+[PM] Found 58 unique events across 8 queries
+[PM] Filtered 54 noise events (topic: 'Nvidia Jensen Huang')
+[YouTube] Found 8 videos within date range
+[YouTube] Searching YouTube for 'nvidia jensen huang review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'nvidia jensen huang review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'nvidia jensen huang review reaction breakdown'
+[YouTube] Found 8 videos within date range
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['s8jwYhmjGI4', '_WePxzq1kC8', '-gD7V4V5M4c', '6SzPVpLXdIs', 'hi9Uugh_aoQ', '5W75hignb0s']
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['s8jwYhmjGI4', '_WePxzq1kC8', '-gD7V4V5M4c', '6SzPVpLXdIs', 'hi9Uugh_aoQ', '5W75hignb0s']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['s8jwYhmjGI4', '_WePxzq1kC8', '-gD7V4V5M4c', '6SzPVpLXdIs', 'hi9Uugh_aoQ', '5W75hignb0s']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] yt-dlp found no captions for s8jwYhmjGI4, trying direct HTTP fallback
+[YouTube] yt-dlp found no captions for _WePxzq1kC8, trying direct HTTP fallback
+[YouTube] Direct transcript: no caption tracks for s8jwYhmjGI4
+[YouTube] No transcript available for s8jwYhmjGI4
+[YouTube] No transcript available for _WePxzq1kC8
+[YouTube] yt-dlp found no captions for hi9Uugh_aoQ, trying direct HTTP fallback
+[YouTube] Direct transcript: no caption tracks for hi9Uugh_aoQ
+[YouTube] No transcript available for hi9Uugh_aoQ
+[YouTube] yt-dlp found no captions for s8jwYhmjGI4, trying direct HTTP fallback
+[YouTube] Direct transcript: no caption tracks for s8jwYhmjGI4
+[YouTube] No transcript available for s8jwYhmjGI4
+[YouTube] yt-dlp found no captions for _WePxzq1kC8, trying direct HTTP fallback
+[YouTube] No transcript available for _WePxzq1kC8
+[YouTube] yt-dlp found no captions for hi9Uugh_aoQ, trying direct HTTP fallback
+[YouTube] Direct transcript: no caption tracks for hi9Uugh_aoQ
+[YouTube] No transcript available for hi9Uugh_aoQ
+[YouTube] yt-dlp found no captions for s8jwYhmjGI4, trying direct HTTP fallback
+[YouTube] yt-dlp found no captions for _WePxzq1kC8, trying direct HTTP fallback
+[YouTube] Direct transcript: no caption tracks for s8jwYhmjGI4
+[YouTube] No transcript available for s8jwYhmjGI4
+[YouTube] No transcript available for _WePxzq1kC8
+[YouTube] yt-dlp found no captions for hi9Uugh_aoQ, trying direct HTTP fallback
+[YouTube] Direct transcript: no caption tracks for hi9Uugh_aoQ
+[YouTube] No transcript available for hi9Uugh_aoQ
+[YouTube] yt-dlp transcript transient failure for 5W75hignb0s (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Got transcripts for 3/6 videos (3 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript transient failure for 5W75hignb0s (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] yt-dlp transcript transient failure for 5W75hignb0s (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Got transcripts for 3/6 videos (3 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] yt-dlp transcript failed for 5W75hignb0s (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 5W75hignb0s: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 5W75hignb0s
+[YouTube] Got transcripts for 2/6 videos (4 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[RedditKeyless] Tier 1 (RSS) 0 posts; score-only; 0 scored cards
+[GitHub] Star enrichment: fetching 7 repos
+[GitHub] Star enrichment: annotated 8 candidates
+✓ Research complete (97.2s) - Reddit: 0 threads, YouTube: 14 videos, HN: 35 stories, Polymarket: 6 markets, Github: 12 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+Degraded: YouTube.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - YouTube returned 14 videos but only 3 transcripts captured (2 of those had captions disabled by the uploader, which is a separate cause and not fixable on your end). The most common remaining cause is a stale yt-dlp binary - YouTube's caption format changes frequently and old binaries silently fail every transcript. Update via your package manager: scoop update yt-dlp (Windows), brew upgrade yt-dlp (macOS), or pip install -U yt-dlp.
+
+Bonus: TikTok and Instagram are available with a free ScrapeCreators key at scrapecreators.com (no affiliation).
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/nvidia-jensen-huang-raw-nvidia.md

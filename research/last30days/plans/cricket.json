@@ -1,0 +1,4 @@
+{"intent":"breaking_news","freshness_mode":"strict_recent","cluster_mode":"story","subqueries":[
+{"label":"primary","search_query":"Gautam Gambhir India head coach","ranking_query":"What is the Gautam Gambhir controversy and what has he said or done as India head coach in the last 30 days?","sources":["reddit","x","youtube","tiktok","instagram","hackernews","polymarket"],"weight":1.0},
+{"label":"team","search_query":"Indian cricket team Test series","ranking_query":"What are the latest Indian cricket team results, series and selection news?","sources":["reddit","youtube","polymarket"],"weight":0.9},
+{"label":"stars","search_query":"Virat Kohli Rohit Sharma Shubman Gill","ranking_query":"What is the latest on Kohli, Rohit Sharma and Shubman Gill and Indian team selection?","sources":["reddit","youtube"],"weight":0.6}]}

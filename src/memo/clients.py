@@ -77,12 +77,14 @@ class OpenAICompatClient:
             from openai import OpenAI
 
             self._sdk = OpenAI(base_url=self.cfg.base_url, api_key=self.cfg.api_key)
-        resp = self._sdk.chat.completions.create(
-            model=self.cfg.model,
-            messages=messages,
-            temperature=temperature,
-            max_tokens=max_tokens,
-        )
+        kwargs = dict(model=self.cfg.model, messages=messages, max_tokens=max_tokens)
+        try:
+            resp = self._sdk.chat.completions.create(temperature=temperature, **kwargs)
+        except Exception as exc:
+            # Newer models (e.g. Claude 5.x) reject `temperature`; retry once without it.
+            if "temperature" not in str(exc).lower():
+                raise
+            resp = self._sdk.chat.completions.create(**kwargs)
         usage = resp.usage
         return (
             resp.choices[0].message.content or "",

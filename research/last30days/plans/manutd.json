@@ -1,0 +1,5 @@
+{"intent":"breaking_news","freshness_mode":"strict_recent","cluster_mode":"story","subqueries":[
+{"label":"primary","search_query":"Manchester United","ranking_query":"What are the most important Manchester United news stories, results, and club developments in the last 30 days?","sources":["reddit","x","youtube","tiktok","instagram","hackernews","polymarket"],"weight":1.0},
+{"label":"manager","search_query":"Manchester United manager Pochettino","ranking_query":"What is happening with the Manchester United manager and head coach situation?","sources":["reddit","youtube","polymarket"],"weight":0.8},
+{"label":"ownership","search_query":"Manchester United Glazer fan protest","ranking_query":"What is happening with Manchester United ownership, the Glazers, Ratcliffe and fan protests?","sources":["reddit","youtube"],"weight":0.7},
+{"label":"transfers","search_query":"Manchester United transfer news","ranking_query":"What are the latest Manchester United transfer rumours and signings?","sources":["reddit","youtube","polymarket"],"weight":0.7}]}

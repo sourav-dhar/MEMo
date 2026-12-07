@@ -1,0 +1,248 @@
+/last30days · researching: Manchester United
+⏳ [95mProcessing[0m Crunching the data...
+[Planner] Plan: intent=breaking_news, freshness=strict_recent, cluster_mode=story, subqueries=4, source=external
+[Planner]   sq1 label=primary search="Manchester United" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq2 label=manager search="Manchester United manager Pochettino" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq3 label=ownership search="Manchester United Glazer fan protest" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq4 label=transfers search="Manchester United transfer news" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[TikTok] Searching TikTok for 'manchester united' (depth=default, count=20)
+[Instagram] Searching Instagram for 'manchester united' (depth=default, count=20)
+[HN] Searching for 'manchester united' (raw: 'Manchester United', since 2026-11-07, count=30)
+[YouTube] Searching YouTube for 'manchester united' (since 2026-11-07, count=8)
+[PM] Searching for 'Manchester United' with queries: ['Manchester United', 'Manchester', 'United'] (pages=3)
+[TikTok] Searching TikTok for 'manchester united' (depth=default, count=20)
+[Instagram] Searching Instagram for 'manchester united' (depth=default, count=20)
+[YouTube] YouTube search awaiting in-flight query for 'manchester united'
+[HN] Searching for 'manchester united manager pochettino' (raw: 'Manchester United manager Pochettino', since 2026-11-07, count=30)
+[PM] Searching for 'Manchester United manager Pochettino' with queries: ['Manchester United manager Pochettino', 'Manchester', 'United', 'manager', 'Pochettino'] (pages=3)
+[GitHub] Searching for 'manchester united manager pochettino' (raw: 'Manchester United manager Pochettino', since 2026-11-07, count=30)
+[GitHub] Searching for 'manchester united' (raw: 'Manchester United', since 2026-11-07, count=30)
+[RedditKeyless] Dedicated lane: 0 posts from ['reddevils']
+[HN] Found 1 stories
+[HN] Prefix filter removed 1/1 false-positive hits for 'Manchester United manager Pochettino'
+[TikTok] Searching TikTok for 'manchester united' (depth=default, count=20)
+[HN] Found 1 stories
+[HN] Prefix filter removed 1/1 false-positive hits for 'Manchester United'
+[Instagram] Searching Instagram for 'manchester united' (depth=default, count=20)
+[RedditKeyless] Dedicated lane: 0 posts from ['reddevils']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Domain expansion queries: ['Soccer', 'EPL']
+[PM] Domain expansion queries: ['Soccer', 'EPL']
+[YouTube] YouTube search awaiting in-flight query for 'manchester united'
+[RedditKeyless] Dedicated lane: 0 posts from ['reddevils']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Found 43 unique events across 5 queries
+[PM] Filtered 21 noise events (topic: 'Manchester United')
+[PM] Dropped 1 Polymarket items below per-item relevance floor (0.1)
+[HN] Searching for 'manchester united glazer fan protest' (raw: 'Manchester United Glazer fan protest', since 2026-11-07, count=30)
+[PM] Found 48 unique events across 7 queries
+[PM] Filtered 26 noise events (topic: 'Manchester United')
+[PM] Dropped 1 Polymarket items below per-item relevance floor (0.1)
+[PM] Searching for 'Manchester United Glazer fan protest' with queries: ['Manchester United Glazer fan protest', 'Manchester', 'United', 'Glazer', 'fan', 'protest'] (pages=3)
+[GitHub] Searching for 'manchester united glazer fan protest' (raw: 'Manchester United Glazer fan protest', since 2026-11-07, count=30)
+[HN] Found 1 stories
+[HN] Prefix filter removed 1/1 false-positive hits for 'Manchester United Glazer fan protest'
+[RedditKeyless] Dedicated lane: 0 posts from ['reddevils']
+[GitHub] Found 2 issues/PRs
+[GitHub] Enriching top 2 items with comments
+[TikTok] Searching TikTok for 'manchester united' (depth=default, count=20)
+[PM] Domain expansion queries: ['Soccer', 'Games']
+[PM] Found 79 unique events across 8 queries
+[PM] Filtered 55 noise events (topic: 'Manchester United')
+[PM] Dropped 1 Polymarket items below per-item relevance floor (0.1)
+[Instagram] Searching Instagram for 'manchester united' (depth=default, count=20)
+[TikTok] ScrapeCreators error: HTTP 500: Internal Server Error
+[TikTok] Searching TikTok for 'manchester united edit reaction trend' (depth=default, count=20)
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Manchester United' into 1 queries: ['manchester united']
+[Reddit] Searching pre-resolved subreddits: ['soccer', 'PremierLeague']
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Manchester United' into 1 queries: ['manchester united']
+[Reddit] Searching pre-resolved subreddits: ['soccer', 'PremierLeague']
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Manchester United' into 1 queries: ['manchester united']
+[Reddit] Searching pre-resolved subreddits: ['soccer', 'PremierLeague']
+[TikTok] Found 11 TikTok videos
+[TikTok] Searching TikTok for 'manchester united edit reaction trend' (depth=default, count=20)
+[TikTok] Found 10 TikTok videos
+[TikTok] Searching TikTok for 'manchester united edit reaction trend' (depth=default, count=20)
+[TikTok] Found 10 TikTok videos
+[TikTok] Searching TikTok for 'manchester united edit reaction trend' (depth=default, count=20)
+[Reddit]   -> 7 results from pre-resolved r/soccer
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Manchester United' into 1 queries: ['manchester united']
+[Reddit] Searching pre-resolved subreddits: ['soccer', 'PremierLeague']
+[Reddit]   -> 7 results from pre-resolved r/PremierLeague
+[Reddit] Global search 1/2: 'manchester united' (sort=relevance)
+[TikTok] Filtered 5 videos outside date range
+[TikTok] Found 5 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[Reddit]   -> 7 results from pre-resolved r/PremierLeague
+[Reddit]   -> 7 results from pre-resolved r/PremierLeague
+[Instagram] Found 9 Instagram reels
+[Instagram] Searching Instagram for 'manchester united reaction edit' (depth=default, count=20)
+[Instagram] Filtered 1 reels outside date range
+[Instagram] Found 8 Instagram reels
+[Instagram] Searching Instagram for 'manchester united reaction edit' (depth=default, count=20)
+[Reddit]   -> 25 results for 'manchester united'
+[Reddit] Discovered subreddits: ['soccer', 'ManUtd', 'ManchesterUnited']
+[Reddit] Subreddit search: r/soccer for 'manchester united'
+[Reddit] Subreddit search: r/ManUtd for 'manchester united'
+[Reddit] Subreddit search: r/ManchesterUnited for 'manchester united'
+[Reddit]   -> 7 results from pre-resolved r/soccer
+[Reddit] Global search 1/2: 'manchester united' (sort=relevance)
+[TikTok] Filtered 8 videos outside date range
+[TikTok] Found 2 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[TikTok] Filtered 8 videos outside date range
+[TikTok] Found 2 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[Reddit]   -> 7 results from pre-resolved r/soccer
+[Reddit] Global search 1/2: 'manchester united' (sort=relevance)
+[Reddit]   -> 7 results from pre-resolved r/PremierLeague
+[Reddit]   -> 25 results for 'manchester united'
+[Reddit] Discovered subreddits: ['soccer', 'ManUtd', 'ManchesterUnited']
+[Reddit] Subreddit search: r/soccer for 'manchester united'
+[Reddit] Subreddit search: r/ManUtd for 'manchester united'
+[Reddit] Subreddit search: r/ManchesterUnited for 'manchester united'
+[Instagram] Found 9 Instagram reels
+[Instagram] Searching Instagram for 'manchester united reaction edit' (depth=default, count=20)
+[YouTube] Found 8 videos within date range
+[YouTube] Searching YouTube for 'manchester united review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'manchester united review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'manchester united review reaction breakdown'
+[Reddit]   -> 7 results from r/ManUtd
+[Reddit]   -> 25 results for 'manchester united'
+[Reddit] Discovered subreddits: ['soccer', 'ManUtd', 'ManchesterUnited']
+[Reddit] Subreddit search: r/soccer for 'manchester united'
+[Reddit] Subreddit search: r/ManUtd for 'manchester united'
+[Reddit] Subreddit search: r/ManchesterUnited for 'manchester united'
+[Instagram] Filtered 1 reels outside date range
+[Instagram] Found 8 Instagram reels
+[Instagram] Searching Instagram for 'manchester united reaction edit' (depth=default, count=20)
+[TikTok] No videos within date range, keeping all 10
+[TikTok] Found 10 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[Reddit]   -> 7 results from r/ManUtd
+[Reddit]   -> 7 results from r/soccer
+[Reddit]   -> 7 results from r/soccer
+[Reddit]   -> 7 results from pre-resolved r/soccer
+[Reddit] Global search 1/2: 'manchester united' (sort=relevance)
+[Reddit]   -> 7 results from r/soccer
+[TikTok] Transcript fetch failed for 7712220442236374294: HTTP 400: Bad Request
+[Reddit]   -> 7 results from r/ManchesterUnited
+[Reddit]   -> 7 results from r/ManUtd
+[Reddit] After dedup: 44 unique posts
+[Reddit] Relevance floor dropped 4 off-topic posts
+[Reddit] Final: 40 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit]   -> 25 results for 'manchester united'
+[Reddit] Discovered subreddits: ['soccer', 'ManUtd', 'ManchesterUnited']
+[Reddit] Subreddit search: r/soccer for 'manchester united'
+[Reddit] Subreddit search: r/ManUtd for 'manchester united'
+[Reddit] Subreddit search: r/ManchesterUnited for 'manchester united'
+[Reddit]   -> 7 results from r/ManchesterUnited
+[Reddit] After dedup: 44 unique posts
+[Reddit] Relevance floor dropped 4 off-topic posts
+[Reddit] Final: 40 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit]   -> 7 results from r/ManchesterUnited
+[Reddit] After dedup: 45 unique posts
+[Reddit] Relevance floor dropped 6 off-topic posts
+[Reddit] Final: 39 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit]   -> 7 results from r/soccer
+[Reddit]   -> 7 results from r/ManchesterUnited
+[Instagram] Filtered 2 reels outside date range
+[Instagram] Found 8 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Instagram] Filtered 2 reels outside date range
+[Instagram] Found 8 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Instagram] Filtered 2 reels outside date range
+[Instagram] Found 8 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Reddit] Enriched 5/5 posts in 8.1s
+[YouTube] YouTube search cache hit for 'manchester united' (count=8)
+[YouTube] YouTube search awaiting in-flight query for 'manchester united review reaction breakdown'
+[Reddit] Enriched 5/5 posts in 8.6s
+[HN] Searching for 'manchester united transfer' (raw: 'Manchester United transfer news', since 2026-11-07, count=30)
+[HN] Found 2 stories
+[HN] Prefix filter removed 2/2 false-positive hits for 'Manchester United transfer news'
+[PM] Searching for 'Manchester United transfer news' with queries: ['Manchester United transfer news', 'Manchester', 'United', 'transfer'] (pages=3)
+[Reddit] Enriched 4/5 posts in 9.5s
+[GitHub] Searching for 'manchester united transfer' (raw: 'Manchester United transfer news', since 2026-11-07, count=30)
+[Reddit]   -> 7 results from r/ManUtd
+[Reddit] After dedup: 45 unique posts
+[Reddit] Relevance floor dropped 7 off-topic posts
+[Reddit] Final: 38 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[YouTube] Found 7 videos within date range
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['iQ2QuljtRi8', 'A8IxwaSPeqw', 'i1Ajd-esyi0', '3vNDmAWDjwE', '0Qy_G8K1xbM', 'kQUZe0RxFrU']
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['iQ2QuljtRi8', 'A8IxwaSPeqw', 'i1Ajd-esyi0', '3vNDmAWDjwE', '0Qy_G8K1xbM', 'kQUZe0RxFrU']
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['iQ2QuljtRi8', 'A8IxwaSPeqw', 'i1Ajd-esyi0', '3vNDmAWDjwE', '0Qy_G8K1xbM', 'kQUZe0RxFrU']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['iQ2QuljtRi8', 'A8IxwaSPeqw', 'i1Ajd-esyi0', '3vNDmAWDjwE', '0Qy_G8K1xbM', 'kQUZe0RxFrU']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for 6 videos
+[PM] Domain expansion queries: ['Soccer', 'Games']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[TikTok] Got captions for 4/5 videos
+[PM] Found 41 unique events across 6 queries
+[PM] Filtered 18 noise events (topic: 'Manchester United')
+[PM] Dropped 1 Polymarket items below per-item relevance floor (0.1)
+[YouTube] yt-dlp transcript failed for iQ2QuljtRi8 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for iQ2QuljtRi8: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[TikTok] Got captions for 5/5 videos
+[TikTok] Got captions for 5/5 videos
+[Reddit] Enriched 4/5 posts in 9.8s
+[YouTube] ScrapeCreators transcript fallback rescued iQ2QuljtRi8 after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for 0Qy_G8K1xbM (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 0Qy_G8K1xbM: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[TikTok] Got captions for 5/5 videos
+[YouTube] yt-dlp transcript failed for iQ2QuljtRi8 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for iQ2QuljtRi8: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for iQ2QuljtRi8 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for iQ2QuljtRi8: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued iQ2QuljtRi8 after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued 0Qy_G8K1xbM after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for iQ2QuljtRi8 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for iQ2QuljtRi8: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued iQ2QuljtRi8 after the keyless fetch cascade failed
+[YouTube] ScrapeCreators transcript fallback rescued iQ2QuljtRi8 after the keyless fetch cascade failed
+[Instagram] Filtered 2 reels outside date range
+[Instagram] Found 8 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[YouTube] yt-dlp transcript failed for 0Qy_G8K1xbM (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 0Qy_G8K1xbM: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued 0Qy_G8K1xbM after the keyless fetch cascade failed
+[Instagram] Got captions for 5/5 reels
+[Instagram] Got captions for 5/5 reels
+[YouTube] yt-dlp transcript failed for 0Qy_G8K1xbM (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 0Qy_G8K1xbM: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for 0Qy_G8K1xbM (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 0Qy_G8K1xbM: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[Instagram] Got captions for 5/5 reels
+[YouTube] ScrapeCreators transcript fallback rescued 0Qy_G8K1xbM after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for kQUZe0RxFrU (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for kQUZe0RxFrU: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for kQUZe0RxFrU (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for kQUZe0RxFrU: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued 0Qy_G8K1xbM after the keyless fetch cascade failed
+[YouTube] yt-dlp transcript failed for kQUZe0RxFrU (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for kQUZe0RxFrU: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for kQUZe0RxFrU (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for kQUZe0RxFrU: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued kQUZe0RxFrU after the keyless fetch cascade failed
+[YouTube] Got transcripts for 6/6 videos (0 failed, 3 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] ScrapeCreators transcript fallback rescued kQUZe0RxFrU after the keyless fetch cascade failed
+[YouTube] Got transcripts for 6/6 videos (0 failed, 3 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] ScrapeCreators transcript fallback rescued kQUZe0RxFrU after the keyless fetch cascade failed
+[YouTube] Got transcripts for 6/6 videos (0 failed, 3 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos

@@ -1,0 +1,4 @@
+{"intent":"breaking_news","freshness_mode":"strict_recent","cluster_mode":"story","subqueries":[
+{"label":"primary","search_query":"Nvidia Jensen Huang","ranking_query":"What are the most important Nvidia and Jensen Huang news stories, including any controversy, lawsuit or trial, in the last 30 days?","sources":["reddit","x","youtube","tiktok","instagram","hackernews","polymarket"],"weight":1.0},
+{"label":"legal","search_query":"Nvidia lawsuit trial court","ranking_query":"What lawsuits, trials, investigations or court cases involve Nvidia or Jensen Huang?","sources":["reddit","youtube","hackernews","polymarket"],"weight":0.9},
+{"label":"business","search_query":"Nvidia earnings China export chips","ranking_query":"What is happening with Nvidia earnings, China export controls and chip demand?","sources":["hackernews","youtube","reddit","polymarket"],"weight":0.7}]}

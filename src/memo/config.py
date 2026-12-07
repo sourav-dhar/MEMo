@@ -18,8 +18,9 @@ PRICES: dict[str, tuple[float, float]] = {
     "qwen/qwen3.8-27b": (0.0, 0.0),            # Groq free tier
     "gemini-2.5-flash": (0.0, 0.0),            # Gemini free tier
     "gemini-2.5-flash-lite": (0.0, 0.0),       # Gemini free tier
-    "claude-haiku-4-5": (1.0, 5.0),
-    "claude-sonnet-4-5": (3.0, 15.0),
+    # Anthropic prices below are ESTIMATES (5.x pricing not verified); caps bound the risk.
+    "claude-haiku-5-5": (1.0, 5.0),
+    "claude-sonnet-5-5": (3.0, 15.0),
 }
 
 
