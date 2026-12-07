@@ -1,0 +1,59 @@
+"""Env-driven configuration for providers, roles, and budget caps."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Phase 002 hard caps (USD), per docs/superpowers/plans/2026-12-07-phase-002-artifact.md
+SYNTH_CAP = 8.0
+TRAIN_CAP = 10.0
+EVAL_CAP = 5.0
+
+# USD per 1M tokens (input, output). Free tiers are 0; paid entries from provider price pages.
+PRICES: dict[str, tuple[float, float]] = {
+    "qwen/qwen3.8-27b": (0.0, 0.0),            # Groq free tier
+    "gemini-2.5-flash": (0.0, 0.0),            # Gemini free tier
+    "gemini-2.5-flash-lite": (0.0, 0.0),       # Gemini free tier
+    "claude-haiku-4-5": (1.0, 5.0),
+    "claude-sonnet-4-5": (3.0, 15.0),
+}
+
+
+def price(model: str, prompt_tokens: int, completion_tokens: int) -> float:
+    inp, out = PRICES.get(model, (0.0, 0.0))
+    return (prompt_tokens * inp + completion_tokens * out) / 1_000_000
+
+
+@dataclass
+class RoleConfig:
+    base_url: str
+    api_key: str
+    model: str
+
+
+@dataclass
+class Config:
+    generator: RoleConfig
+    executive: RoleConfig
+    runs_dir: Path = field(default_factory=lambda: Path("runs"))
+
+    @classmethod
+    def from_env(cls, dotenv_path: str | Path | None = ".env") -> "Config":
+        if dotenv_path:
+            load_dotenv(dotenv_path)
+        return cls(
+            generator=RoleConfig(
+                base_url=os.environ["GEN_BASE_URL"],
+                api_key=os.environ["GEN_API_KEY"],
+                model=os.environ["GEN_MODEL"],
+            ),
+            executive=RoleConfig(
+                base_url=os.environ["EXEC_BASE_URL"],
+                api_key=os.environ["EXEC_API_KEY"],
+                model=os.environ["EXEC_MODEL"],
+            ),
+        )
