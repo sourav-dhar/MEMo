@@ -25,12 +25,12 @@ def _pairs_json(pairs: list[QAPair]) -> str:
 
 
 def step1_extract(client: Chat, chunk: str) -> list[QAPair]:
-    text = _ask(client, prompts.STEP1_EXTRACT.format(chunk=chunk))
+    text = _ask(client, prompts.STEP1_EXTRACT.replace("{chunk}", chunk))
     return parse_qa_json(text, allowed_kinds={"direct", "indirect"})
 
 
 def step2_consolidate(client: Chat, pairs: list[QAPair]) -> list[QAPair]:
     if not pairs:
         return []
-    text = _ask(client, prompts.STEP2_CONSOLIDATE.format(pairs=_pairs_json(pairs)))
+    text = _ask(client, prompts.STEP2_CONSOLIDATE.replace("{pairs}", _pairs_json(pairs)))
     return parse_qa_json(text, allowed_kinds={"merged"})
