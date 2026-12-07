@@ -53,7 +53,9 @@ class OpenAICompatClient:
         cache_path: Path | str,
         kind: str,
         cap: float | None = None,
+        extra_body: dict | None = None,
     ):
+        self.extra_body = extra_body
         self.cfg = cfg
         self.ledger = ledger
         self.kind = kind
@@ -78,6 +80,8 @@ class OpenAICompatClient:
 
             self._sdk = OpenAI(base_url=self.cfg.base_url, api_key=self.cfg.api_key)
         kwargs = dict(model=self.cfg.model, messages=messages, max_tokens=max_tokens)
+        if self.extra_body:
+            kwargs["extra_body"] = self.extra_body
         try:
             resp = self._sdk.chat.completions.create(temperature=temperature, **kwargs)
         except Exception as exc:
@@ -108,6 +112,11 @@ class OpenAICompatClient:
             usd,
             {"prompt_tokens": prompt_tokens, "completion_tokens": completion_tokens},
         )
+        if not text.strip():
+            raise RuntimeError(
+                f"empty completion from {self.cfg.model} (ledgered, not cached); "
+                "likely truncated by max_tokens or spent on hidden reasoning"
+            )
         self._db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, text))
         self._db.commit()
         return text

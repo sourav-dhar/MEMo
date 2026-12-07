@@ -131,3 +131,56 @@
 [TikTok] Filtered 8 videos outside date range
 [TikTok] Found 2 TikTok videos
 [TikTok] Enriching captions for 5 videos
+[TikTok] Filtered 9 videos outside date range
+[TikTok] Found 1 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[TikTok] Got captions for 5/5 videos
+[TikTok] Got captions for 5/5 videos
+[Instagram] Got captions for 5/5 reels
+[Instagram] Got captions for 5/5 reels
+[TikTok] Got captions for 5/5 videos
+[Instagram] Got captions for 5/5 reels
+[YouTube] YouTube search timed out (120s)
+[YouTube] Searching YouTube for 'premier league review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'premier league review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'premier league review reaction breakdown'
+[YouTube] Found 3 videos within date range
+[YouTube] Fetching transcripts for up to 3 videos (target: 2): ['i1Ajd-esyi0', 'h8szHOHY7y4', 'p2r-IU9PO2w']
+[YouTube] Fetching transcripts for 3 videos
+[YouTube] Fetching transcripts for up to 3 videos (target: 2): ['i1Ajd-esyi0', 'h8szHOHY7y4', 'p2r-IU9PO2w']
+[YouTube] Fetching transcripts for 3 videos
+[YouTube] Fetching transcripts for up to 3 videos (target: 2): ['i1Ajd-esyi0', 'h8szHOHY7y4', 'p2r-IU9PO2w']
+[YouTube] Fetching transcripts for 3 videos
+[YouTube] yt-dlp transcript failed for p2r-IU9PO2w (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for p2r-IU9PO2w: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued p2r-IU9PO2w after the keyless fetch cascade failed
+[YouTube] Got transcripts for 3/3 videos (0 failed, 1 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript failed for p2r-IU9PO2w (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for p2r-IU9PO2w: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for p2r-IU9PO2w (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for p2r-IU9PO2w: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued p2r-IU9PO2w after the keyless fetch cascade failed
+[YouTube] Got transcripts for 3/3 videos (0 failed, 1 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] ScrapeCreators transcript fallback rescued p2r-IU9PO2w after the keyless fetch cascade failed
+[YouTube] Got transcripts for 3/3 videos (0 failed, 1 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[GitHub] Star enrichment: fetching 4 repos
+[GitHub] Star enrichment: annotated 4 candidates
+✓ Research complete (172.1s) - Reddit: 22 threads, YouTube: 3 videos, TikTok: 17 videos, Instagram: 10 reels, HN: 5 stories, Polymarket: 12 markets, Github: 21 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - Your SC key also powers Threads, Pinterest and YouTube comments. Add them to INCLUDE_SOURCES in your .env to enable.
+
+last30days has no affiliation with any API provider.
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/premier-league-raw-epl-r2.md

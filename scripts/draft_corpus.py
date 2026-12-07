@@ -79,6 +79,7 @@ def main() -> None:
         cache_path="runs/cache.sqlite",
         kind="corpus",
         cap=CAP,
+        extra_body={"thinking": {"type": "between_tools"}},  # Sonnet 5.5 otherwise burns max_tokens on hidden reasoning
     )
     out_dir = Path("data/freshcorpus")
     (out_dir / "eval").mkdir(parents=True, exist_ok=True)

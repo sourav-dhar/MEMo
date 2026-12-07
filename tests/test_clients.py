@@ -92,3 +92,37 @@ def test_retries_without_temperature_when_model_rejects_it(tmp_path):
 
     assert client.complete(MSGS, temperature=0.2) == "ok"
     assert "temperature" in seen[0] and "temperature" not in seen[1]
+
+
+def test_empty_response_is_not_cached_and_raises(tmp_path, monkeypatch):
+    """A truncated/empty reply must raise and must never poison the cache."""
+    client, ledger, calls = make_client(tmp_path, monkeypatch, ["", "Paris"])
+    with pytest.raises(RuntimeError, match="empty"):
+        client.complete(MSGS, temperature=0.1)
+    # the retry must reach the API again, not replay the empty string
+    assert client.complete(MSGS, temperature=0.1) == "Paris"
+    assert calls["n"] == 2
+
+
+def test_extra_body_is_forwarded_to_sdk(tmp_path):
+    import types
+
+    seen = {}
+
+    class FakeCompletions:
+        def create(self, **kwargs):
+            seen.update(kwargs)
+            msg = types.SimpleNamespace(content="ok")
+            return types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=msg)],
+                usage=types.SimpleNamespace(prompt_tokens=1, completion_tokens=1),
+            )
+
+    cfg = RoleConfig(base_url="http://x", api_key="k", model="claude-sonnet-5-5")
+    client = OpenAICompatClient(
+        cfg, Ledger(tmp_path / "l.jsonl"), tmp_path / "c.sqlite", "corpus",
+        extra_body={"thinking": {"type": "between_tools"}},
+    )
+    client._sdk = types.SimpleNamespace(chat=types.SimpleNamespace(completions=FakeCompletions()))
+    client.complete(MSGS, temperature=0.2)
+    assert seen["extra_body"] == {"thinking": {"type": "between_tools"}}
