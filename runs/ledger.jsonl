@@ -1,3 +1,8 @@
 {"ts": 1796669829.943886, "kind": "train", "model": "modal/L4/Qwen/Qwen3-0.6B", "usd": 0.003032258404625787, "meta": {"run": "smoke", "gpu_seconds": 13.64516282081604, "train_loss": 1.6141295909881592}}
 {"ts": 1796671309.368265, "kind": "corpus", "model": "claude-sonnet-5-5", "usd": 0.347478, "meta": {"prompt_tokens": 35826, "completion_tokens": 16000}}
 {"ts": 1796671582.228332, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": 0.002791676892174615, "meta": {"run": "smoke", "gpu_seconds": 12.562546014785767, "train_loss": 1.3702693462371827}}
+{"ts": 1796671920.8757088, "kind": "corpus", "model": "claude-sonnet-5-5", "usd": 0.31332, "meta": {"prompt_tokens": 35825, "completion_tokens": 13723}}
+{"ts": 1796671993.608362, "kind": "corpus", "model": "claude-sonnet-5-5", "usd": 0.26955, "meta": {"prompt_tokens": 29865, "completion_tokens": 11997}}
+{"ts": 1796672050.041258, "kind": "corpus", "model": "claude-sonnet-5-5", "usd": 0.229671, "meta": {"prompt_tokens": 32902, "completion_tokens": 8731}}
+{"ts": 1796672114.402292, "kind": "corpus", "model": "claude-sonnet-5-5", "usd": 0.238863, "meta": {"prompt_tokens": 34001, "completion_tokens": 9124}}
+{"ts": 1796672197.4013498, "kind": "corpus", "model": "claude-sonnet-5-5", "usd": 0.321324, "meta": {"prompt_tokens": 34463, "completion_tokens": 14529}}

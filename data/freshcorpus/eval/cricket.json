@@ -1,0 +1,78 @@
+{
+  "answerable": [
+    {
+      "question": "How many Tests did India win, lose and draw in the 24 matches played under Gautam Gambhir as head coach, according to the Cricket News and Mint?",
+      "answer": "Nine wins, ten losses and five draws (a 37.50% win percentage).",
+      "hops": 1,
+      "docs": [
+        "gambhir-test-record-24-matches"
+      ]
+    },
+    {
+      "question": "Which bowler's omission from both New Zealand Tests triggered the commentator criticism, and how many wickets does he have in the current WTC cycle?",
+      "answer": "Mohammed Siraj, who has 43 wickets in 11 matches.",
+      "hops": 2,
+      "docs": [
+        "gambhir-press-conference-nri-remarks",
+        "gambhir-siraj-selection-and-intention-quote"
+      ]
+    },
+    {
+      "question": "What did ESPNcricinfo say Gambhir's statement about the WTC cycle left out about his tenure?",
+      "answer": "That his tenure began on 9 June 2024, before the 2025 England tour, so it excluded the 3-0 home whitewash by New Zealand and the 3-1 defeat in Australia.",
+      "hops": 1,
+      "docs": [
+        "krishnaswamy-gambhir-wtc-cropping"
+      ]
+    },
+    {
+      "question": "What figure from ESPNcricinfo's series tally of Gambhir's tenure can be checked against Mint's series-by-series table, and how do they relate?",
+      "answer": "Cricinfo counted eight series (three won, three lost, two drawn) over two WTC cycles; Mint's table lists nine series including a non-WTC one-Test win over Afghanistan.",
+      "hops": 2,
+      "docs": [
+        "krishnaswamy-gambhir-wtc-cropping",
+        "gambhir-test-record-24-matches"
+      ]
+    },
+    {
+      "question": "Who did a BCCI source tell ANI should avoid attacking greats of the game, and which former Pakistan captain separately urged the BCCI to speak to the coach?",
+      "answer": "The BCCI source (speaking to ANI) said Gambhir should have avoided attacking greats in public; former Pakistan captain Zaheer Abbas urged the BCCI to speak to him.",
+      "hops": 1,
+      "docs": [
+        "bcci-source-reaction-gambhir-comments"
+      ]
+    },
+    {
+      "question": "Which two Test assignments did a report say India had left in the current WTC cycle after the Sri Lanka series, and how did that Sri Lanka series end?",
+      "answer": "Away in New Zealand and a home series against Australia; India won the Sri Lanka series 1-0, per Mint's table.",
+      "hops": 2,
+      "docs": [
+        "gambhir-job-security-sri-lanka-series",
+        "gambhir-test-record-24-matches"
+      ]
+    },
+    {
+      "question": "How many ODI runs did Virat Kohli have by August 2026 per Willow Sports, and which milestone did he pass in September 2026?",
+      "answer": "14,941 runs by August 2026; he passed 15,000 ODI runs on 27 September 2026, only the second batter after Sachin Tendulkar.",
+      "hops": 2,
+      "docs": [
+        "virat-kohli-18-years-career-stats",
+        "kohli-2027-world-cup-plans-and-15000-runs"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "Who has been named India's coach or captain for the home Test series against Australia starting 21 January?",
+      "why_unanswerable": "No document says who will lead India in that series beyond Gambhir remaining head coach; no squad or captaincy announcement is given."
+    },
+    {
+      "question": "Has the BCCI issued a formal written warning or disciplinary notice to Gautam Gambhir over his remarks?",
+      "why_unanswerable": "Documents report only an unnamed BCCI source condemning the remarks; no formal board statement or action is reported."
+    },
+    {
+      "question": "What response did Sunil Gavaskar eventually give to Gambhir's NRI remarks?",
+      "why_unanswerable": "Documents say only that Gavaskar chose to remain silent for the time being; no later response is reported."
+    }
+  ]
+}

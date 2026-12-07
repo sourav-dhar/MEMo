@@ -1,0 +1,78 @@
+{
+  "answerable": [
+    {
+      "question": "Which opponent did Manchester United lose 4-1 to in the Champions League on 21 October 2026, extending a winless run to seven games?",
+      "answer": "Como",
+      "hops": 1,
+      "docs": [
+        "como-4-1-manchester-united-fernandes-carrick-clash"
+      ]
+    },
+    {
+      "question": "What reason did Bruno Fernandes give when he said contract talks with Manchester United were on hold?",
+      "answer": "He said the priority was the club getting back to winning games, and that the issue was not money or length of deal.",
+      "hops": 1,
+      "docs": [
+        "bruno-fernandes-contract-talks-on-hold"
+      ]
+    },
+    {
+      "question": "Which Newcastle United player scored twice in the 2-1 win over Manchester United on 2 December 2026, and which two United players were reported to have made the preceding defensive mistakes?",
+      "answer": "Harvey Barnes scored twice, following mistakes by Luke Shaw and Leny Yoro.",
+      "hops": 1,
+      "docs": [
+        "pochettino-third-defeat-newcastle-clinical-january"
+      ]
+    },
+    {
+      "question": "Which of Manchester United's critics-turned-targets, whose departure was confirmed on 1 December 2026, had earlier been criticised by Lisandro Martinez after the Atletico Madrid defeat, and who was named as an early candidate to replace him?",
+      "answer": "Jason Wilcox; ESPN's sources named Paul Mitchell as an early name to replace him.",
+      "hops": 2,
+      "docs": [
+        "como-4-1-manchester-united-fernandes-carrick-clash",
+        "jason-wilcox-leaves-manchester-united-official-statement"
+      ]
+    },
+    {
+      "question": "Which defender, monitored by United for January, is described as being unlikely to be offered fresh terms, and what did Pochettino say new signings would need to do in the Premier League?",
+      "answer": "Lisandro Martinez is unlikely to be offered fresh terms (Sky Sports); Pochettino said any new signings need to perform perfectly in the Premier League and that the profile will be important.",
+      "hops": 2,
+      "docs": [
+        "pochettino-manchester-united-january-transfer-targets",
+        "pochettino-third-defeat-newcastle-clinical-january"
+      ]
+    },
+    {
+      "question": "How much did Carlos Baleba cost United from Brighton according to ESPN, and how long was he expected to be out after his hamstring strain against Roma?",
+      "answer": "\u00a365 million plus \u00a35 million in possible add-ons; he was expected to be out for 12 weeks.",
+      "hops": 2,
+      "docs": [
+        "united-summer-signings-baleba-santos-tielemans",
+        "wilcox-exit-bbc-analysis-recruitment-blame"
+      ]
+    },
+    {
+      "question": "What did the banner at the smaller Carrington protest on 5 December 2026 say, and which man was referred to as having already left?",
+      "answer": "It read 'one down, four to go'; the person who had already gone was director of football Jason Wilcox.",
+      "hops": 2,
+      "docs": [
+        "coventry-protest-carrington-delayed-kickoff",
+        "jason-wilcox-leaves-manchester-united-official-statement"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "What was the final score of Manchester United's Champions League match against RB Leipzig on 8 December 2026?",
+      "why_unanswerable": "The documents only preview the match; no source reports its result."
+    },
+    {
+      "question": "Who did Manchester United appoint as director of football to succeed Jason Wilcox?",
+      "why_unanswerable": "Sources say the search had begun and name Paul Mitchell only as an early candidate; no appointment is reported."
+    },
+    {
+      "question": "What sanction, if any, did the Premier League impose on Manchester United for the delayed kickoff against Coventry City?",
+      "why_unanswerable": "The BBC says it remained to be seen whether any action would be taken; no outcome is reported in any document."
+    }
+  ]
+}

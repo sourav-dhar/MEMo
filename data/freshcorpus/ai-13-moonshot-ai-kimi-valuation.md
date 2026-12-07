@@ -1,0 +1,11 @@
+---
+title: Moonshot AI, Kimi K3, and Its Valuation
+topics: [moonshot-ai, kimi, china-ai, ai-models]
+date: 2026-07-21
+source: https://finance.yahoo.com/technology/ai/articles/moonshot-ai-eyes-50-billion-151346997.html
+---
+Moonshot AI, the Beijing-based startup behind the Kimi assistant, was reported in July 2026 to be pursuing a valuation of as much as $50 billion. Investing.com, in an article carried on Yahoo Finance on 21 July 2026, cited a Bloomberg News report that the company would begin discussions in August for a final fundraising round before a Hong Kong initial public offering. The article said Moonshot was expected to close a round, begun earlier that summer at a $31.5 billion valuation, within days, and described the lab as having upended the narrative that Chinese AI lags American systems following the release of its Kimi K3 model.
+
+A later explainer from Penchan, dated 28 May 2026 but updated with October 2026 information, described Moonshot AI as founded in 2023 by former Google Brain researcher Yang Zhilin. It reported that Kimi K3 was released in July 2026 with open weights and a custom license, with 2.8 trillion total parameters, about 104 billion activated per token and a 1-million-token context, accepting text and image input. Penchan said Moonshot's valuation rose from about $4.3 billion in December 2025 to about $50 billion by October 2026 and that annualized recurring revenue was about $1 billion per Bloomberg. It said Moonshot AI has no public audited financial statements and that Reuters reported in September 2026 it moved its place of incorporation to mainland China and filed confidentially for a Hong Kong listing, reportedly targeting Q1 2027. Alibaba was reported to hold about 36% per its fiscal 2024 annual report, a share that may have changed.
+
+Penchan also listed accusations, all unproven. A joint advisory from the US NSA, FBI and CISA on 8 September 2026 named Moonshot among six Chinese AI companies. On 10 September 2026, an Anthropic report accused Moonshot of holding about 23 million conversations with Claude between May and July and quietly routing some Kimi requests to Claude. The Information reported on 22 September 2026 that China's Cyberspace Administration was investigating Moonshot AI and DeepSeek; no penalty had been announced.

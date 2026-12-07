@@ -1,0 +1,84 @@
+{
+  "answerable": [
+    {
+      "question": "Which two clubs had already been relegated before the final day of 2025/26, and what result confirmed the second one?",
+      "answer": "Wolverhampton Wanderers and Burnley; Burnley's relegation was confirmed on 22 April 2026 by a 1-0 home defeat to Manchester City, per premierleague.com.",
+      "hops": 1,
+      "docs": [
+        "burnley-wolves-relegated-2025-26"
+      ]
+    },
+    {
+      "question": "By how many goals was Tottenham's goal difference better than West Ham's going into the last day of 2025/26, and what did that mean for the scenarios?",
+      "answer": "12 goals; Spurs realistically needed only one point against Everton, and if West Ham won and Spurs drew, both would be on 39 points but Spurs would almost certainly stay up.",
+      "hops": 1,
+      "docs": [
+        "spurs-west-ham-relegation-final-day-2026"
+      ]
+    },
+    {
+      "question": "Which club holds the record for most points by a relegated side in a 38-match season, and how does their record link to the club that was in the 2025/26 relegation fight?",
+      "answer": "West Ham United, with 42 points in 2002/03; West Ham were one of the two clubs fighting relegation in 2025/26, so the record holder was itself in danger in 2026.",
+      "hops": 2,
+      "docs": [
+        "relegation-points-history-premier-league",
+        "spurs-west-ham-relegation-final-day-2026"
+      ]
+    },
+    {
+      "question": "Who was the Arsenal manager when they won the 2025/26 title and what was the previous title-winning season?",
+      "answer": "Mikel Arteta; the previous title was 2003/04 under Arsene Wenger.",
+      "hops": 1,
+      "docs": [
+        "arsenal-2025-26-premier-league-champions"
+      ]
+    },
+    {
+      "question": "Which two goalscorers put Arsenal and Manchester City level at 2-2 at the Emirates on 29 November 2026, and who scored Arsenal's late equaliser?",
+      "answer": "Haaland and Fernandez scored for City; Havertz and Timber for Arsenal, with Timber scoring the late equaliser from an Eze corner.",
+      "hops": 1,
+      "docs": [
+        "arsenal-man-city-2-2-emirates-november-2026"
+      ]
+    },
+    {
+      "question": "What did Opta's supercomputer give Arsenal's title chances in early December 2026, and what did the table show Arsenal's lead to be over Manchester City?",
+      "answer": "Arsenal had a 74.91% chance of retaining the title; VAVEL's table showed Arsenal on 31 points and City on 27, a four-point gap.",
+      "hops": 1,
+      "docs": [
+        "epl-2026-27-table-early-december"
+      ]
+    },
+    {
+      "question": "Which manager took over at Manchester United after Michael Carrick, and which two Champions League sides did United face in Matchdays 5 and 6?",
+      "answer": "Mauricio Pochettino; Sporting CP on Matchday 5 and RB Leipzig on Matchday 6.",
+      "hops": 2,
+      "docs": [
+        "man-united-pochettino-winless-run-2026",
+        "champions-league-2026-27-league-phase-english-clubs"
+      ]
+    },
+    {
+      "question": "Which Tottenham player did Chelsea's Cole Palmer foul to earn a second yellow, and which Chelsea goalkeeper's own goal gave Spurs the lead?",
+      "answer": "Palmer's late tackle was on Conor Gallagher; Mike Penders put the ball into his own net.",
+      "hops": 1,
+      "docs": [
+        "tottenham-first-stamford-bridge-win-since-2018"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "What was the final-day result between Tottenham Hotspur and Everton in May 2026, and who was relegated?",
+      "why_unanswerable": "The documents only cover the scenarios before the final day; no source reports the final result or which club went down."
+    },
+    {
+      "question": "How did Manchester United's Champions League match against Sporting CP on 25 November 2026 finish?",
+      "why_unanswerable": "Sources mention only the fixture and Pochettino's debut; the score is not reported."
+    },
+    {
+      "question": "Who won Arsenal's Champions League semifinal against Atletico Madrid in 2026?",
+      "why_unanswerable": "Only the scheduling of the semifinal is mentioned; no outcome is given in any document."
+    }
+  ]
+}
