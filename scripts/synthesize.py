@@ -18,6 +18,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
 
     cfg = Config.from_env()
@@ -33,7 +34,7 @@ def main() -> None:
     docs = load_corpus(args.corpus)
     groups = topic_groups(docs)
     print(f"{len(docs)} docs, {len(groups)} topic groups")
-    stats = run_pipeline(client, docs, groups, out_dir=args.out)
+    stats = run_pipeline(client, docs, groups, out_dir=args.out, workers=args.workers)
     print(f"done: {stats.total} pairs {stats.by_kind}; synth spend ${ledger.spent('synth'):.4f}")
 
 
