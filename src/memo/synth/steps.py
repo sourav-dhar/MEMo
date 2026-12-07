@@ -9,7 +9,7 @@ from memo.synth import prompts
 from memo.synth.schemas import QAPair, parse_qa_json
 
 GEN_TEMPERATURE = 0.7
-MAX_TOKENS = 4096
+MAX_TOKENS = 12000
 
 
 def _ask(client: Chat, prompt: str) -> str:

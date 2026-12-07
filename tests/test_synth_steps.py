@@ -139,3 +139,15 @@ def test_step4_entity_pairs_answer_names_entity():
     assert len(entity_pairs) == 1
     assert entity_pairs[0].kind == "entity"
     assert "Alibaba" in entity_pairs[0].answer
+
+
+def test_parse_salvages_complete_pairs_from_truncated_array():
+    """Replies cut off at max_tokens must still yield every complete pair."""
+    truncated = (
+        '```json\n[\n'
+        '  {"question": "q1?", "answer": "a1", "kind": "direct"},\n'
+        '  {"question": "q2?", "answer": "a2", "kind": "indirect"},\n'
+        '  {"question": "q3 cut off mid-sent'
+    )
+    pairs = parse_qa_json(truncated, allowed_kinds={"direct", "indirect"})
+    assert [p.question for p in pairs] == ["q1?", "q2?"]
