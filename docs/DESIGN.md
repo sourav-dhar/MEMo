@@ -1,6 +1,6 @@
 # MEMo — Design Doc (v0)
 
-**Date:** 2026-02-20 · **Status:** approved direction, scaffolding phase
+**Date:** 2026-12-07 · **Status:** approved — Phase 002 (the artifact) in planning
 
 ## Intent
 
@@ -49,6 +49,22 @@ learning-in-public reproduction.
 3. **Hybrid: mini-benchmark + multi-model ablations + demo** ← **chosen**. The
    memory-family axis is genuinely unexplored at small scale, and the demo gives the
    LinkedIn hook.
+
+## Locked decisions (2026-12-07)
+
+- **Sequencing:** artifact first (demo app = full pipeline at small scale), measurements second.
+- **Demo corpus:** FreshCorpus — ~40–60 hand-curated docs on post-cutoff AI events with
+  deliberate cross-references, plus ~30 held-out eval questions (incl. 2-hop) and an
+  unanswerable set. Strongest demo of the premise: the memory knows what the executive can't.
+- **Novel contributions chosen:** (1) honest corpus-only grouping for step 5,
+  (2) abstention-trained memories, (3) memory-family × per-architecture LoRA matrix;
+  bonus cheap figures: budget sweep, quantization survival.
+- **Benchmark:** MuSiQue dev subset (~200 q, 1×N distractors) for comparability with the
+  paper and memo-vs-rag.
+- **First memory model:** Qwen3-0.6B (cheap, strong tokenizer, runs on a Mac for the demo).
+- **Generator/executive access:** any OpenAI-compatible endpoint, env-configured
+  (OpenRouter / Gemini compat / local vLLM). All paid calls cached to disk + cost ledger
+  with hard budget stops.
 
 ## Key calls made by the builder (open to override)
 
