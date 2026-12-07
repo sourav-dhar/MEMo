@@ -1,0 +1,123 @@
+"""Resumable pipeline runner: corpus -> reflection QA dataset on disk.
+
+Each step writes a JSONL record per unit of work (chunk or group); a rerun
+replays finished units from disk, so rate-limit interruptions cost nothing.
+Final dataset follows the paper: Q_final = Q_ver ∪ Q_ent ∪ Q_cross.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from memo.clients import Chat
+from memo.corpus import Doc, chunk
+from memo.synth.schemas import QAPair
+from memo.synth.steps import (
+    step1_extract,
+    step2_consolidate,
+    step3_verify,
+    step4_entities,
+    step5_cross,
+)
+
+
+@dataclass
+class PipelineStats:
+    total: int
+    by_kind: dict[str, int]
+
+
+class _StepFile:
+    """A JSONL file of {"key": ..., "pairs": [...]} records, replayable by key."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.done: dict[str, list[QAPair]] = {}
+        if path.exists():
+            for line in path.read_text().splitlines():
+                rec = json.loads(line)
+                self.done[rec["key"]] = [QAPair(**p) for p in rec["pairs"]]
+
+    def get(self, key: str) -> list[QAPair] | None:
+        return self.done.get(key)
+
+    def put(self, key: str, pairs: list[QAPair]) -> None:
+        self.done[key] = pairs
+        with self.path.open("a") as f:
+            f.write(json.dumps({"key": key, "pairs": [p.to_dict() for p in pairs]}) + "\n")
+
+
+def run_pipeline(
+    client: Chat,
+    docs: list[Doc],
+    groups: dict[str, list[str]],
+    out_dir: Path,
+    max_chars: int = 6000,
+) -> PipelineStats:
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    steps = {n: _StepFile(out_dir / f"{n}.jsonl") for n in ["step1", "step2", "step3", "step4", "step5"]}
+
+    verified_by_doc: dict[str, list[QAPair]] = {}
+    entities_by_doc: dict[str, list[QAPair]] = {}
+
+    for doc in docs:
+        doc_verified: list[QAPair] = []
+        for ci, text in enumerate(chunk(doc, max_chars=max_chars)):
+            key = f"{doc.id}#{ci}"
+
+            extracted = steps["step1"].get(key)
+            if extracted is None:
+                extracted = step1_extract(client, text)
+                steps["step1"].put(key, extracted)
+
+            merged = steps["step2"].get(key)
+            if merged is None:
+                merged = step2_consolidate(client, extracted)
+                steps["step2"].put(key, merged)
+
+            verified = steps["step3"].get(key)
+            if verified is None:
+                verified = step3_verify(client, extracted + merged, chunk=text)
+                steps["step3"].put(key, verified)
+            doc_verified.extend(verified)
+
+        entity_pairs = steps["step4"].get(doc.id)
+        if entity_pairs is None:
+            entity_pairs = step4_entities(client, doc_verified)
+            steps["step4"].put(doc.id, entity_pairs)
+
+        verified_by_doc[doc.id] = doc_verified
+        entities_by_doc[doc.id] = entity_pairs
+
+    cross_pairs: list[QAPair] = []
+    for topic, doc_ids in groups.items():
+        done = steps["step5"].get(topic)
+        if done is None:
+            group_pairs = [
+                p
+                for d in doc_ids
+                for p in verified_by_doc.get(d, []) + entities_by_doc.get(d, [])
+            ]
+            done = step5_cross(client, group_pairs) if len(doc_ids) > 1 else []
+            steps["step5"].put(topic, done)
+        cross_pairs.extend(done)
+
+    final: list[QAPair] = []
+    for doc in docs:
+        final.extend(verified_by_doc[doc.id])
+        final.extend(entities_by_doc[doc.id])
+    final.extend(cross_pairs)
+
+    with (out_dir / "pairs.jsonl").open("w") as f:
+        for p in final:
+            f.write(json.dumps(p.to_dict()) + "\n")
+
+    by_kind: dict[str, int] = {}
+    for p in final:
+        by_kind[p.kind] = by_kind.get(p.kind, 0) + 1
+    stats = PipelineStats(total=len(final), by_kind=by_kind)
+    (out_dir / "stats.json").write_text(json.dumps({"total": stats.total, "by_kind": by_kind}, indent=2))
+    return stats

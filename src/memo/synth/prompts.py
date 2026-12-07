@@ -71,3 +71,20 @@ difficulty: some questions use one attribute, some combine several. Output only 
 PAIRS:
 {pairs}"""
 )
+
+STEP5_CROSS = (
+    """Below are question-answer pairs drawn from SEVERAL related documents. Find connections
+ACROSS documents and write NEW pairs of kind "cross" that require combining facts from more
+than one document. Target two patterns:
+1. Converging clues: complementary facts about the same entity that together identify it.
+2. Parallel properties: different entities sharing an attribute or role, enabling comparison.
+
+Write as many strong cross-document pairs as the material supports. Output only the new pairs.
+
+"""
+    + JSON_RULES
+    + """
+
+PAIRS:
+{pairs}"""
+)

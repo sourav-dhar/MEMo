@@ -77,3 +77,10 @@ def step4_entities(client: Chat, pairs: list[QAPair]) -> list[QAPair]:
         return []
     text = _ask(client, prompts.STEP4_ENTITIES.replace("{pairs}", _pairs_json(pairs)))
     return parse_qa_json(text, allowed_kinds={"entity"})
+
+
+def step5_cross(client: Chat, group_pairs: list[QAPair]) -> list[QAPair]:
+    if not group_pairs:
+        return []
+    text = _ask(client, prompts.STEP5_CROSS.replace("{pairs}", _pairs_json(group_pairs)))
+    return parse_qa_json(text, allowed_kinds={"cross"})
