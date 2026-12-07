@@ -1,0 +1,1 @@
+{"ts": 1796669829.943886, "kind": "train", "model": "modal/L4/Qwen/Qwen3-0.6B", "usd": 0.003032258404625787, "meta": {"run": "smoke", "gpu_seconds": 13.64516282081604, "train_loss": 1.6141295909881592}}
