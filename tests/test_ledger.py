@@ -46,3 +46,17 @@ def test_check_rechecked_each_call(ledger):
     ledger.record("eval", "m", 3.0, {})
     with pytest.raises(BudgetExceeded):
         ledger.check("eval", cap=5.0)
+
+
+def test_config_reads_extra_body_from_env(monkeypatch):
+    from memo.config import Config
+
+    for k, v in {
+        "GEN_BASE_URL": "http://g", "GEN_API_KEY": "k", "GEN_MODEL": "m",
+        "EXEC_BASE_URL": "http://e", "EXEC_API_KEY": "k", "EXEC_MODEL": "m",
+        "GEN_EXTRA_BODY": '{"thinking": {"type": "between_tools"}}',
+    }.items():
+        monkeypatch.setenv(k, v)
+    cfg = Config.from_env(dotenv_path=None)
+    assert cfg.generator.extra_body == {"thinking": {"type": "between_tools"}}
+    assert cfg.executive.extra_body is None

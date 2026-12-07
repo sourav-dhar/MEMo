@@ -73,3 +73,19 @@ def test_pipeline_resumes_skipping_done_chunks(tmp_path):
 
     assert len(fake2.calls) == 0, "second run must replay from disk, not call the generator"
     assert first_run_calls > 0
+
+
+def test_parallel_workers_match_sequential_output(tmp_path):
+    docs = [Doc(id=f"d{i}", title=str(i), text=f"Fact number {i}.", topics=["models"]) for i in range(6)]
+    groups = {"models": [d.id for d in docs]}
+
+    run_pipeline(FakeClient(SCRIPT), docs, groups, out_dir=tmp_path / "seq", workers=1)
+    run_pipeline(FakeClient(SCRIPT), docs, groups, out_dir=tmp_path / "par", workers=4)
+
+    seq = (tmp_path / "seq" / "pairs.jsonl").read_text()
+    par = (tmp_path / "par" / "pairs.jsonl").read_text()
+    assert par == seq, "parallelism must not change the dataset or its order"
+    # a parallel run is also fully resumable
+    again = FakeClient(SCRIPT)
+    run_pipeline(again, docs, groups, out_dir=tmp_path / "par", workers=4)
+    assert len(again.calls) == 0

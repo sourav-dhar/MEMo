@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -29,11 +30,17 @@ def price(model: str, prompt_tokens: int, completion_tokens: int) -> float:
     return (prompt_tokens * inp + completion_tokens * out) / 1_000_000
 
 
+def _json_env(name: str) -> dict | None:
+    raw = os.environ.get(name)
+    return json.loads(raw) if raw else None
+
+
 @dataclass
 class RoleConfig:
     base_url: str
     api_key: str
     model: str
+    extra_body: dict | None = None  # provider-specific request fields
 
 
 @dataclass
@@ -51,10 +58,12 @@ class Config:
                 base_url=os.environ["GEN_BASE_URL"],
                 api_key=os.environ["GEN_API_KEY"],
                 model=os.environ["GEN_MODEL"],
+                extra_body=_json_env("GEN_EXTRA_BODY"),
             ),
             executive=RoleConfig(
                 base_url=os.environ["EXEC_BASE_URL"],
                 api_key=os.environ["EXEC_API_KEY"],
                 model=os.environ["EXEC_MODEL"],
+                extra_body=_json_env("EXEC_EXTRA_BODY"),
             ),
         )

@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+import threading
 from pathlib import Path
 from typing import Protocol
 
@@ -55,12 +56,13 @@ class OpenAICompatClient:
         cap: float | None = None,
         extra_body: dict | None = None,
     ):
-        self.extra_body = extra_body
+        self.extra_body = extra_body if extra_body is not None else cfg.extra_body
+        self._lock = threading.Lock()
         self.cfg = cfg
         self.ledger = ledger
         self.kind = kind
         self.cap = cap
-        self._db = sqlite3.connect(str(cache_path))
+        self._db = sqlite3.connect(str(cache_path), check_same_thread=False)
         self._db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT)")
         self._db.commit()
         self._sdk = None
@@ -98,7 +100,8 @@ class OpenAICompatClient:
 
     def complete(self, messages: list[dict], temperature: float, max_tokens: int = 1024) -> str:
         key = self._cache_key(messages, temperature, max_tokens)
-        row = self._db.execute("SELECT value FROM cache WHERE key = ?", (key,)).fetchone()
+        with self._lock:
+            row = self._db.execute("SELECT value FROM cache WHERE key = ?", (key,)).fetchone()
         if row is not None:
             return row[0]
 
@@ -117,6 +120,7 @@ class OpenAICompatClient:
                 f"empty completion from {self.cfg.model} (ledgered, not cached); "
                 "likely truncated by max_tokens or spent on hidden reasoning"
             )
-        self._db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, text))
-        self._db.commit()
+        with self._lock:
+            self._db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, text))
+            self._db.commit()
         return text

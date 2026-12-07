@@ -8,6 +8,8 @@ Final dataset follows the paper: Q_final = Q_ver ∪ Q_ent ∪ Q_cross.
 from __future__ import annotations
 
 import json
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -35,6 +37,7 @@ class _StepFile:
     def __init__(self, path: Path):
         self.path = path
         self.done: dict[str, list[QAPair]] = {}
+        self._lock = threading.Lock()
         if path.exists():
             for line in path.read_text().splitlines():
                 rec = json.loads(line)
@@ -44,9 +47,10 @@ class _StepFile:
         return self.done.get(key)
 
     def put(self, key: str, pairs: list[QAPair]) -> None:
-        self.done[key] = pairs
-        with self.path.open("a") as f:
-            f.write(json.dumps({"key": key, "pairs": [p.to_dict() for p in pairs]}) + "\n")
+        with self._lock:
+            self.done[key] = pairs
+            with self.path.open("a") as f:
+                f.write(json.dumps({"key": key, "pairs": [p.to_dict() for p in pairs]}) + "\n")
 
 
 def run_pipeline(
@@ -55,15 +59,13 @@ def run_pipeline(
     groups: dict[str, list[str]],
     out_dir: Path,
     max_chars: int = 6000,
+    workers: int = 1,
 ) -> PipelineStats:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     steps = {n: _StepFile(out_dir / f"{n}.jsonl") for n in ["step1", "step2", "step3", "step4", "step5"]}
 
-    verified_by_doc: dict[str, list[QAPair]] = {}
-    entities_by_doc: dict[str, list[QAPair]] = {}
-
-    for doc in docs:
+    def process_doc(doc: Doc) -> tuple[list[QAPair], list[QAPair]]:
         doc_verified: list[QAPair] = []
         for ci, text in enumerate(chunk(doc, max_chars=max_chars)):
             key = f"{doc.id}#{ci}"
@@ -88,12 +90,15 @@ def run_pipeline(
         if entity_pairs is None:
             entity_pairs = step4_entities(client, doc_verified)
             steps["step4"].put(doc.id, entity_pairs)
+        return doc_verified, entity_pairs
 
-        verified_by_doc[doc.id] = doc_verified
-        entities_by_doc[doc.id] = entity_pairs
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(process_doc, docs))  # map preserves document order
+    verified_by_doc = {d.id: r[0] for d, r in zip(docs, results)}
+    entities_by_doc = {d.id: r[1] for d, r in zip(docs, results)}
 
-    cross_pairs: list[QAPair] = []
-    for topic, doc_ids in groups.items():
+    def process_group(item: tuple[str, list[str]]) -> list[QAPair]:
+        topic, doc_ids = item
         done = steps["step5"].get(topic)
         if done is None:
             group_pairs = [
@@ -103,7 +108,10 @@ def run_pipeline(
             ]
             done = step5_cross(client, group_pairs) if len(doc_ids) > 1 else []
             steps["step5"].put(topic, done)
-        cross_pairs.extend(done)
+        return done
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        cross_pairs = [p for batch in pool.map(process_group, groups.items()) for p in batch]
 
     final: list[QAPair] = []
     for doc in docs:
