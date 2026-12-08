@@ -28,15 +28,16 @@ class LocalMemory:
             else "cpu"
         )
         self.tokenizer = AutoTokenizer.from_pretrained(base_model)
-        model = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch.bfloat16)
+        model = AutoModelForCausalLM.from_pretrained(base_model, dtype=torch.bfloat16)
         self.model = PeftModel.from_pretrained(model, str(adapter_dir)).to(self.device).eval()
         self._torch = torch
 
     def complete(self, messages: list[dict], temperature: float, max_tokens: int = 256) -> str:
         torch = self._torch
-        ids = self.tokenizer.apply_chat_template(
-            messages, add_generation_prompt=True, return_tensors="pt"
-        ).to(self.device)
+        enc = self.tokenizer.apply_chat_template(
+            messages, add_generation_prompt=True, return_tensors="pt", return_dict=True
+        )
+        ids = (enc["input_ids"] if hasattr(enc, "keys") else enc).to(self.device)
         sample = temperature > 0.15  # paper's 0.1 memory temperature ~ greedy
         with torch.no_grad():
             out = self.model.generate(

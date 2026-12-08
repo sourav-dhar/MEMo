@@ -300,3 +300,9 @@
 {"ts": 1796673740.443899, "kind": "synth", "model": "claude-haiku-5-5", "usd": 0.048219, "meta": {"prompt_tokens": 22519, "completion_tokens": 5140}}
 {"ts": 1796673743.994847, "kind": "synth", "model": "claude-haiku-5-5", "usd": 0.029713, "meta": {"prompt_tokens": 11953, "completion_tokens": 3552}}
 {"ts": 1796673744.268118, "kind": "synth", "model": "claude-haiku-5-5", "usd": 0.087489, "meta": {"prompt_tokens": 49314, "completion_tokens": 7635}}
+{"ts": 1796706470.984708, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": 0.15758649206161499, "meta": {"run": "freshcorpus", "gpu_seconds": 709.1392142772675, "train_loss": 1.5872528537184791}}
+{"ts": 1796718188.053919, "kind": "eval", "model": "gemini-2.5-flash", "usd": 0.0, "meta": {"prompt_tokens": 99, "completion_tokens": 42}}
+{"ts": 1796718203.89419, "kind": "eval", "model": "gemini-2.5-flash", "usd": 0.0, "meta": {"prompt_tokens": 97, "completion_tokens": 42}}
+{"ts": 1796718205.894746, "kind": "eval", "model": "gemini-2.5-flash", "usd": 0.0, "meta": {"prompt_tokens": 212, "completion_tokens": 47}}
+{"ts": 1796718206.7011788, "kind": "eval", "model": "gemini-2.5-flash", "usd": 0.0, "meta": {"prompt_tokens": 169, "completion_tokens": 22}}
+{"ts": 1796718207.210677, "kind": "eval", "model": "gemini-2.5-flash", "usd": 0.0, "meta": {"prompt_tokens": 121, "completion_tokens": 15}}
