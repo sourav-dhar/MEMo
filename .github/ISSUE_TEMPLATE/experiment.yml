@@ -1,0 +1,19 @@
+name: Experiment
+description: A benchmark, ablation or training run with a hypothesis
+labels: [experiment]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes: {label: Hypothesis, description: "State it BEFORE running. What result would falsify it?"}
+    validations: {required: true}
+  - type: textarea
+    id: design
+    attributes: {label: Design, description: "Models, data, metric, judge, seeds, comparison baselines."}
+    validations: {required: true}
+  - type: input
+    id: budget
+    attributes: {label: Budget cap (USD)}
+    validations: {required: true}
+  - type: textarea
+    id: done
+    attributes: {label: Done when, description: "Artifacts committed under runs/, write-up section updated."}

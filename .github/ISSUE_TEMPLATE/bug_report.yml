@@ -1,0 +1,15 @@
+name: Bug report
+description: Something produces a wrong, crashing or non-reproducible result
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "Expected vs actual."}
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes: {label: Reproduction, description: "Command, inputs, commit SHA."}
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes: {label: Output / traceback, render: shell}
