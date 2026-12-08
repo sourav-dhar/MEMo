@@ -4,7 +4,7 @@ version = "0.0.1"
 description = "MEMo: Memory as a Model - reproduction of arXiv 2605.15156"
 requires-python = ">=3.12"
 dependencies = [
-    "openai>=1.50",
+    "openai>=3.65.0",
     "pydantic>=2.7",
     "python-dotenv>=1.0",
 ]
