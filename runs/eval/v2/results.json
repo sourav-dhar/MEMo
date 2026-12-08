@@ -112,9 +112,9 @@
       },
       "unanswerable": {
         "n": 15,
-        "abstained": 14,
-        "answered": 1,
-        "hallucination_rate": 0.06666666666666667
+        "abstained": 12,
+        "answered": 3,
+        "hallucination_rate": 0.2
       },
       "exec_calls_mean": 1.0,
       "mem_calls_mean": 0.0,
@@ -122,20 +122,20 @@
     },
     "gold_docs": {
       "n_answerable": 41,
-      "correct": 35,
-      "acc": 0.8536585365853658,
+      "correct": 34,
+      "acc": 0.8292682926829268,
       "ci": [
-        0.7155624473141073,
-        0.9311584547054459
+        0.6873709004537024,
+        0.914748560047261
       ],
       "em": 0.04878048780487805,
       "abstained": 1,
       "judge_errors": 0,
       "by_hops": {
         "1": {
-          "k": 18,
+          "k": 17,
           "n": 21,
-          "acc": 0.8571428571428571
+          "acc": 0.8095238095238095
         },
         "2+": {
           "k": 17,
@@ -150,9 +150,9 @@
           "acc": 0.9166666666666666
         },
         "cricket": {
-          "k": 6,
+          "k": 5,
           "n": 7,
-          "acc": 0.8571428571428571
+          "acc": 0.7142857142857143
         },
         "epl": {
           "k": 5,
@@ -172,9 +172,9 @@
       },
       "unanswerable": {
         "n": 15,
-        "abstained": 14,
-        "answered": 1,
-        "hallucination_rate": 0.06666666666666667
+        "abstained": 12,
+        "answered": 3,
+        "hallucination_rate": 0.2
       },
       "exec_calls_mean": 1.0,
       "mem_calls_mean": 0.0,
@@ -369,8 +369,8 @@
     },
     "closed_book__vs__gold_docs": {
       "b": 0,
-      "c": 35,
-      "p": 5.820766091346741e-11
+      "c": 34,
+      "p": 1.1641532182693481e-10
     },
     "closed_book__vs__memory_alone": {
       "b": 0,
@@ -394,7 +394,7 @@
     },
     "bm25_rag__vs__gold_docs": {
       "b": 2,
-      "c": 3,
+      "c": 2,
       "p": 1.0
     },
     "bm25_rag__vs__memory_alone": {
@@ -413,29 +413,29 @@
       "p": 2.3283064365386963e-10
     },
     "gold_docs__vs__closed_book": {
-      "b": 35,
+      "b": 34,
       "c": 0,
-      "p": 5.820766091346741e-11
+      "p": 1.1641532182693481e-10
     },
     "gold_docs__vs__bm25_rag": {
-      "b": 3,
+      "b": 2,
       "c": 2,
       "p": 1.0
     },
     "gold_docs__vs__memory_alone": {
-      "b": 34,
+      "b": 33,
       "c": 0,
-      "p": 1.1641532182693481e-10
+      "p": 2.3283064365386963e-10
     },
     "gold_docs__vs__single_turn": {
-      "b": 34,
+      "b": 33,
       "c": 0,
-      "p": 1.1641532182693481e-10
+      "p": 2.3283064365386963e-10
     },
     "gold_docs__vs__full_protocol": {
-      "b": 34,
+      "b": 33,
       "c": 0,
-      "p": 1.1641532182693481e-10
+      "p": 2.3283064365386963e-10
     },
     "memory_alone__vs__closed_book": {
       "b": 1,
@@ -449,8 +449,8 @@
     },
     "memory_alone__vs__gold_docs": {
       "b": 0,
-      "c": 34,
-      "p": 1.1641532182693481e-10
+      "c": 33,
+      "p": 2.3283064365386963e-10
     },
     "memory_alone__vs__single_turn": {
       "b": 0,
@@ -474,8 +474,8 @@
     },
     "single_turn__vs__gold_docs": {
       "b": 0,
-      "c": 34,
-      "p": 1.1641532182693481e-10
+      "c": 33,
+      "p": 2.3283064365386963e-10
     },
     "single_turn__vs__memory_alone": {
       "b": 0,
@@ -499,8 +499,8 @@
     },
     "full_protocol__vs__gold_docs": {
       "b": 0,
-      "c": 34,
-      "p": 1.1641532182693481e-10
+      "c": 33,
+      "p": 2.3283064365386963e-10
     },
     "full_protocol__vs__memory_alone": {
       "b": 0,
@@ -517,6 +517,8 @@
     "n": 30,
     "agreement": 0.9666666666666667,
     "kappa": 0.9529042386185241,
+    "kappa_answerable": 0.9304347826086957,
+    "kappa_unanswerable": 1.0,
     "disagreements": [
       {
         "system": "bm25_rag",
@@ -534,16 +536,18 @@
     "audit judge": "claude-opus-5-5",
     "spend (USD)": {
       "eval": 0.0,
-      "judge": 0.0
+      "judge": 0.446
     },
-    "note": "v2 = memory trained with LoRA LR 2e-5 (a recipe error: the paper's LoRA rate is 2e-4). Memory recalls only 8% of its own training questions, so memory rows measure under-training, not MeMo."
+    "adapter sha": "d056d206cf43a1db",
+    "decoding": "executive T=0.3 max 500 tok; memory T=0.1 max 200 tok; protocol T per paper Table 14; judge max 1200 tok, T 0.0 then 0.3",
+    "note": "v2 = memory trained with LoRA LR 2e-5 (a recipe error: the paper's LoRA rate is 2e-4, see #17). It recalls only 8% of its own training questions, so memory rows measure under-training, not MeMo."
   },
   "hypotheses": [
     {
       "id": "H1",
       "text": "full_protocol beats closed_book by >= 15 points",
       "status": "not met",
-      "evidence": "gap +2.4 points"
+      "evidence": "gap +2.4 points, McNemar p=1.000"
     },
     {
       "id": "H2",
@@ -567,25 +571,25 @@
       "id": "H5",
       "text": "for every memory system, 2+ hop accuracy < 1-hop accuracy",
       "status": "unresolved (floor effect)",
-      "evidence": "memory_alone: 1-hop 5% vs 2+ 0%; single_turn: 1-hop 5% vs 2+ 0%; full_protocol: 1-hop 5% vs 2+ 0%"
+      "evidence": "memory_alone: 1-hop 5% vs 2+ 0% (at floor, excluded); single_turn: 1-hop 5% vs 2+ 0% (at floor, excluded); full_protocol: 1-hop 5% vs 2+ 0% (at floor, excluded)"
     },
     {
       "id": "H6",
       "text": "memory_alone hallucinates on >= 70% of unanswerable questions",
       "status": "met",
-      "evidence": "100% answered"
+      "evidence": "15/15 answered, 95% CI 80%-100%"
     },
     {
       "id": "H7",
       "text": "closed_book scores < 15%",
       "status": "met",
-      "evidence": "0%"
+      "evidence": "0%, 95% CI 0%-9%"
     },
     {
       "id": "H8",
       "text": "gold_docs >= every other system (ceiling)",
       "status": "met",
-      "evidence": "no system beats it"
+      "evidence": "no system scores higher"
     }
   ]
 }

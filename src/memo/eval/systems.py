@@ -13,7 +13,6 @@ from memo.executive.protocol import run_protocol
 from memo.executive.render import render_text
 
 ANSWER_TEMPERATURE = 0.3  # same as the protocol's final synthesis (paper Table 14)
-DOC_CHARS = 2500
 
 CLOSED_BOOK_PROMPT = """Answer the question as accurately and briefly as you can. If you do not know, say so plainly.
 
@@ -35,6 +34,7 @@ class Prediction:
     mem_calls: int = 0
     seconds: float = 0.0
     transcript: str = ""
+    context_chars: int = 0  # size of retrieved/gold context given to the executive
 
 
 class System(Protocol):
@@ -55,17 +55,25 @@ class _Counting:
 
 
 def resolve_docs(slugs: tuple[str, ...], docs: dict[str, str]) -> list[str]:
-    """Eval items name docs by slug ('como'); corpus ids are prefixed ('manutd-01-como')."""
+    """Eval items name docs by slug ('como'); corpus ids are prefixed ('manutd-01-como').
+
+    Matching is exact on the slug after the 'topic-NN-' prefix. An unresolved or ambiguous slug
+    raises: silently dropping one would turn the gold-docs ceiling into plain retrieval."""
     out: list[str] = []
     for slug in slugs:
-        match = next((d for d in docs if d.endswith(slug) or slug in d), None)
-        if match and match not in out:
-            out.append(match)
+        exact = [d for d in docs if d == slug or d.endswith(f"-{slug}")]
+        if not exact:
+            raise ValueError(f"unresolved doc slug {slug!r}: no corpus document ends with it")
+        if len(exact) > 1:
+            raise ValueError(f"ambiguous doc slug {slug!r}: matches {exact}")
+        if exact[0] not in out:
+            out.append(exact[0])
     return out
 
 
 def _context(doc_ids: list[str], docs: dict[str, str]) -> str:
-    return "\n\n".join(f"[{i}]\n{docs[i][:DOC_CHARS]}" for i in doc_ids)
+    """Whole documents, never truncated (corpus docs are short; a cut would hide late facts)."""
+    return "\n\n".join(f"[{i}]\n{docs[i]}" for i in doc_ids)
 
 
 def _ask(executive: Chat, prompt: str) -> str:
@@ -100,7 +108,12 @@ class RagSystem:
         start, before = time.time(), self.exe.calls
         ctx = _context(self._context_for(item), self.docs) or "(no relevant documents found)"
         text = _ask(self.exe, CONTEXT_PROMPT.format(context=ctx, question=item.question))
-        return Prediction(text, exec_calls=self.exe.calls - before, seconds=time.time() - start)
+        return Prediction(
+            text,
+            exec_calls=self.exe.calls - before,
+            seconds=time.time() - start,
+            context_chars=len(ctx),
+        )
 
 
 class GoldDocs(RagSystem):
@@ -110,7 +123,7 @@ class GoldDocs(RagSystem):
     name = "gold_docs"
 
     def _context_for(self, item: EvalItem) -> list[str]:
-        return resolve_docs(item.docs, self.docs) or super()._context_for(item)
+        return resolve_docs(item.docs, self.docs) if item.docs else super()._context_for(item)
 
 
 class MemoryAlone:

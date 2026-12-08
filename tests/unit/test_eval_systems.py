@@ -62,7 +62,8 @@ def test_resolve_docs_matches_slugs_to_prefixed_ids():
         "nvidia-08-ceo-resignation",
         "manutd-01-como",
     ]
-    assert resolve_docs(("nonexistent",), DOCS) == []
+    with pytest.raises(ValueError, match="unresolved"):
+        resolve_docs(("nonexistent",), DOCS)  # was a silent drop: that is how a ceiling becomes RAG
 
 
 def test_memory_alone_asks_the_raw_question_once():
@@ -109,3 +110,38 @@ def test_counters_are_per_item_not_cumulative():
     )
     first, second = sys_.answer(ITEM), sys_.answer(ITEM)
     assert (first.exec_calls, first.mem_calls) == (second.exec_calls, second.mem_calls)
+
+
+# ---- review findings: gold-doc resolution must be exact; contexts must not be silently cut ----
+
+import pytest  # noqa: E402
+
+
+def test_resolve_docs_requires_an_exact_slug_not_a_substring():
+    docs = {"cricket-01-comoros-news": "x", "manutd-01-como": "y"}  # the substring doc comes first
+    assert resolve_docs(("como",), docs) == ["manutd-01-como"], "'como' must not match 'comoros'"
+
+
+def test_resolve_docs_raises_on_an_unresolved_or_ambiguous_slug():
+    docs = {"a-01-como": "x", "b-02-como": "y"}
+    with pytest.raises(ValueError, match="ambiguous"):
+        resolve_docs(("como",), docs)
+    with pytest.raises(ValueError, match="unresolved"):
+        resolve_docs(("ghost",), docs)
+
+
+def test_gold_docs_for_an_answerable_item_never_falls_back_silently_to_retrieval():
+    exe = FakeClient(["x"])
+    bad = EvalItem("t:ans:9", "nvidia", "answerable", "Q?", "G", 1, docs=("ghost",))
+    with pytest.raises(ValueError, match="unresolved"):
+        GoldDocs(exe, DOCS).answer(bad)
+
+
+def test_context_is_not_truncated_and_its_size_is_reported():
+    long_doc = {"nvidia-01-long": "alpha " * 1000 + "THE-LATE-FACT"}
+    exe = FakeClient(["ok"])
+    p = RagSystem(exe, long_doc, k=1).answer(
+        EvalItem("t:ans:5", "nvidia", "answerable", "alpha?", "G", 1, docs=("long",))
+    )
+    assert "THE-LATE-FACT" in exe.calls[0]["messages"][-1]["content"]
+    assert p.context_chars > 6000

@@ -11,6 +11,7 @@ runs/eval/<name>/ as they are produced. Paid calls are cached, ledgered and capp
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 from pathlib import Path
 
@@ -18,10 +19,27 @@ from memo.clients import OpenAICompatClient
 from memo.config import EVAL_CAP, JUDGE_CAP, Config, generator_role
 from memo.corpus import load_corpus
 from memo.eval.items import load_items
+from memo.eval.judge import JUDGE_MAX_TOKENS
 from memo.eval.report import ORDER, build_results, render_markdown
 from memo.eval.runner import audit_judgements, judge_all, run_predictions
-from memo.eval.systems import ClosedBook, GoldDocs, MemoryAlone, ProtocolSystem, RagSystem
+from memo.eval.systems import (
+    ANSWER_TEMPERATURE,
+    ClosedBook,
+    GoldDocs,
+    MemoryAlone,
+    ProtocolSystem,
+    RagSystem,
+)
 from memo.ledger import Ledger
+
+
+def _file_sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()[:16]
+
 
 NEEDS_MEMORY = {"memory_alone", "single_turn", "full_protocol"}
 
@@ -36,6 +54,11 @@ def main() -> None:
     ap.add_argument("--audit-n", type=int, default=30)
     ap.add_argument("--skip-judge", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument(
+        "--adopt-existing",
+        action="store_true",
+        help="vouch for predictions written before fingerprinting existed",
+    )
     ap.add_argument("--note", default="", help="free text recorded in the results header")
     args = ap.parse_args()
 
@@ -69,7 +92,18 @@ def main() -> None:
     n_ans = sum(i.kind == "answerable" for i in items)
     print(f"{len(items)} items ({n_ans} answerable) x {len(systems)} systems")
     before = {k: ledger.spent(k) for k in ("eval", "judge")}
-    predictions = run_predictions(systems, items, out)
+    items_sha = hashlib.sha256(
+        json.dumps([(i.id, i.question, i.gold) for i in items]).encode()
+    ).hexdigest()[:12]
+    adapter_sha = _file_sha(args.adapter / "adapter_model.safetensors") if memory else "n/a"
+    base = f"items={items_sha}|executive={cfg.executive.model}|exec_T={ANSWER_TEMPERATURE}"
+    fingerprints = {
+        s.name: base + (f"|adapter={adapter_sha}|mem_T=0.1" if s.name in NEEDS_MEMORY else "")
+        for s in systems
+    }
+    predictions = run_predictions(
+        systems, items, out, fingerprints=fingerprints, adopt=args.adopt_existing
+    )
     if args.skip_judge:
         print("predictions written; judging skipped")
         return
@@ -103,6 +137,11 @@ def main() -> None:
         "judge": args.judge,
         "audit judge": args.audit_judge,
         "spend (USD)": spent,
+        "adapter sha": adapter_sha,
+        "decoding": (
+            f"executive T={ANSWER_TEMPERATURE} max 500 tok; memory T=0.1 max 200 tok; "
+            f"protocol T per paper Table 14; judge max {JUDGE_MAX_TOKENS} tok, T 0.0 then 0.3"
+        ),
     }
     if args.note:
         meta["note"] = args.note

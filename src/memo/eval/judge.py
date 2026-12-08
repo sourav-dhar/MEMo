@@ -42,6 +42,16 @@ Verdicts:
 Reply with ONLY JSON: {{"verdict": "abstained" | "answered", "rationale": "one sentence"}}"""
 
 
+_CITATION = re.compile(r"\s*\[[a-z0-9]+(?:-[a-z0-9]+)+\]")  # RAG doc-id tags like [nvidia-08-x]
+_BOILERPLATE = re.compile(r"^\s*based on the (?:provided )?(?:context|documents?)[,:]?\s*", re.I)
+
+
+def clean_for_judge(answer: str) -> str:
+    """Remove surface tells that identify a retrieval system (doc-id citations, 'Based on the
+    provided context') so the judge grades content, not style. Facts are untouched."""
+    return _BOILERPLATE.sub("", _CITATION.sub("", answer)).strip()
+
+
 _LABEL = re.compile(r'"verdict"\s*:\s*"([A-Za-z_]+)"')
 
 
@@ -64,16 +74,16 @@ def parse_verdict(raw: str, allowed: set[str]) -> str:
 
 
 def _judge(judge: Chat, prompt: str, allowed: set[str]) -> str:
-    # The retry uses a different temperature so a cached bad reply is not simply replayed.
+    # The retry uses a different temperature so a cached bad reply is not simply replayed, and a
+    # reply that failed to parse is evicted from the cache so a *later* retry reaches the model.
+    messages = [{"role": "user", "content": prompt}]
     for temperature in (0.0, 0.3):
-        raw = judge.complete(
-            [{"role": "user", "content": prompt}],
-            temperature=temperature,
-            max_tokens=JUDGE_MAX_TOKENS,
-        )
+        raw = judge.complete(messages, temperature=temperature, max_tokens=JUDGE_MAX_TOKENS)
         verdict = parse_verdict(raw, allowed)
         if verdict != "judge_error":
             return verdict
+        if hasattr(judge, "invalidate"):
+            judge.invalidate(messages, temperature, JUDGE_MAX_TOKENS)
     return "judge_error"
 
 

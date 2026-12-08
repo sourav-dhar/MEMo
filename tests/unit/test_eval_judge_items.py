@@ -53,8 +53,8 @@ def test_bm25_ranks_the_matching_doc_first():
 
 def test_bm25_empty_query_and_unknown_terms_do_not_crash():
     bm = BM25({"a": "alpha beta"})
-    assert bm.top("", k=3) == ["a"] or bm.top("", k=3) == []
-    assert bm.top("zzzz qqqq", k=3) in (["a"], [])
+    assert bm.top("", k=3) == []  # no query terms: nothing matches
+    assert bm.top("zzzz qqqq", k=3) == []  # no term overlap: nothing is returned
 
 
 @pytest.mark.parametrize(
@@ -120,9 +120,7 @@ def test_parse_verdict_regex_fallback_still_refuses_unknown_labels():
 
 def test_judge_leaves_headroom_for_replies_that_reason_in_prose_before_the_verdict():
     """Sonnet 5.5 sometimes ignores 'ONLY JSON' on hard items and reasons first; 300 tokens
-    truncated it before the verdict on a real run."""
+    truncated it before the verdict on a real run. Assert what is actually sent."""
     fake = FakeClient(['{"verdict": "correct"}'])
     judge_answerable(fake, "q", "g", "p")
-    from memo.eval import judge as judge_module
-
-    assert judge_module.JUDGE_MAX_TOKENS >= 1000
+    assert fake.calls[0]["max_tokens"] >= 1000

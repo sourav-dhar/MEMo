@@ -42,7 +42,7 @@ differences smaller than that are not claimed as findings.
 | id | what it is |
 |---|---|
 | `closed_book` | the executive alone, no memory, no documents |
-| `bm25_rag` | BM25 over the 60 corpus docs, top-5 passages in the executive's context |
+| `bm25_rag` | BM25 over the 60 corpus docs, top-5 whole documents in the executive's context (no truncation) |
 | `gold_docs` | the question's own source docs in context: an upper-bound ceiling, not a deployable system |
 | `memory_alone` | the question asked directly to the memory model |
 | `single_turn` | executive decomposes once, memory answers, executive synthesises (no entity or answer-seeking stages) |
@@ -67,3 +67,20 @@ question, and cost per question from the ledger.
   are at or below 10% judged accuracy (H5: when 1-hop accuracy is at or below 10%). This changes
   how results are *described*, not how any question is judged. It was added after seeing results,
   to stop the report claiming findings it cannot support; the v2 numbers are unchanged.
+- **2026-12-08, after an independent review of the harness (still before the final results run)**:
+  - *Hypothesis verdicts now require significance in both directions.* A comparison is "met"/"not met"
+    only when exact McNemar p < 0.05; otherwise "unresolved". Threshold claims (H6, H7) use the Wilson
+    interval, not the point estimate. H5 is judged per memory system, and a system at the floor
+    (1-hop <= 10%) is excluded rather than counted. H1 needs both a >= 15-point gap and p < 0.05.
+    This tightens, never loosens, what the report may claim. The earlier floor-effect amendment is
+    subsumed by it.
+  - *Judge input is cleaned of retrieval tells*: doc-id citations like `[nvidia-08-x]` and a leading
+    "Based on the provided context" are removed from every candidate before judging (facts untouched),
+    so the judge grades content rather than guessing the system from its style.
+  - *Verdicts are bound to the exact answer judged* (sha) and prediction files carry a configuration
+    fingerprint; a rerun under different settings is refused instead of silently mixing results.
+  - *The audit sample is drawn from the full (system, item) grid* with a fixed seed, and kappa is
+    reported separately for answerable and unanswerable items.
+  - *Gold-doc resolution is exact and raises on an unresolved slug*; contexts are never truncated.
+    (Checked: no corpus doc exceeded the old 2,500-character cut and every slug resolved uniquely, so
+    no previously reported number changed.)
