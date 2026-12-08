@@ -17,7 +17,7 @@ CANDIDATE ANSWER: {pred}
 
 Verdicts:
 - "correct": the candidate states every fact the reference requires. Extra correct detail is fine.
-  Equivalent surface forms are fine (e.g. "Harvey Jones" for "Harvey C. Jones"). A hedge that still
+  Equivalent surface forms are fine (e.g. "Jon Smith" for "Jonathan Smith"). A hedge that still
   commits to the right fact is correct.
 - "incorrect": any required fact is missing or wrong, a list mixes right and wrong answers, a
   multi-part question is only partly answered, or the candidate confidently contradicts the reference.

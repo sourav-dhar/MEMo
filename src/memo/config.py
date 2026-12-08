@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 SYNTH_CAP = 14.0
 TRAIN_CAP = 10.0
 EVAL_CAP = 5.0
+JUDGE_CAP = 6.0  # Sonnet 5.5 primary judge + Opus 5.5 audit sample
 COLLECT_CAP = 3.0
 # Tavily 'advanced' search = 2 credits; ~$0.008/credit on pay-as-you-go (estimate, deliberately high)
 TAVILY_USD_PER_SEARCH = 0.016

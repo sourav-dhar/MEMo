@@ -55,3 +55,9 @@ on the command line. Both are recorded in the results file.
 Accuracy (judge) with Wilson 95% interval, EM-contains, abstention rate, accuracy split by hops
 (1 vs 2+) and by topic, hallucination rate on the unanswerable set, executive+memory calls per
 question, and cost per question from the ledger.
+
+## Amendments
+- **2026-12-08** (before any results existed): the judge prompt's illustration of "equivalent surface
+  forms" originally used "Harvey Jones" / "Harvey C. Jones", which is a real eval gold answer. It was
+  replaced with "Jon Smith" / "Jonathan Smith" so the judge's instructions never contain a gold
+  answer. Verdict semantics are unchanged. A regression test now pins this.
