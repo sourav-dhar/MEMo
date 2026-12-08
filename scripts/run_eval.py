@@ -59,6 +59,12 @@ def main() -> None:
         action="store_true",
         help="vouch for predictions written before fingerprinting existed",
     )
+    ap.add_argument(
+        "--eval-dir",
+        type=Path,
+        default=Path("data/freshcorpus/eval"),
+        help="eval set: data/freshcorpus/eval (v1, frozen) or data/freshcorpus/eval_v2",
+    )
     ap.add_argument("--note", default="", help="free text recorded in the results header")
     args = ap.parse_args()
 
@@ -67,7 +73,7 @@ def main() -> None:
     out = cfg.runs_dir / "eval" / args.name
     out.mkdir(parents=True, exist_ok=True)
 
-    items = load_items(Path("data/freshcorpus/eval"))
+    items = load_items(args.eval_dir)
     docs = {d.id: d.text for d in load_corpus(Path("data/freshcorpus"))}
     executive = OpenAICompatClient(
         cfg.executive, ledger, cfg.runs_dir / "cache.sqlite", kind="eval", cap=EVAL_CAP

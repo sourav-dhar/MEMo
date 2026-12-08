@@ -1,0 +1,206 @@
+{
+  "answerable": [
+    {
+      "question": "In what year did Sunil Gavaskar declare himself a Non-Resident Indian, according to AFP's reporting on Gautam Gambhir's criticism of commentators?",
+      "answer": "2014",
+      "context": "AFP said he named no one, but described the remarks as an apparent reference to Gavaskar, who declared himself a Non-Resident Indian in 2014.",
+      "hops": 1,
+      "docs": [
+        "gambhir-press-conference-nri-remarks"
+      ]
+    },
+    {
+      "question": "Which bowler did India pick ahead of Mohammed Siraj after Akash Deep was replaced due to concussion during the second Test against New Zealand?",
+      "answer": "Prasidh Krishna",
+      "context": "When Akash Deep was replaced midway through the second Test because of concussion, Prasidh Krishna was preferred over Siraj, per Mint.",
+      "hops": 1,
+      "docs": [
+        "gambhir-siraj-selection-and-intention-quote"
+      ]
+    },
+    {
+      "question": "By how many runs did India beat Australia in the Perth Test under head coach Gautam Gambhir?",
+      "answer": "295 runs",
+      "context": "In Australia they won in Perth by 295 runs, lost in Adelaide and Melbourne and Sydney, and drew in Brisbane.",
+      "hops": 1,
+      "docs": [
+        "gambhir-test-record-24-matches"
+      ]
+    },
+    {
+      "question": "How many Tests did India win under head coach Gautam Gambhir, according to The Cricket News report of 2 December 2026?",
+      "answer": "nine",
+      "context": "The Cricket News reported on 2 December 2026 that India have played 24 Tests under head coach Gautam Gambhir, winning nine, losing ten and drawing five, a win percentage of 37.50%.",
+      "hops": 1,
+      "docs": [
+        "gambhir-test-record-24-matches"
+      ]
+    },
+    {
+      "question": "Before Gautam Gambhir became coach, how many World Test Championship series did India win out of the 15 they played?",
+      "answer": "11",
+      "context": "Before Gambhir, India played 15 WTC series, winning 11, drawing two and losing two, both away to New Zealand and South Africa.",
+      "hops": 1,
+      "docs": [
+        "krishnaswamy-gambhir-wtc-cropping"
+      ]
+    },
+    {
+      "question": "Which former Pakistan captain urged the BCCI to speak with Gautam Gambhir about handling criticism?",
+      "answer": "Zaheer Abbas",
+      "context": "The Times of India reported on 7 December 2026 that former Pakistan captain Zaheer Abbas asked the BCCI to speak to Gambhir and guide him on dealing with criticism.",
+      "hops": 1,
+      "docs": [
+        "bcci-source-reaction-gambhir-comments"
+      ]
+    },
+    {
+      "question": "In which year did Zaheer Abbas share a dressing room with Sunil Gavaskar on a World XI tour?",
+      "answer": "1971",
+      "context": "Abbas also spoke of the respect Gavaskar enjoys in Pakistan and recalled sharing a dressing room with him on a World XI tour in 1971.",
+      "hops": 1,
+      "docs": [
+        "bcci-source-reaction-gambhir-comments"
+      ]
+    },
+    {
+      "question": "In which year was India's last Test series defeat in Sri Lanka, before the 2026 two-match series?",
+      "answer": "2008",
+      "context": "It noted India had not lost a Test series in Sri Lanka since 2008.",
+      "hops": 1,
+      "docs": [
+        "gambhir-job-security-sri-lanka-series"
+      ]
+    },
+    {
+      "question": "Which former India cricketer told Vickey Lalwani that Gautam Gambhir would 'bully a lot, even in Delhi cricket'?",
+      "answer": "Atul Wassan",
+      "context": "Speaking in an interview with Vickey Lalwani, Wassan was quoted as saying: \"With him, it's about my way or the highway. He is like that, and he would bully a lot, even in Delhi cricket.\"",
+      "hops": 1,
+      "docs": [
+        "gambhir-white-ball-record-bully-claim"
+      ]
+    },
+    {
+      "question": "According to Willow Sports, whom did Gautam Gambhir replace as India head coach?",
+      "answer": "Rahul Dravid",
+      "context": "The outlet stated that Gambhir took over as India head coach on 10 July 2024, replacing Rahul Dravid.",
+      "hops": 1,
+      "docs": [
+        "gambhir-white-ball-record-bully-claim"
+      ]
+    },
+    {
+      "question": "Which Sri Lankan bowler dismissed Virat Kohli lbw in his India ODI debut at Dambulla on 18 August 2008?",
+      "answer": "Nuwan Kulasekara",
+      "context": "On 18 August 2008 a 19-year-old Kohli opened at Rangiri Dambulla International Stadium in Sri Lanka, faced 22 balls, made 12 and was lbw to Nuwan Kulasekara.",
+      "hops": 1,
+      "docs": [
+        "virat-kohli-18-years-career-stats"
+      ]
+    },
+    {
+      "question": "How many Test matches did Virat Kohli captain India in, according to Britannica?",
+      "answer": "68",
+      "context": "Britannica notes he captained India in a record 68 Tests, winning 40, and led India to its first Test series win in Australia in 2018-19.",
+      "hops": 1,
+      "docs": [
+        "virat-kohli-18-years-career-stats"
+      ]
+    },
+    {
+      "question": "How many balls did Virat Kohli face in his unbeaten 139 against West Indies in the first ODI on 27 September 2026?",
+      "answer": "88 balls",
+      "context": "Kohli made an unbeaten 139 off 88 balls with ten fours and nine sixes, his most sixes in an ODI innings.",
+      "hops": 1,
+      "docs": [
+        "kohli-2027-world-cup-plans-and-15000-runs"
+      ]
+    },
+    {
+      "question": "Which West Indies batter scored his maiden ODI hundred (101) in the first ODI against India on 27 September 2026?",
+      "answer": "Justin Greaves",
+      "context": "West Indies had posted 295-7, with Justin Greaves making a maiden ODI hundred (101 off 108); Kuldeep Yadav took 4-40.",
+      "hops": 1,
+      "docs": [
+        "kohli-2027-world-cup-plans-and-15000-runs"
+      ]
+    },
+    {
+      "question": "In the Test series that a RevSports report said carried no real threat to Gautam Gambhir's job security whatever the result, what was India's margin of victory in the Galle Test?",
+      "answer": "165 runs",
+      "context": "Document B identifies the Sri Lanka series (Galle opener) as the one where Gambhir's job was reportedly safe, and Document A states India won in Galle against Sri Lanka by 165 runs.",
+      "hops": 2,
+      "docs": [
+        "gambhir-test-record-24-matches",
+        "gambhir-job-security-sri-lanka-series"
+      ]
+    },
+    {
+      "question": "Which commentator whom Gautam Gambhir apparently targeted in his 1 December 2026 outburst after the drawn Christchurch Test was described by Willow Sports as having a Border-Gavaskar Trophy named partly after him?",
+      "answer": "Sunil Gavaskar",
+      "context": "AFP said Gambhir's remarks were an apparent reference to Gavaskar, who declared himself an NRI in 2014; Willow Sports mentioned the Border-Gavaskar Trophy loss to Australia under Gambhir.",
+      "hops": 2,
+      "docs": [
+        "gambhir-press-conference-nri-remarks",
+        "gambhir-white-ball-record-bully-claim"
+      ]
+    },
+    {
+      "question": "In which Test series under head coach Gautam Gambhir did India lose all three matches at home, in the same country where Gambhir criticised commentators after a rain-affected draw in Christchurch on 1 December 2026?",
+      "answer": "The home series against New Zealand (0-3)",
+      "context": "Document A places Gambhir's outburst after the drawn Christchurch Test in New Zealand; Document B reports India lost all three home Tests to New Zealand in Bengaluru, Pune and Mumbai.",
+      "hops": 2,
+      "docs": [
+        "gambhir-press-conference-nri-remarks",
+        "gambhir-test-record-24-matches"
+      ]
+    },
+    {
+      "question": "Against which team did India play away, in the series that Cricinfo cites as one of Gautam Gambhir's only three World Test Championship series wins, and in which Test series in that country had India not lost since 2008 according to The Cricket News?",
+      "answer": "Sri Lanka",
+      "context": "Document A lists Sri Lanka away as one of the only WTC series wins under Gambhir, and Document B says India had not lost a Test series in Sri Lanka since 2008.",
+      "hops": 2,
+      "docs": [
+        "krishnaswamy-gambhir-wtc-cropping",
+        "gambhir-job-security-sri-lanka-series"
+      ]
+    },
+    {
+      "question": "In the series where India, under head coach Gautam Gambhir, lost the Border-Gavaskar Trophy, which Test venue hosted the only drawn match?",
+      "answer": "Brisbane",
+      "context": "Document A lists the Australia results (Perth win, Adelaide/Melbourne/Sydney losses, Brisbane draw) and Document B notes India lost the Border-Gavaskar Trophy to Australia under Gambhir.",
+      "hops": 2,
+      "docs": [
+        "gambhir-test-record-24-matches",
+        "gambhir-white-ball-record-bully-claim"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "What was Mohammed Siraj's own public response, if any, to being left out of both Tests against New Zealand?",
+      "why_unanswerable": "The documents discuss his omission and his 43 wickets but never quote or report any reaction from Siraj himself."
+    },
+    {
+      "question": "What exactly did Sunil Gavaskar say after the BCCI source and others commented on Gambhir's remarks, once he ended his silence?",
+      "why_unanswerable": "The text only says Gavaskar chose to stay silent for the time being; no later statement is given."
+    },
+    {
+      "question": "What did Mohammad Azharuddin actually say about Gambhir's comments regarding Gavaskar?",
+      "why_unanswerable": "The article text supplied for Hindustan Times did not include his quotes, only a headline characterisation."
+    },
+    {
+      "question": "What was the outcome of the BCCI's conversation with Gambhir after he returned from the New Zealand tour?",
+      "why_unanswerable": "The BCCI source only said 'We will see what he has to say once he is back'; no meeting or result is reported."
+    },
+    {
+      "question": "What was Ravi Shastri's exact criticism of Gambhir's coaching performance?",
+      "why_unanswerable": "The Cricket News only says Shastri took shots at Gambhir's coaching; the content of his remarks is not given."
+    },
+    {
+      "question": "Who was the veteran journalist who said Gambhir's aggression might have worked had India won the Test series?",
+      "why_unanswerable": "AFP is quoted but the journalist is not named."
+    }
+  ]
+}

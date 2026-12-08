@@ -1,0 +1,260 @@
+{
+  "answerable": [
+    {
+      "question": "How many flagship frontier models has Anthropic released in 2026, according to Fast Company's 23 September 2026 report?",
+      "answer": "Eight",
+      "context": "It reported that Anthropic has released eight flagship frontier models this year and OpenAI six.",
+      "hops": 1,
+      "docs": [
+        "ai-model-release-cadence-2026"
+      ]
+    },
+    {
+      "question": "What price per million tokens did Anthropic set for cache reads on Claude Opus 5.5?",
+      "answer": "$0.20",
+      "context": "Cache reads cost $0.20 per million tokens, 60% less than Opus 5.",
+      "hops": 1,
+      "docs": [
+        "claude-opus-5-5-launch"
+      ]
+    },
+    {
+      "question": "What score did Google's Gemini 4 Neon receive on Zapier's AutomationBench, according to Google?",
+      "answer": "56.3%",
+      "context": "It said Neon is first overall on Zapier's AutomationBench (56.3%) and on Andon Labs' Vending-Bench 2 ($16,843), a long-horizon business simulation.",
+      "hops": 1,
+      "docs": [
+        "gemini-4-neon-launch"
+      ]
+    },
+    {
+      "question": "What is the price per million output tokens for Google's Gemini 4 Neon?",
+      "answer": "$15",
+      "context": "On pricing, Google set Neon at $3 per million input tokens, $0.15 per million cached input tokens, a 95% discount, and $15 per million output tokens, with a context window of 1 million tokens.",
+      "hops": 1,
+      "docs": [
+        "gemini-4-neon-launch"
+      ]
+    },
+    {
+      "question": "Who wrote the Google Cloud post announcing the availability of Gemini 4 Argon on 13 October 2026?",
+      "answer": "Michael Gerstenhaber, VP of Product Management for Gemini",
+      "context": "The post was written by Michael Gerstenhaber, VP of Product Management for Gemini.",
+      "hops": 1,
+      "docs": [
+        "gemini-4-argon-google-cloud"
+      ]
+    },
+    {
+      "question": "Which legal benchmark from Harvey did Google say Gemini 4 Argon leads?",
+      "answer": "Harvey's Legal Agent Benchmark",
+      "context": "Google said Argon leads the Vals Index and leads Harvey's Legal Agent Benchmark for legal research and drafting.",
+      "hops": 1,
+      "docs": [
+        "gemini-4-argon-google-cloud"
+      ]
+    },
+    {
+      "question": "Which model did OpenAI say powers its always-on agents called dots at launch?",
+      "answer": "GPT-6 Astra",
+      "context": "According to OpenAI's announcement page, dots are powered by GPT-6 Astra, have their own cloud computer, learn from feedback over time and can work toward a user's goals around the clock.",
+      "hops": 1,
+      "docs": [
+        "openai-dots-agent"
+      ]
+    },
+    {
+      "question": "What is the name of the tool OpenAI introduced that lets businesses claim their business and manage their information in ChatGPT?",
+      "answer": "Business Hub",
+      "context": "Through a tool called Business Hub, businesses can claim their business, manage their information and see insights on how people engage with them in ChatGPT.",
+      "hops": 1,
+      "docs": [
+        "businesses-in-chatgpt"
+      ]
+    },
+    {
+      "question": "How many people did OpenAI say use ChatGPT each week when it announced Businesses in ChatGPT?",
+      "answer": "1.2 billion",
+      "context": "OpenAI announced Businesses in ChatGPT in beta on 10 November 2026, describing it as a new way for businesses to connect with the 1.2 billion people who use ChatGPT each week.",
+      "hops": 1,
+      "docs": [
+        "businesses-in-chatgpt"
+      ]
+    },
+    {
+      "question": "What name does Amazon Web Services give to the dedicated, fully managed infrastructure it deploys inside customers' data centers to run Claude models on-premises?",
+      "answer": "AWS AI Factories",
+      "context": "According to Amazon, AWS AI Factories now delivers Claude models on-premises through Amazon Bedrock, with inference running inside customers' own data centers for the first time.",
+      "hops": 1,
+      "docs": [
+        "aws-anthropic-claude-on-premises"
+      ]
+    },
+    {
+      "question": "Which standards body's Post-Quantum Cryptography algorithms did the companies in the December 2026 joint statement urge organizations to migrate to?",
+      "answer": "National Institute of Standards and Technology (NIST)",
+      "context": "The companies said they strongly support guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography standards.",
+      "hops": 1,
+      "docs": [
+        "post-quantum-cryptography-joint-statement"
+      ]
+    },
+    {
+      "question": "By when did OpenAI and Anthropic say they would move their own systems to post-quantum cryptography, after bringing the migration forward?",
+      "answer": "The first half of 2027",
+      "context": "OpenAI and Anthropic said they are bringing forward migration of their own systems from several years out to the first half of 2027, with critical systems finishing earlier, and that they are following steps laid out by the NSA.",
+      "hops": 1,
+      "docs": [
+        "openai-anthropic-cryptography-weaknesses"
+      ]
+    },
+    {
+      "question": "What context window size did Alibaba's Qwen4-Max-Preview have when it was listed on the Token Plan subscription on 11 November 2026?",
+      "answer": "1M tokens",
+      "context": "On 11 November 2026, Qwen4-Max-Preview was listed on Alibaba's Token Plan subscription with a 1M-token context.",
+      "hops": 1,
+      "docs": [
+        "qwen-4-release-timeline"
+      ]
+    },
+    {
+      "question": "Under which license are the open-weights Gemma 4 models released by Google DeepMind?",
+      "answer": "Apache 2.0",
+      "context": "The release includes open-weights models in pre-trained and instruction-tuned variants under an Apache 2.0 license, with a context window of up to 256K tokens and support for over 140 languages.",
+      "hops": 1,
+      "docs": [
+        "gemma-4-open-models"
+      ]
+    },
+    {
+      "question": "How many effective parameters does the Gemma 4 E4B model have?",
+      "answer": "4.5B",
+      "context": "The \"E\" in E2B and E4B stands for effective parameters: E2B has 2.3B effective parameters (5.1B with embeddings) and E4B has 4.5B effective (8B with embeddings).",
+      "hops": 1,
+      "docs": [
+        "gemma-4-open-models"
+      ]
+    },
+    {
+      "question": "Who founded the Chinese AI startup Moonshot AI, maker of the Kimi assistant, in 2023?",
+      "answer": "Yang Zhilin, a former Google Brain researcher",
+      "context": "A later explainer from Penchan described Moonshot AI as founded in 2023 by former Google Brain researcher Yang Zhilin.",
+      "hops": 1,
+      "docs": [
+        "moonshot-ai-kimi-valuation"
+      ]
+    },
+    {
+      "question": "What was the valuation of Moonshot AI at the beginning of the funding round that Bloomberg reported was expected to close in July 2026?",
+      "answer": "$31.5 billion",
+      "context": "The article said Moonshot was expected to close a round, begun earlier that summer at a $31.5 billion valuation, within days.",
+      "hops": 1,
+      "docs": [
+        "moonshot-ai-kimi-valuation"
+      ]
+    },
+    {
+      "question": "What is the name of the space-based computing platform Nvidia introduced for SpaceX's planned Starmind satellites?",
+      "answer": "Kyber Galaxy",
+      "context": "At a conference in Washington on Monday, 30 November 2026, Nvidia introduced Kyber Galaxy, a space-based computing platform designed with SpaceX for its planned Starmind satellites.",
+      "hops": 1,
+      "docs": [
+        "spacex-nvidia-orbital-data-centers"
+      ]
+    },
+    {
+      "question": "Which US Attorney General was directed by President Donald Trump's December 2025 executive order to set up an AI Litigation Task Force targeting state AI laws?",
+      "answer": "Pam Bondi",
+      "context": "Capitol News Illinois reported on 16 December 2025 that Trump signed an executive order targeting state AI laws, calling on Attorney General Pam Bondi to establish an AI Litigation Task Force within 30 days.",
+      "hops": 1,
+      "docs": [
+        "us-ai-regulation-federal-state"
+      ]
+    },
+    {
+      "question": "How many policy planks does the AI Regulation Framework introduced by Public Knowledge in October 2026 contain?",
+      "answer": "12",
+      "context": "Public Knowledge's framework has two principles and 12 policy planks.",
+      "hops": 1,
+      "docs": [
+        "us-ai-regulation-federal-state"
+      ]
+    },
+    {
+      "question": "How many days passed between Anthropic's announcement of Claude Opus 5.5 and the announcement by Amazon Web Services and Anthropic of on-premises delivery of Claude models through AWS AI Factories?",
+      "answer": "71 days",
+      "context": "Document A gives the Claude Opus 5.5 announcement date as 22 September 2026, and Document B gives the AWS AI Factories on-premises Claude announcement as 2 December 2026.",
+      "hops": 2,
+      "docs": [
+        "claude-opus-5-5-launch",
+        "aws-anthropic-claude-on-premises"
+      ]
+    },
+    {
+      "question": "The company that launched Businesses in ChatGPT with a Business Hub in beta in November 2026 issued a joint statement with Anthropic on cryptography; by which half-year did these two companies say they would complete migration of their own systems to post-quantum cryptography?",
+      "answer": "The first half of 2027",
+      "context": "Document A identifies OpenAI as the launcher of Businesses in ChatGPT (10 November 2026), and Document B states OpenAI and Anthropic are bringing their own systems' migration forward to the first half of 2027.",
+      "hops": 2,
+      "docs": [
+        "businesses-in-chatgpt",
+        "openai-anthropic-cryptography-weaknesses"
+      ]
+    },
+    {
+      "question": "By how many billions of parameters did Alibaba's Qwen4-Max backbone exceed the Kimi K3 model from the Beijing startup that reportedly moved its incorporation to mainland China?",
+      "answer": "About 400 billion parameters",
+      "context": "Document A says Qwen4-Max has a 2.4-trillion-parameter backbone, while Document B says Moonshot AI's Kimi K3 has 2.8 trillion total parameters (note: Kimi K3 is larger by roughly 400 billion), so the difference in magnitude is 400 billion.",
+      "hops": 2,
+      "docs": [
+        "qwen-4-release-timeline",
+        "moonshot-ai-kimi-valuation"
+      ]
+    },
+    {
+      "question": "How many more languages does Google DeepMind's Gemma 4 open model family support than the number of languages covered by live translation in Google's Gemini 4 Live Translate (counting that model as supporting more than 70 languages)?",
+      "answer": "70",
+      "context": "Document A states Gemini 4 Live and Live Translate support more than 70 languages, while Document B's Hugging Face card says Gemma 4 supports over 140 languages, a difference of 70.",
+      "hops": 2,
+      "docs": [
+        "gemini-4-live-translate",
+        "gemma-4-open-models"
+      ]
+    },
+    {
+      "question": "How many months passed between the release of Moonshot AI's open-weights Kimi K3 model and the announcement of Google's Gemini 4 Neon model?",
+      "answer": "Four months",
+      "context": "Document B says Kimi K3 was released in July 2026; Document A says Gemini 4 Neon was announced on 18 November 2026.",
+      "hops": 2,
+      "docs": [
+        "gemini-4-argon-google-cloud",
+        "moonshot-ai-kimi-valuation"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "What is the context window size of Claude Opus 5.5?",
+      "why_unanswerable": "The Opus 5.5 launch coverage gives pricing, speed, performance and safety details but never states a context window."
+    },
+    {
+      "question": "What is the parameter count of OpenAI's GPT-6 Astra?",
+      "why_unanswerable": "GPT-6 Astra is described as OpenAI's flagship and the base of dots, but no architecture or parameter figures are given."
+    },
+    {
+      "question": "On what date did Google release the Gemma 4 12B model's weights relative to the 31B model, i.e., what staggered release dates were there for individual Gemma 4 sizes?",
+      "why_unanswerable": "Only the model card date (29 September 2026) is given; no per-size release dates are mentioned."
+    },
+    {
+      "question": "What is the price per million tokens for Gemini 4 Argon on Google Cloud?",
+      "why_unanswerable": "The Argon announcement lists capabilities, benchmark leadership and customer quotes but no pricing."
+    },
+    {
+      "question": "What score did Gemini 4 Argon achieve on the Vals Index?",
+      "why_unanswerable": "The text says Argon leads the Vals Index but gives no numeric score (only Neon's 70.9% is cited)."
+    },
+    {
+      "question": "How many Business Agents or businesses had been verified in ChatGPT by the end of the beta period?",
+      "why_unanswerable": "The Businesses in ChatGPT articles describe eligibility and features but report no adoption numbers."
+    }
+  ]
+}

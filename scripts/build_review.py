@@ -15,11 +15,13 @@ embeds third-party article text.
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 from memo.corpus import load_corpus
 
 ROOT = Path("data/freshcorpus")
+EVAL = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "eval"  # e.g. data/freshcorpus/eval_v2
 SENSITIVE = re.compile(
     r"\b(affair|spy|spies|espionage|intelligence|smuggl\w*|unfaithful|crimes?|criminal|fraud|"
     r"lawsuit|sued|antitrust|resign\w*|sack\w*|testif\w*|alleg\w*|scandal|misconduct)\b",
@@ -127,7 +129,7 @@ def main() -> None:
 
     all_text = {d.id: d.text for d in docs}
     evals = []
-    for p in sorted((ROOT / "eval").glob("*.json")):
+    for p in sorted(EVAL.glob("*.json")):
         data = json.loads(p.read_text())
         for q in data.get("answerable", []):
             leaked = [i for i, t in all_text.items() if leak(q["question"], t)]
@@ -217,6 +219,7 @@ textarea{flex:1;min-width:220px;font:14px var(--sans);padding:6px 8px;border:1px
 kbd{font:600 11px var(--sans);border:1px solid var(--rule);padding:0 5px;border-radius:3px;color:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.ctx{color:var(--mute);font-size:13px;max-width:32ch}
 th{font:700 11px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
 .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:700}
 .pill.leak{background:#f3b9a6;color:#4a1100}.pill.okp{background:#cfe6d3;color:#1f4a28}.pill.un{background:#e7dfc9;color:#5c5446}
@@ -263,10 +266,10 @@ const set=s=>{dec[it.id]={...(dec[it.id]||{}),s:(dec[it.id]||{}).s===s?'':s};sav
 $('#bA').onclick=()=>set('approve');$('#bE').onclick=()=>set('edit');$('#bR').onclick=()=>set('reject');
 $('#note').oninput=e=>{dec[it.id]={...(dec[it.id]||{}),n:e.target.value};localStorage.setItem(KEY,JSON.stringify(dec))}}
 function renderEval(){const rows=D.evals.map(e=>`<tr><td>${esc(e.topic)}</td><td><span class="pill ${e.kind==='answerable'?'okp':'un'}">${e.kind}</span></td>
-<td>${esc(e.question)}</td><td>${esc(e.answer||e.why_unanswerable||'')}</td><td>${e.hops||''}</td>
+<td>${esc(e.question)}</td><td>${esc(e.answer||e.why_unanswerable||'')}</td><td class="ctx">${esc(e.context||'')}</td><td>${e.hops||''}</td>
 <td>${e.leaks.length?`<span class="pill leak">leaks into ${e.leaks.map(esc).join(', ')}</span>`:(e.bad_docs.length?`<span class="pill leak">unknown doc ${esc(e.bad_docs.join(','))}</span>`:'<span class="pill okp">clean</span>')}</td></tr>`).join('');
 $('#main').innerHTML=`<h2>Eval sets</h2><div class="meta">Leak = six consecutive question words appear verbatim in a corpus doc. Check each answer is derivable from the named docs.</div>
-<table><thead><tr><th>Topic</th><th>Kind</th><th>Question</th><th>Answer / why unanswerable</th><th>Hops</th><th>Check</th></tr></thead><tbody>${rows}</tbody></table>`}
+<table><thead><tr><th>Topic</th><th>Kind</th><th>Question</th><th>Answer / why unanswerable</th><th>Supporting context</th><th>Hops</th><th>Check</th></tr></thead><tbody>${rows}</tbody></table>`}
 function tabs(){$('#tDocs').setAttribute('aria-pressed',view==='docs');$('#tEval').setAttribute('aria-pressed',view==='eval');$('#nav').style.display=view==='docs'?'':'none'}
 $('#tDocs').onclick=()=>go(cur);$('#tEval').onclick=()=>{view='eval';tabs();renderEval();renderNav()};
 $('#exp').onclick=()=>{const out=D.items.map(i=>({id:i.id,status:(dec[i.id]||{}).s||'pending',note:(dec[i.id]||{}).n||'',flags:i.flags}));
