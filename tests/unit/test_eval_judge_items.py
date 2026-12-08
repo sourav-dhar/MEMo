@@ -116,3 +116,13 @@ def test_parse_verdict_recovers_the_label_from_json_with_a_broken_rationale():
 def test_parse_verdict_regex_fallback_still_refuses_unknown_labels():
     raw = '{"verdict": "maybe", "rationale": "has "quotes" inside"}'
     assert parse_verdict(raw, {"correct", "incorrect", "abstained"}) == "judge_error"
+
+
+def test_judge_leaves_headroom_for_replies_that_reason_in_prose_before_the_verdict():
+    """Sonnet 5.5 sometimes ignores 'ONLY JSON' on hard items and reasons first; 300 tokens
+    truncated it before the verdict on a real run."""
+    fake = FakeClient(['{"verdict": "correct"}'])
+    judge_answerable(fake, "q", "g", "p")
+    from memo.eval import judge as judge_module
+
+    assert judge_module.JUDGE_MAX_TOKENS >= 1000

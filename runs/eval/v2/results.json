@@ -130,7 +130,7 @@
       ],
       "em": 0.04878048780487805,
       "abstained": 1,
-      "judge_errors": 1,
+      "judge_errors": 0,
       "by_hops": {
         "1": {
           "k": 18,
@@ -222,7 +222,7 @@
     "audit judge": "claude-opus-5-5",
     "spend (USD)": {
       "eval": 0.0,
-      "judge": 0.366
+      "judge": 0.008
     }
   },
   "hypotheses": [

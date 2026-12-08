@@ -166,3 +166,5 @@
 {"system": "bm25_rag", "id": "ai:ans:eaa7b43e", "verdict": "correct"}
 {"system": "gold_docs", "id": "cricket:ans:8d5ec4b5", "verdict": "correct"}
 {"system": "closed_book", "id": "manutd:ans:ffd4b790", "verdict": "abstained"}
+{"system": "gold_docs", "id": "cricket:ans:3e220ee7", "verdict": "judge_error"}
+{"system": "gold_docs", "id": "cricket:ans:3e220ee7", "verdict": "incorrect"}

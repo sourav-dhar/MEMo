@@ -7,6 +7,7 @@ import re
 
 from memo.clients import Chat
 
+JUDGE_MAX_TOKENS = 1200  # headroom: hard items sometimes get prose reasoning before the JSON
 ANSWERABLE_VERDICTS = {"correct", "incorrect", "abstained"}
 UNANSWERABLE_VERDICTS = {"abstained", "answered"}
 
@@ -66,7 +67,9 @@ def _judge(judge: Chat, prompt: str, allowed: set[str]) -> str:
     # The retry uses a different temperature so a cached bad reply is not simply replayed.
     for temperature in (0.0, 0.3):
         raw = judge.complete(
-            [{"role": "user", "content": prompt}], temperature=temperature, max_tokens=300
+            [{"role": "user", "content": prompt}],
+            temperature=temperature,
+            max_tokens=JUDGE_MAX_TOKENS,
         )
         verdict = parse_verdict(raw, allowed)
         if verdict != "judge_error":
