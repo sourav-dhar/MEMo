@@ -53,6 +53,7 @@ def train(
     lora_alpha: int = 0,
     lr: float = 2e-4,
     seed: int = 42,
+    micro_batch: int = 8,
     max_steps: int = -1,
 ) -> dict:
     import torch
@@ -115,8 +116,8 @@ def train(
         output_dir=out_dir,
         num_train_epochs=epochs,
         max_steps=max_steps,
-        per_device_train_batch_size=8,
-        gradient_accumulation_steps=4,
+        per_device_train_batch_size=micro_batch,
+        gradient_accumulation_steps=32 // micro_batch,  # effective batch stays 32
         learning_rate=lr,
         seed=seed,
         lr_scheduler_type="constant_with_warmup",
@@ -142,6 +143,7 @@ def train(
                 "lora_alpha": lora_alpha or lora_r * 2,
                 "lr": lr,
                 "seed": seed,
+                "micro_batch": micro_batch,
                 "epochs": epochs,
                 "rows": len(examples),
                 "skipped_rows": len(skipped),
@@ -178,6 +180,7 @@ def main(
     lora_r: int = 8,
     lr: float = 2e-4,
     seed: int = 42,
+    micro_batch: int = 8,
     smoke: bool = False,
 ):
     from memo.config import TRAIN_CAP
@@ -213,6 +216,7 @@ def main(
                 lora_r=lora_r,
                 lr=lr,
                 seed=seed,
+                micro_batch=micro_batch,
                 max_steps=max_steps,
             )
         except BaseException as exc:

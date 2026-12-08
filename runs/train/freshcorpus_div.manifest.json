@@ -1,0 +1,10 @@
+{
+  "rows": 8575,
+  "eval_excluded": 0,
+  "sources": 4,
+  "duplicates": 67,
+  "near_duplicate_excluded": 0,
+  "quarantined": 25,
+  "eval_fingerprint": "35c61f51f0baa438e94a2cdd79eacbfeafddda1823b31f9520dd74e9ea133ce1",
+  "train_sha256": "513e70ba67b33709db196bee3db32efe087496f09533ff9c8f31d7e3484497da"
+}

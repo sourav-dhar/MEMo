@@ -1,0 +1,21 @@
+✓ Initialized. View run at 
+https://modal.com/apps/sourv-dhar1991/main/ap-VxhDuBDkUUtax4gyXm1roq
+✓ Created objects.
+├── ✓ Uploaded /Users/sourav/Workspace/MEMo/scripts/train_modal.py
+├── ✓ Uploaded PythonPackage:memo
+└── ✓ Created Function train.
+manifest ok: 8575 rows, 25 quarantined
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+trainable params: 36,929,536 || all params: 1,580,643,840 || trainable%: 2.3364
+encoded 8575 rows, skipped 0
+Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+No label_names provided for model class `PeftModelForCausalLM`. Since `PeftModel` hides base models input arguments, if label_names is not given, label_names can't be set automatically within `Trainer`. Note that empty label_names list will be used instead.
+
+[1A  0%|          | 0/2680 [00:00<?, ?it/s]
+[1A  0%|          | 1/2680 [00:03<2:44:53,  3.69s/it]
+[1A  0%|          | 2/2680 [00:05<2:07:23,  2.85s/it]
+[1A  0%|          | 3/2680 [00:08<1:54:23,  2.56s/it]
+[1A  0%|          | 4/2680 [00:10<1:49:35,  2.46s/it]
+[1A  0%|          | 5/2680 [00:12<1:49:31,  2.46s/it]                                                  
+{'loss': 2.5654, 'grad_norm': 1.9141182899475098, 'learning_rate': 5.970149253731343e-06, 'epoch': 0.02}
+[1A
