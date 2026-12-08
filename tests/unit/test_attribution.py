@@ -62,3 +62,49 @@ def test_per_cent_and_per_year_are_not_attribution():
 def test_a_bare_hedge_without_a_source_is_still_unattributed():
     p = pair("What did Gautam Gambhir allegedly do?", "He allegedly bullied a teammate.")
     assert len(find_unattributed([p])) == 1
+
+
+# ---- audit v2: attribution may live in the question; named-actor verbs and source nouns count ----
+
+
+def test_attribution_in_the_question_covers_a_bare_entity_answer():
+    p = QAPair(
+        question="Which Nvidia CEO was reported by CNN to have admitted an affair?",
+        answer="Jensen Huang",
+        kind="entity",
+    )
+    assert find_unattributed([p]) == []
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "China's foreign ministry called the spying allegations baseless.",
+        "The plaintiffs allege that Nvidia misled investors.",
+        "Just Security argues the matter widened into a national security failure.",
+        "Rep. Yvette Clarke suggested the White House knew for weeks.",
+        "The complaint says Huang concealed the dependence on mining demand.",
+    ],
+)
+def test_named_actor_verbs_and_source_nouns_count_as_attribution(answer):
+    assert find_unattributed([pair("What was Jensen Huang accused of?", answer)]) == []
+
+
+@pytest.mark.parametrize(
+    "q, a",
+    [
+        (
+            "What did Gautam Gambhir do?",
+            "Gautam Gambhir's bullying behaviour predated his coaching role.",
+        ),
+        ("What was Jensen Huang accused of?", "He smuggled chips to China."),
+        ("What did Gautam Gambhir allegedly do?", "He allegedly bullied a teammate."),
+        ("What happened to Gautam Gambhir?", "He was found guilty of bullying."),
+        (
+            "What did Gautam Gambhir do?",
+            "Gautam Gambhir called his teammates losers and bullied them.",
+        ),
+    ],
+)
+def test_bare_assertions_stay_flagged_after_loosening(q, a):
+    assert len(find_unattributed([pair(q, a)])) == 1

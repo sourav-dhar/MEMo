@@ -3,6 +3,30 @@
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), versions per SemVer.
 
 ## [Unreleased]
+### Added
+- Evaluation harness: six systems, blind shuffled judging (Sonnet 5.5, Opus 5.5 audit), Wilson / exact
+  McNemar statistics, and eight pre-registered hypotheses evaluated in code (`docs/EVAL_RUBRIC.md`,
+  `docs/EVAL_HYPOTHESES.md`). Resumable and fingerprinted; verdicts bound to the answer they judged.
+- Train-set recall probe (`memo.eval.recall`, `scripts/probe_recall.py`).
+- Trainer flags `--lr`, `--lora-r`, `--epochs` defaulting to the paper's LoRA recipe; `hparams.json`
+  beside every adapter.
+- `assets/results.svg`, generated from `results.json` (`scripts/make_figures.py`).
+### Fixed
+- LoRA learning rate was the paper's full-SFT rate (2e-5), not its LoRA rate (2e-4): the first memory
+  recalled 8% of its own training data (#17).
+### Findings
+- Memory adds +22 points over the executive alone (p = 0.004); BM25 RAG still leads (83% vs 22%).
+- Memorising is not generalising: 78% train recall, 7% held-out at rank 8; rank 32 reaches 27%.
+### Changed
+- Reflection dataset regenerated with the strict ATTRIBUTION RULE (3,207 pairs, was 3,619).
+  Same audit on both: 0.58% -> 0.19% of pairs flagged as possibly unattributed.
+- `memo.synth.audit` v2: attribution may live in the question; named-actor verbs and source
+  nouns count; bare hedges and generic verbs do not. Fixed a gap where "bullied" was not
+  recognised as allegation language.
+- `SYNTH_CAP` 8 -> 14 USD for the regeneration (cumulative per kind).
+### Added
+- `scripts/synthesize.py --model` with a tested provider resolver (`generator_role`).
+- `scripts/spot_check.py`: human attribution spot-check sheet for real-person pairs.
 
 ## [0.1.0] - 2026-12-08
 ### Added
