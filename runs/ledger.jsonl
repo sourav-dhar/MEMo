@@ -1608,3 +1608,4 @@
 {"ts": 1796731414.037309, "kind": "judge", "model": "claude-opus-5-5", "usd": 0.01374, "meta": {"prompt_tokens": 506, "completion_tokens": 82, "usage": "reported"}}
 {"ts": 1796731415.509732, "kind": "judge", "model": "claude-opus-5-5", "usd": 0.01272, "meta": {"prompt_tokens": 478, "completion_tokens": 74, "usage": "reported"}}
 {"ts": 1796731417.072095, "kind": "judge", "model": "claude-opus-5-5", "usd": 0.00942, "meta": {"prompt_tokens": 308, "completion_tokens": 64, "usage": "reported"}}
+{"ts": 1796731768.8801868, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": 0.0166451448864407, "meta": {"run": "smoke_hp", "status": "ok", "lora_r": 8, "lr": 0.0002, "epochs": 1, "wall_seconds": 74.90315508842468, "gpu_seconds": 22.13823413848877, "train_loss": 2.139939880371094}}
