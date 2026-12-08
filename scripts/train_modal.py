@@ -4,10 +4,11 @@ Usage:
     modal run scripts/train_modal.py --train-file runs/train/freshcorpus.jsonl --base Qwen/Qwen2.5-1.5B-Instruct --run-name freshcorpus
     modal run scripts/train_modal.py --smoke          # 10 steps on 32 pairs
 
-Hyperparameters follow the plan's Global Constraints (paper App. F + O):
-LoRA r=32 alpha=64 dropout 0.05 on q/k/v/o/gate/up/down_proj; LR 2e-5
-constant-with-warmup (0.05), weight decay 0.01, max-grad-norm 1.0, BF16,
-loss on answer tokens only.
+LoRA defaults are the paper's LoRA recipe (App. O, Tables 18-19): LR 2e-4, rank 8 / alpha 16
+for Qwen2.5-1.5B, dropout 0.05 on q/k/v/o/gate/up/down_proj. The 2e-5 rate in Table 10 is for
+FULL fine-tuning; using it for LoRA under-trained the first memory (issue #17). Schedule:
+constant-with-warmup (0.05), weight decay 0.01, max-grad-norm 1.0, BF16, loss on answer
+tokens only. Every run writes hparams.json beside its adapter.
 """
 
 import json
@@ -48,7 +49,9 @@ def train(
     base_model: str = "Qwen/Qwen2.5-1.5B-Instruct",
     run_name: str = "run",
     epochs: int = 4,
-    lora_r: int = 32,
+    lora_r: int = 8,
+    lora_alpha: int = 0,
+    lr: float = 2e-4,
     max_steps: int = -1,
 ) -> dict:
     import torch
@@ -66,7 +69,7 @@ def train(
         model,
         LoraConfig(
             r=lora_r,
-            lora_alpha=lora_r * 2,
+            lora_alpha=lora_alpha or lora_r * 2,
             lora_dropout=0.05,
             target_modules=LORA_TARGETS,
             task_type="CAUSAL_LM",
@@ -113,7 +116,7 @@ def train(
         max_steps=max_steps,
         per_device_train_batch_size=8,
         gradient_accumulation_steps=4,
-        learning_rate=2e-5,
+        learning_rate=lr,
         lr_scheduler_type="constant_with_warmup",
         warmup_ratio=0.05,
         weight_decay=0.01,
@@ -129,6 +132,21 @@ def train(
     seconds = time.time() - start
 
     model.save_pretrained(out_dir)
+    Path(out_dir, "hparams.json").write_text(
+        json.dumps(
+            {
+                "base_model": base_model,
+                "lora_r": lora_r,
+                "lora_alpha": lora_alpha or lora_r * 2,
+                "lr": lr,
+                "epochs": epochs,
+                "rows": len(examples),
+                "skipped_rows": len(skipped),
+                "final_loss": result.training_loss,
+            },
+            indent=2,
+        )
+    )
     tokenizer.save_pretrained(out_dir)
     loss_log = [
         {"step": h["step"], "loss": h["loss"]} for h in trainer.state.log_history if "loss" in h
@@ -154,6 +172,8 @@ def main(
     base: str = "Qwen/Qwen2.5-1.5B-Instruct",
     run_name: str = "",
     epochs: int = 4,
+    lora_r: int = 8,
+    lr: float = 2e-4,
     smoke: bool = False,
 ):
     from memo.config import TRAIN_CAP
@@ -186,6 +206,8 @@ def main(
                 base_model=base,
                 run_name=run_name,
                 epochs=epochs,
+                lora_r=lora_r,
+                lr=lr,
                 max_steps=max_steps,
             )
         except BaseException as exc:
@@ -206,6 +228,9 @@ def main(
             {
                 "run": run_name,
                 "status": "ok",
+                "lora_r": lora_r,
+                "lr": lr,
+                "epochs": epochs,
                 "wall_seconds": time.time() - started,
                 "gpu_seconds": result["gpu_seconds"],
                 "train_loss": result["train_loss"],
