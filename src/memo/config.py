@@ -10,9 +10,12 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # Phase 002 hard caps (USD), per docs/superpowers/plans/2026-12-07-phase-002-artifact.md
-SYNTH_CAP = 8.0
+# raised 8 -> 14 for the attribution-aware regeneration (#8): the first dataset cost $5.76 and the
+# cap is cumulative per kind, so a second full pass needs headroom. Every call is still reserved.
+SYNTH_CAP = 14.0
 TRAIN_CAP = 10.0
 EVAL_CAP = 5.0
+JUDGE_CAP = 6.0  # Sonnet 5.5 primary judge + Opus 5.5 audit sample
 COLLECT_CAP = 3.0
 # Tavily 'advanced' search = 2 credits; ~$0.008/credit on pay-as-you-go (estimate, deliberately high)
 TAVILY_USD_PER_SEARCH = 0.016
@@ -87,3 +90,19 @@ class Config:
                 extra_body=_json_env("EXEC_EXTRA_BODY"),
             ),
         )
+
+
+def generator_role(model: str) -> RoleConfig:
+    """Resolve a generator model name to its provider settings, so runs are reproducible
+    from a command line instead of hand-exported environment variables."""
+    if model.startswith("claude-"):
+        return RoleConfig(
+            base_url="https://api.anthropic.com/v1",
+            api_key=os.environ["ANTHROPIC_API_KEY"],
+            model=model,
+            # Sonnet 5.x burns max_tokens on hidden reasoning unless told not to
+            extra_body={"thinking": {"type": "between_tools"}} if "sonnet" in model else None,
+        )
+    raise ValueError(
+        f"no provider mapping for generator model {model!r}; set GEN_* in .env instead"
+    )

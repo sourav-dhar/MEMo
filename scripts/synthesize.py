@@ -8,7 +8,7 @@ import argparse
 from pathlib import Path
 
 from memo.clients import OpenAICompatClient
-from memo.config import SYNTH_CAP, Config
+from memo.config import SYNTH_CAP, Config, generator_role
 from memo.corpus import load_corpus, topic_groups
 from memo.ledger import Ledger
 from memo.synth.pipeline import run_pipeline
@@ -19,12 +19,16 @@ def main() -> None:
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument(
+        "--model", help="generator model, e.g. claude-haiku-5-5 (default: GEN_* from .env)"
+    )
     args = parser.parse_args()
 
     cfg = Config.from_env()
     ledger = Ledger(cfg.runs_dir / "ledger.jsonl")
+    role = generator_role(args.model) if args.model else cfg.generator
     client = OpenAICompatClient(
-        cfg.generator,
+        role,
         ledger,
         cache_path=cfg.runs_dir / "cache.sqlite",
         kind="synth",

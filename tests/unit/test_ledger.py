@@ -120,3 +120,32 @@ def test_two_ledger_objects_on_one_file_share_reservations(tmp_path):
         b.reserve("synth", est_usd=0.7, cap=1.0),
     ):
         pass
+
+
+# ---- reproducible generator selection (was hand-exported env vars) ----
+
+
+def test_generator_role_maps_claude_models_to_anthropic(monkeypatch):
+    from memo.config import generator_role
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    role = generator_role("claude-haiku-5-5")
+    assert role.base_url == "https://api.anthropic.com/v1"
+    assert role.api_key == "sk-test" and role.model == "claude-haiku-5-5"
+    assert role.extra_body is None  # Haiku 5.5 rejects the thinking switch
+
+
+def test_generator_role_sonnet_disables_hidden_reasoning(monkeypatch):
+    from memo.config import generator_role
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    assert generator_role("claude-sonnet-5-5").extra_body == {"thinking": {"type": "between_tools"}}
+
+
+def test_generator_role_rejects_unknown_provider_prefix():
+    import pytest
+
+    from memo.config import generator_role
+
+    with pytest.raises(ValueError, match="no provider"):
+        generator_role("mystery-model-9")
