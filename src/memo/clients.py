@@ -33,7 +33,9 @@ class FakeClient:
         self._i = 0
 
     def complete(self, messages: list[dict], temperature: float, max_tokens: int = 1024) -> str:
-        self.calls.append({"messages": messages, "temperature": temperature})
+        self.calls.append(
+            {"messages": messages, "temperature": temperature, "max_tokens": max_tokens}
+        )
         if isinstance(self.responses, dict):
             last = messages[-1]["content"]
             for key, value in self.responses.items():
@@ -65,6 +67,14 @@ class OpenAICompatClient:
         self._db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT)")
         self._db.commit()
         self._sdk = None
+
+    def invalidate(self, messages: list[dict], temperature: float, max_tokens: int = 1024) -> None:
+        """Drop one cached reply (e.g. a judge reply that failed to parse) so a retry really
+        reaches the model instead of replaying the same bad text."""
+        key = self._cache_key(messages, temperature, max_tokens)
+        with self._lock:
+            self._db.execute("DELETE FROM cache WHERE key = ?", (key,))
+            self._db.commit()
 
     def close(self) -> None:
         self._db.close()

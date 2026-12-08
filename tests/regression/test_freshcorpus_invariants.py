@@ -57,3 +57,19 @@ def test_training_set_built_from_committed_pairs_contains_no_eval_question(tmp_p
         question = json.loads(line)["messages"][0]["content"]
         assert _normalize(question) not in held_out, question
     assert report["quarantined"] > 0, "the audit should be catching unattributed allegations"
+
+
+def test_judge_prompt_templates_contain_no_eval_gold_answer():
+    """The judge's own instructions must not prime it with a real gold answer."""
+    from memo.eval.judge import ANSWERABLE_PROMPT, UNANSWERABLE_PROMPT
+
+    template_words = " " + " ".join(_words(ANSWERABLE_PROMPT + UNANSWERABLE_PROMPT)) + " "
+    for path in (FRESH / "eval").glob("*.json"):
+        for q in json.loads(path.read_text())["answerable"]:
+            # the leading clause is the "headline" answer, e.g. "Harvey C. Jones" from
+            # "Harvey C. Jones, a former CEO of Synopsys"; match that, not the whole sentence
+            gold = " ".join(_words(q["answer"].split(",")[0].split(";")[0]))
+            if len(gold.split()) >= 2:  # single common words are not a leak
+                assert f" {gold} " not in template_words, (
+                    f"gold answer in judge prompt: {q['answer']}"
+                )
