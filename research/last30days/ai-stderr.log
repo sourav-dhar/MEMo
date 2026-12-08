@@ -1,0 +1,130 @@
+/last30days · researching: AI model release
+⏳ [95mProcessing[0m Crunching the data...
+[Planner] Plan: intent=breaking_news, freshness=strict_recent, cluster_mode=story, subqueries=3, source=external
+[Planner]   sq1 label=primary search="AI model release" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq2 label=openweights search="open weights model Qwen Gemma Kimi DeepSeek" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq3 label=labs search="OpenAI Anthropic Google Gemini announcement" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[HN] Searching for 'ai model release' (raw: 'AI model release', since 2026-11-07, count=30)
+[PM] Searching for 'AI model release' with queries: ['AI model release', 'release'] (pages=3)
+[HN] Searching for 'open weights model qwen gemma kimi deepseek' (raw: 'open weights model Qwen Gemma Kimi DeepSeek', since 2026-11-07, count=30)
+[YouTube] Searching YouTube for 'ai model release' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'ai model release'
+[PM] Searching for 'open weights model Qwen Gemma Kimi DeepSeek' with queries: ['open weights model Qwen Gemma Kimi DeepSeek', 'open', 'weights', 'Qwen', 'Gemma', 'Kimi'] (pages=3)
+[YouTube] YouTube search awaiting in-flight query for 'ai model release'
+[HN] Searching for 'openai anthropic google gemini announcement' (raw: 'OpenAI Anthropic Google Gemini announcement', since 2026-11-07, count=30)
+[PM] Searching for 'OpenAI Anthropic Google Gemini announcement' with queries: ['OpenAI Anthropic Google Gemini announcement', 'OpenAI', 'Anthropic', 'Google', 'Gemini', 'announcement'] (pages=3)
+[GitHub] Searching for 'ai model release' (raw: 'AI model release', since 2026-11-07, count=30)
+[GitHub] Searching for 'open weights model qwen gemma kimi deepseek' (raw: 'open weights model Qwen Gemma Kimi DeepSeek', since 2026-11-07, count=30)
+[GitHub] Searching for 'openai anthropic google gemini announcement' (raw: 'OpenAI Anthropic Google Gemini announcement', since 2026-11-07, count=30)
+[HN] Filtered 1/60 low-engagement stories
+[HN] Found 30 stories
+[HN] Prefix filter removed 1/30 false-positive hits for 'AI model release'
+[HN] Filtered 19/60 low-engagement stories
+[HN] Found 30 stories
+[HN] Prefix filter removed 13/30 false-positive hits for 'OpenAI Anthropic Google Gemini announcement'
+[HN] Filtered 20/60 low-engagement stories
+[HN] Found 30 stories
+[HN] Prefix filter removed 2/30 false-positive hits for 'open weights model Qwen Gemma Kimi DeepSeek'
+[PM] Domain expansion queries: ['Tech', 'AI Releases']
+[GitHub] Found 29 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Domain expansion queries: ['Tech', 'AI']
+[PM] Found 38 unique events across 4 queries
+[PM] Filtered 6 noise events (topic: 'AI model release')
+[PM] Dropped 2 Polymarket items below per-item relevance floor (0.1)
+[PM] Domain expansion queries: ['Movies', 'Tech']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Found 74 unique events across 8 queries
+[PM] Filtered 65 noise events (topic: 'AI model release')
+[PM] Dropped 6 Polymarket items below per-item relevance floor (0.1)
+[PM] Found 53 unique events across 8 queries
+[PM] Filtered 48 noise events (topic: 'AI model release')
+[PM] All 5 Polymarket results below relevance threshold (0.14 < 0.15), dropping all
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[YouTube] Found 7 videos within date range
+[YouTube] Searching YouTube for 'ai model release review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'ai model release review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'ai model release review reaction breakdown'
+[YouTube] Found 4 videos within date range
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['EKADHM5EJjU', '84G8lNmJn68', 'QQW4zTjeO84', 'qDBTP5VFO9o', 'wN78r3uUcBk', 'nWHyXioJVzQ']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['EKADHM5EJjU', '84G8lNmJn68', 'QQW4zTjeO84', 'qDBTP5VFO9o', 'wN78r3uUcBk', 'nWHyXioJVzQ']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['EKADHM5EJjU', '84G8lNmJn68', 'QQW4zTjeO84', 'qDBTP5VFO9o', 'wN78r3uUcBk', 'nWHyXioJVzQ']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] yt-dlp transcript transient failure for 84G8lNmJn68 (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for qDBTP5VFO9o (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 84G8lNmJn68 (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for wN78r3uUcBk (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for qDBTP5VFO9o (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for wN78r3uUcBk (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 84G8lNmJn68 (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for qDBTP5VFO9o (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for wN78r3uUcBk (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 84G8lNmJn68 (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for qDBTP5VFO9o (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 84G8lNmJn68 (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for wN78r3uUcBk (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for qDBTP5VFO9o (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for wN78r3uUcBk (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 84G8lNmJn68 (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for qDBTP5VFO9o (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for wN78r3uUcBk (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for 84G8lNmJn68 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 84G8lNmJn68: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 84G8lNmJn68
+[YouTube] yt-dlp transcript failed for 84G8lNmJn68 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 84G8lNmJn68: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 84G8lNmJn68
+[YouTube] yt-dlp transcript failed for qDBTP5VFO9o (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for qDBTP5VFO9o: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for qDBTP5VFO9o
+[YouTube] yt-dlp transcript failed for wN78r3uUcBk (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for wN78r3uUcBk: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for wN78r3uUcBk
+[YouTube] Got transcripts for 3/6 videos (3 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript failed for qDBTP5VFO9o (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for qDBTP5VFO9o: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for qDBTP5VFO9o
+[YouTube] yt-dlp transcript failed for 84G8lNmJn68 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 84G8lNmJn68: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 84G8lNmJn68
+[YouTube] yt-dlp transcript failed for wN78r3uUcBk (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for wN78r3uUcBk: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for wN78r3uUcBk
+[YouTube] Got transcripts for 3/6 videos (3 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript failed for qDBTP5VFO9o (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for qDBTP5VFO9o: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for qDBTP5VFO9o
+[YouTube] yt-dlp transcript failed for wN78r3uUcBk (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for wN78r3uUcBk: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for wN78r3uUcBk
+[YouTube] Got transcripts for 3/6 videos (3 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[GitHub] Star enrichment: fetching 7 repos
+[GitHub] Star enrichment: annotated 8 candidates
+✓ Research complete (135.6s) - Reddit: 0 threads, YouTube: 11 videos, HN: 33 stories, Polymarket: 4 markets, Github: 14 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+Degraded: YouTube.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - YouTube returned 11 videos but only 3 transcripts captured. The most common remaining cause is a stale yt-dlp binary - YouTube's caption format changes frequently and old binaries silently fail every transcript. Update via your package manager: scoop update yt-dlp (Windows), brew upgrade yt-dlp (macOS), or pip install -U yt-dlp.
+
+Bonus: TikTok and Instagram are available with a free ScrapeCreators key at scrapecreators.com (no affiliation).
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/ai-model-release-raw-ai.md

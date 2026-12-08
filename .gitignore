@@ -21,3 +21,11 @@ data/raw/
 # OS noise
 .DS_Store
 .impeccable
+
+# third-party article text and social research dumps: never commit
+data/freshcorpus/raw/
+research/
+review/
+runs/cache.sqlite*
+runs/train/smoke*
+runs/synth/trial/

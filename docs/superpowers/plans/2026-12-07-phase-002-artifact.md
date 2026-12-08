@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A complete end-to-end MeMo run at demo scale — the 5-step synthesis pipeline distills FreshCorpus into reflections, a Qwen3-0.6B memory is LoRA-trained on Modal, and an interactive CLI shows a frozen executive interrogating the memory through the paper's 3-stage protocol.
+**Goal:** A complete end-to-end MeMo run at demo scale — the 5-step synthesis pipeline distills FreshCorpus into reflections, a Qwen2.5-1.5B-Instruct memory is LoRA-trained on Modal, and an interactive CLI shows a frozen executive interrogating the memory through the paper's 3-stage protocol.
 
 **Architecture:** `src/memo/` package with four subsystems: `clients` (OpenAI-compatible + fake, disk cache, cost ledger), `synth` (the 5 steps as pure functions over a client), `memory` (training-set builder + Modal LoRA trainer + local inference), `executive` (3-stage protocol state machine). All LLM-touching code is offline-testable through `FakeClient`. Every paid call is cached and ledgered with hard budget stops.
 
@@ -132,10 +132,10 @@
 
 **Interfaces:**
 - Consumes: training JSONL from Task 7.
-- Produces: Modal function `train(base_model: str, train_file: str, epochs: int = 4, lora_r: int = 32) -> None` on one L4/A10G, using trl `SFTTrainer` with completion-only loss (Global Constraints hyperparameters), writing adapter + `loss_log.json` to a Modal volume and pulling them to `runs/train/<run-name>/`; `modal run scripts/train_modal.py --train-file runs/train/freshcorpus.jsonl --base Qwen/Qwen3-0.6B`.
+- Produces: Modal function `train(base_model: str, train_file: str, epochs: int = 4, lora_r: int = 32) -> None` on one L4/A10G, using trl `SFTTrainer` with completion-only loss (Global Constraints hyperparameters), writing adapter + `loss_log.json` to a Modal volume and pulling them to `runs/train/<run-name>/`; `modal run scripts/train_modal.py --train-file runs/train/freshcorpus.jsonl --base Qwen/Qwen2.5-1.5B-Instruct`.
 
 - [ ] Implement the Modal app (image: `transformers`, `peft`, `trl`, `torch`; volume `memo-models`)
-- [ ] Smoke-verify locally: `modal run scripts/train_modal.py --smoke` trains 10 steps on 32 pairs with `Qwen/Qwen3-0.6B`; expected: loss decreases, adapter files land in `runs/train/smoke/`, cost logged to ledger (GPU seconds × rate)
+- [ ] Smoke-verify locally: `modal run scripts/train_modal.py --smoke` trains 10 steps on 32 pairs with `Qwen/Qwen2.5-1.5B-Instruct`; expected: loss decreases, adapter files land in `runs/train/smoke/`, cost logged to ledger (GPU seconds × rate)
 - [ ] Commit: `feat: Modal LoRA trainer for the memory model`
 
 ### Task 9: Memory inference + executive protocol
@@ -177,7 +177,7 @@
 
 - [ ] Write failing test: `test_transcript_renders_stages_and_answer` (render function, fake transcript)
 - [ ] Run — FAIL; implement renderer + CLI; run — PASS
-- [ ] Execute the phase end-to-end: synthesize FreshCorpus → build training file → Modal-train Qwen3-0.6B (4 epochs) → chat demo answers 5 scripted questions; record spend from ledger in `runs/demo/README.md` with 3 sample transcripts
+- [ ] Execute the phase end-to-end: synthesize FreshCorpus → build training file → Modal-train Qwen2.5-1.5B-Instruct (4 epochs) → chat demo answers 5 scripted questions; record spend from ledger in `runs/demo/README.md` with 3 sample transcripts
 - [ ] Commit: `feat: demo CLI; results: first end-to-end artifact run`
 
 ---

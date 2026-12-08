@@ -1,0 +1,186 @@
+/last30days · researching: Premier League
+⏳ [95mProcessing[0m Organizing findings...
+[Planner] Plan: intent=breaking_news, freshness=strict_recent, cluster_mode=story, subqueries=3, source=external
+[Planner]   sq1 label=primary search="Premier League" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq2 label=title search="Premier League title race Arsenal Manchester City Liverpool" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq3 label=football search="football transfer news Champions League" sources=[reddit,tiktok,instagram,youtube,hackernews,polymarket,github,jobs]
+[TikTok] Searching TikTok for 'premier league' (depth=default, count=20)
+[Instagram] Searching Instagram for 'premier league' (depth=default, count=20)
+[HN] Searching for 'premier league' (raw: 'Premier League', since 2026-11-07, count=30)
+[YouTube] Searching YouTube for 'premier league' (since 2026-11-07, count=8)
+[PM] Searching for 'Premier League' with queries: ['Premier League', 'Premier'] (pages=3)
+[TikTok] Searching TikTok for 'premier league' (depth=default, count=20)
+[Instagram] Searching Instagram for 'premier league' (depth=default, count=20)
+[HN] Searching for 'premier league title race arsenal manchester city liverpool' (raw: 'Premier League title race Arsenal Manchester City Liverpool', since 2026-11-07, count=30)
+[YouTube] YouTube search awaiting in-flight query for 'premier league'
+[PM] Searching for 'Premier League title race Arsenal Manchester City Liverpool' with queries: ['Premier League title race Arsenal Manchester City Liverpool', 'Premier', 'title', 'race', 'Arsenal', 'Manchester'] (pages=3)
+[GitHub] Searching for 'premier league' (raw: 'Premier League', since 2026-11-07, count=30)
+[GitHub] Searching for 'premier league title race arsenal manchester city liverpool' (raw: 'Premier League title race Arsenal Manchester City Liverpool', since 2026-11-07, count=30)
+[HN] Filtered 20/40 low-engagement stories
+[HN] Found 20 stories
+[HN] Prefix filter removed 19/20 false-positive hits for 'Premier League'
+[TikTok] Searching TikTok for 'premier league' (depth=default, count=20)
+[HN] Filtered 20/40 low-engagement stories
+[HN] Found 20 stories
+[HN] Prefix filter removed 18/20 false-positive hits for 'Premier League title race Arsenal Manchester City Liverpool'
+[Instagram] Searching Instagram for 'premier league' (depth=default, count=20)
+[PM] Domain expansion queries: ['Soccer', 'Games']
+[GitHub] Found 9 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[YouTube] YouTube search awaiting in-flight query for 'premier league'
+[PM] Domain expansion queries: ['Soccer', 'Games']
+[PM] Found 35 unique events across 4 queries
+[PM] Filtered 19 noise events (topic: 'Premier League')
+[HN] Searching for 'football transfer champions league' (raw: 'football transfer news Champions League', since 2026-11-07, count=30)
+[HN] Filtered 8/14 low-engagement stories
+[HN] Found 6 stories
+[HN] Prefix filter removed 3/6 false-positive hits for 'football transfer news Champions League'
+[PM] Searching for 'football transfer news Champions League' with queries: ['football transfer news Champions League', 'football', 'transfer', 'Champions'] (pages=3)
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Found 74 unique events across 8 queries
+[PM] Filtered 53 noise events (topic: 'Premier League')
+[GitHub] Searching for 'football transfer champions league' (raw: 'football transfer news Champions League', since 2026-11-07, count=30)
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Premier League' into 1 queries: ['premier league']
+[Reddit] Searching pre-resolved subreddits: ['soccer', 'PremierLeague']
+[PM] Domain expansion queries: ['Soccer', 'Hide From New']
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Premier League' into 1 queries: ['premier league']
+[Reddit] Searching pre-resolved subreddits: ['soccer', 'PremierLeague']
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Premier League' into 1 queries: ['premier league']
+[Reddit] Searching pre-resolved subreddits: ['soccer', 'PremierLeague']
+[PM] Found 48 unique events across 6 queries
+[PM] Filtered 47 noise events (topic: 'Premier League')
+[Instagram] Filtered 3 reels outside date range
+[Instagram] Found 6 Instagram reels
+[Instagram] Searching Instagram for 'premier league reaction edit' (depth=default, count=20)
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[Reddit]   -> 7 results from pre-resolved r/soccer
+[Reddit]   -> 7 results from pre-resolved r/PremierLeague
+[Reddit]   -> 7 results from pre-resolved r/PremierLeague
+[Reddit]   -> 7 results from pre-resolved r/soccer
+[Reddit] Global search 1/2: 'premier league' (sort=relevance)
+[Reddit]   -> 7 results from pre-resolved r/PremierLeague
+[Reddit] Global search 1/2: 'premier league' (sort=relevance)
+[Instagram] Filtered 3 reels outside date range
+[Instagram] Found 7 Instagram reels
+[Instagram] Searching Instagram for 'premier league reaction edit' (depth=default, count=20)
+[Reddit]   -> 7 results from pre-resolved r/soccer
+[Reddit] Global search 1/2: 'premier league' (sort=relevance)
+[Instagram] Filtered 3 reels outside date range
+[Instagram] Found 6 Instagram reels
+[Instagram] Searching Instagram for 'premier league reaction edit' (depth=default, count=20)
+[Reddit]   -> 25 results for 'premier league'
+[Reddit] Discovered subreddits: ['soccer', 'SpicyFootballTakes', 'PremierLeague']
+[Reddit] Subreddit search: r/soccer for 'premier league'
+[Reddit] Subreddit search: r/SpicyFootballTakes for 'premier league'
+[Reddit] Subreddit search: r/PremierLeague for 'premier league'
+[Reddit]   -> 25 results for 'premier league'
+[Reddit] Discovered subreddits: ['soccer', 'SpicyFootballTakes', 'PremierLeague']
+[Reddit] Subreddit search: r/soccer for 'premier league'
+[Reddit] Subreddit search: r/SpicyFootballTakes for 'premier league'
+[Reddit] Subreddit search: r/PremierLeague for 'premier league'
+[Reddit]   -> 7 results from r/PremierLeague
+[Reddit]   -> 7 results from r/SpicyFootballTakes
+[Reddit]   -> 7 results from r/soccer
+[Reddit]   -> 7 results from r/SpicyFootballTakes
+[Reddit]   -> 25 results for 'premier league'
+[Reddit] Discovered subreddits: ['soccer', 'SpicyFootballTakes', 'PremierLeague']
+[Reddit] Subreddit search: r/soccer for 'premier league'
+[Reddit] Subreddit search: r/SpicyFootballTakes for 'premier league'
+[Reddit] Subreddit search: r/PremierLeague for 'premier league'
+[Instagram] Filtered 2 reels outside date range
+[Instagram] Found 8 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Reddit]   -> 7 results from r/soccer
+[Reddit] After dedup: 37 unique posts
+[Reddit] Relevance floor dropped 1 off-topic posts
+[Reddit] Final: 36 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit]   -> 7 results from r/PremierLeague
+[Reddit] After dedup: 37 unique posts
+[Reddit] Final: 37 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[Reddit]   -> 7 results from r/PremierLeague
+[Instagram] Filtered 3 reels outside date range
+[Instagram] Found 7 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Reddit]   -> 7 results from r/SpicyFootballTakes
+[TikTok] Found 11 TikTok videos
+[TikTok] Searching TikTok for 'premier league edit reaction trend' (depth=default, count=20)
+[Reddit]   -> 7 results from r/soccer
+[Reddit] After dedup: 35 unique posts
+[Reddit] Final: 35 Reddit posts
+[Reddit] Enriching comments for 5 posts (by total engagement)
+[TikTok] Found 12 TikTok videos
+[TikTok] Searching TikTok for 'premier league edit reaction trend' (depth=default, count=20)
+[Instagram] Filtered 6 reels outside date range
+[Instagram] Found 3 Instagram reels
+[Instagram] Enriching captions for 5 reels
+[Reddit] Enriched 5/5 posts in 11.3s
+[Reddit] Enriched 5/5 posts in 10.7s
+[TikTok] Found 11 TikTok videos
+[TikTok] Searching TikTok for 'premier league edit reaction trend' (depth=default, count=20)
+[TikTok] Filtered 5 videos outside date range
+[TikTok] Found 5 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[Reddit] Enriched 5/5 posts in 10.9s
+[TikTok] Filtered 8 videos outside date range
+[TikTok] Found 2 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[TikTok] Filtered 9 videos outside date range
+[TikTok] Found 1 TikTok videos
+[TikTok] Enriching captions for 5 videos
+[TikTok] Got captions for 5/5 videos
+[TikTok] Got captions for 5/5 videos
+[Instagram] Got captions for 5/5 reels
+[Instagram] Got captions for 5/5 reels
+[TikTok] Got captions for 5/5 videos
+[Instagram] Got captions for 5/5 reels
+[YouTube] YouTube search timed out (120s)
+[YouTube] Searching YouTube for 'premier league review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'premier league review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'premier league review reaction breakdown'
+[YouTube] Found 3 videos within date range
+[YouTube] Fetching transcripts for up to 3 videos (target: 2): ['i1Ajd-esyi0', 'h8szHOHY7y4', 'p2r-IU9PO2w']
+[YouTube] Fetching transcripts for 3 videos
+[YouTube] Fetching transcripts for up to 3 videos (target: 2): ['i1Ajd-esyi0', 'h8szHOHY7y4', 'p2r-IU9PO2w']
+[YouTube] Fetching transcripts for 3 videos
+[YouTube] Fetching transcripts for up to 3 videos (target: 2): ['i1Ajd-esyi0', 'h8szHOHY7y4', 'p2r-IU9PO2w']
+[YouTube] Fetching transcripts for 3 videos
+[YouTube] yt-dlp transcript failed for p2r-IU9PO2w (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for p2r-IU9PO2w: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued p2r-IU9PO2w after the keyless fetch cascade failed
+[YouTube] Got transcripts for 3/3 videos (0 failed, 1 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript failed for p2r-IU9PO2w (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for p2r-IU9PO2w: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for p2r-IU9PO2w (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for p2r-IU9PO2w: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] ScrapeCreators transcript fallback rescued p2r-IU9PO2w after the keyless fetch cascade failed
+[YouTube] Got transcripts for 3/3 videos (0 failed, 1 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] ScrapeCreators transcript fallback rescued p2r-IU9PO2w after the keyless fetch cascade failed
+[YouTube] Got transcripts for 3/3 videos (0 failed, 1 rescued via ScrapeCreators fallback)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[GitHub] Star enrichment: fetching 4 repos
+[GitHub] Star enrichment: annotated 4 candidates
+✓ Research complete (172.1s) - Reddit: 22 threads, YouTube: 3 videos, TikTok: 17 videos, Instagram: 10 reels, HN: 5 stories, Polymarket: 12 markets, Github: 21 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - Your SC key also powers Threads, Pinterest and YouTube comments. Add them to INCLUDE_SOURCES in your .env to enable.
+
+last30days has no affiliation with any API provider.
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/premier-league-raw-epl-r2.md

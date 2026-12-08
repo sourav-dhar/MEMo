@@ -1,0 +1,4 @@
+{"intent":"breaking_news","freshness_mode":"strict_recent","cluster_mode":"story","subqueries":[
+{"label":"primary","search_query":"Premier League","ranking_query":"What are the biggest Premier League stories, results and title or relegation race developments in the last 30 days?","sources":["reddit","x","youtube","tiktok","instagram","hackernews","polymarket"],"weight":1.0},
+{"label":"title","search_query":"Premier League title race Arsenal Manchester City Liverpool","ranking_query":"Who is leading the Premier League title race and what are the title odds?","sources":["youtube","reddit","polymarket"],"weight":0.8},
+{"label":"football","search_query":"football transfer news Champions League","ranking_query":"What are the biggest football transfer and Champions League stories?","sources":["youtube","reddit","polymarket"],"weight":0.6}]}

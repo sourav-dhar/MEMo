@@ -1,0 +1,398 @@
+[
+  {
+    "id": "ai-01-ai-model-release-cadence-2026",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-02-claude-opus-5-5-launch",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-03-gemini-4-neon-launch",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "ai-04-gemini-4-argon-google-cloud",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "ai-05-gemini-4-live-translate",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-06-openai-dots-agent",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-07-businesses-in-chatgpt",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-08-aws-anthropic-claude-on-premises",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-09-post-quantum-cryptography-joint-statement",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "few attributions (<2)"
+    ]
+  },
+  {
+    "id": "ai-10-openai-anthropic-cryptography-weaknesses",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-11-qwen-4-release-timeline",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-12-gemma-4-open-models",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-13-moonshot-ai-kimi-valuation",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-14-ai-chip-funding-and-makers-2026",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-15-spacex-nvidia-orbital-data-centers",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "ai-16-us-ai-regulation-federal-state",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "cricket-01-gambhir-press-conference-nri-remarks",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "cricket-02-gambhir-siraj-selection-and-intention-quote",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "cricket-03-gambhir-test-record-24-matches",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "cricket-04-krishnaswamy-gambhir-wtc-cropping",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "cricket-05-bcci-source-reaction-gambhir-comments",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "cricket-06-gambhir-job-security-sri-lanka-series",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "cricket-07-gambhir-white-ball-record-bully-claim",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "cricket-08-virat-kohli-18-years-career-stats",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "few attributions (<2)"
+    ]
+  },
+  {
+    "id": "cricket-09-kohli-2027-world-cup-plans-and-15000-runs",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "epl-01-spurs-west-ham-relegation-final-day-2026",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "epl-02-relegation-points-history-premier-league",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "epl-03-burnley-wolves-relegated-2025-26",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "epl-04-arsenal-2025-26-premier-league-champions",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "epl-05-epl-2026-27-table-early-december",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "epl-06-arsenal-man-city-2-2-emirates-november-2026",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "epl-07-man-united-pochettino-winless-run-2026",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "epl-08-tottenham-first-stamford-bridge-win-since-2018",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "epl-09-champions-league-2026-27-league-phase-english-clubs",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "manutd-01-como-4-1-manchester-united-fernandes-carrick-clash",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "manutd-02-manchester-united-worst-start-since-1986-nbc-analysis",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "manutd-03-pochettino-manchester-united-january-transfer-targets",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "manutd-04-jason-wilcox-leaves-manchester-united-official-statement",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "manutd-05-wilcox-exit-bbc-analysis-recruitment-blame",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "manutd-06-united-summer-signings-baleba-santos-tielemans",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "manutd-07-pochettino-third-defeat-newcastle-clinical-january",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "manutd-08-neville-pochettino-selections-relegation-fears",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "manutd-09-bruno-fernandes-contract-talks-on-hold",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "manutd-10-coventry-protest-carrington-delayed-kickoff",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "manutd-11-glazer-ownership-history-and-anti-ownership-protests",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "manutd-12-manchester-united-rb-leipzig-champions-league-preview",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "nvidia-01-nvidia-q4-fiscal-2026-results",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "nvidia-02-nvidia-q1-fiscal-2027-results",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "nvidia-03-nvidia-q2-fiscal-2027-results",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "nvidia-04-nvidia-q3-fiscal-2027-results-interim-ceo",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "nvidia-05-nvidia-china-export-controls-2026",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "nvidia-06-cfr-experts-h200-china-decision",
+    "status": "pending",
+    "note": "",
+    "flags": []
+  },
+  {
+    "id": "nvidia-07-megaspeed-alice-huang-profile",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "nvidia-08-nvidia-ceo-resignation-november-2026",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "nvidia-09-nvidia-doj-antitrust-megaspeed-probes",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "nvidia-10-kistenmacher-securities-class-action",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "nvidia-11-nvidia-crypto-securities-settlement",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "nvidia-12-huang-house-interview-december-2026",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "nvidia-13-trump-administration-nvidia-china-timeline",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  },
+  {
+    "id": "nvidia-14-nvidia-antitrust-case-cuda",
+    "status": "approve",
+    "note": "",
+    "flags": [
+      "real-person / allegation language: check attribution"
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+{"intent":"breaking_news","freshness_mode":"strict_recent","cluster_mode":"story","subqueries":[
+{"label":"primary","search_query":"AI model release","ranking_query":"What are the most important AI model releases and announcements in the last 30 days?","sources":["reddit","x","youtube","hackernews","polymarket"],"weight":1.0},
+{"label":"openweights","search_query":"open weights model Qwen Gemma Kimi DeepSeek","ranking_query":"Which open-weight models were released recently and how do they compare?","sources":["hackernews","reddit","youtube"],"weight":0.8},
+{"label":"labs","search_query":"OpenAI Anthropic Google Gemini announcement","ranking_query":"What did OpenAI, Anthropic and Google DeepMind announce recently?","sources":["hackernews","youtube","reddit","polymarket"],"weight":0.8}]}

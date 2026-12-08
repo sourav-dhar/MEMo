@@ -1,0 +1,135 @@
+/last30days · researching: Manchester United
+⏳ [95mProcessing[0m Finding patterns...
+[Planner] Plan: intent=breaking_news, freshness=strict_recent, cluster_mode=story, subqueries=4, source=external
+[Planner]   sq1 label=primary search="Manchester United" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq2 label=manager search="Manchester United manager Pochettino" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq3 label=ownership search="Manchester United Glazer fan protest" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq4 label=transfers search="Manchester United transfer news" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[HN] Searching for 'manchester united' (raw: 'Manchester United', since 2026-11-07, count=30)
+[PM] Searching for 'Manchester United' with queries: ['Manchester United', 'Manchester', 'United'] (pages=3)
+[YouTube] Searching YouTube for 'manchester united' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'manchester united'
+[HN] Searching for 'manchester united manager pochettino' (raw: 'Manchester United manager Pochettino', since 2026-11-07, count=30)
+[PM] Searching for 'Manchester United manager Pochettino' with queries: ['Manchester United manager Pochettino', 'Manchester', 'United', 'manager', 'Pochettino'] (pages=3)
+[YouTube] YouTube search awaiting in-flight query for 'manchester united'
+[HN] Searching for 'manchester united glazer fan protest' (raw: 'Manchester United Glazer fan protest', since 2026-11-07, count=30)
+[PM] Searching for 'Manchester United Glazer fan protest' with queries: ['Manchester United Glazer fan protest', 'Manchester', 'United', 'Glazer', 'fan', 'protest'] (pages=3)
+[GitHub] Searching for 'manchester united manager pochettino' (raw: 'Manchester United manager Pochettino', since 2026-11-07, count=30)
+[GitHub] Searching for 'manchester united glazer fan protest' (raw: 'Manchester United Glazer fan protest', since 2026-11-07, count=30)
+[GitHub] Searching for 'manchester united' (raw: 'Manchester United', since 2026-11-07, count=30)
+[RedditKeyless] Dedicated lane: 0 posts from ['reddevils']
+[RedditKeyless] Dedicated lane: 0 posts from ['reddevils']
+[HN] Found 2 stories
+[HN] Prefix filter removed 2/2 false-positive hits for 'Manchester United'
+[HN] Found 2 stories
+[HN] Prefix filter removed 2/2 false-positive hits for 'Manchester United Glazer fan protest'
+[HN] Found 2 stories
+[HN] Prefix filter removed 2/2 false-positive hits for 'Manchester United manager Pochettino'
+[HN] Searching for 'manchester united transfer' (raw: 'Manchester United transfer news', since 2026-11-07, count=30)
+[YouTube] YouTube search awaiting in-flight query for 'manchester united'
+[HN] Found 2 stories
+[HN] Prefix filter removed 2/2 false-positive hits for 'Manchester United transfer news'
+[PM] Searching for 'Manchester United transfer news' with queries: ['Manchester United transfer news', 'Manchester', 'United', 'transfer'] (pages=3)
+[GitHub] Found 2 issues/PRs
+[GitHub] Enriching top 2 items with comments
+[PM] Domain expansion queries: ['Soccer', 'EPL']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[RedditKeyless] Dedicated lane: 0 posts from ['reddevils']
+[GitHub] Searching for 'manchester united transfer' (raw: 'Manchester United transfer news', since 2026-11-07, count=30)
+[PM] Domain expansion queries: ['Soccer', 'EPL']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Domain expansion queries: ['Soccer', 'Games']
+[PM] Domain expansion queries: ['Soccer', 'Games']
+[PM] Found 44 unique events across 5 queries
+[PM] Filtered 22 noise events (topic: 'Manchester United')
+[PM] Dropped 1 Polymarket items below per-item relevance floor (0.1)
+[PM] Found 48 unique events across 7 queries
+[PM] Filtered 26 noise events (topic: 'Manchester United')
+[PM] Dropped 1 Polymarket items below per-item relevance floor (0.1)
+[RedditKeyless] Dedicated lane: 0 posts from ['reddevils']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Found 80 unique events across 8 queries
+[PM] Filtered 56 noise events (topic: 'Manchester United')
+[PM] Dropped 1 Polymarket items below per-item relevance floor (0.1)
+[PM] Found 41 unique events across 6 queries
+[PM] Filtered 18 noise events (topic: 'Manchester United')
+[PM] Dropped 1 Polymarket items below per-item relevance floor (0.1)
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[YouTube] YouTube search timed out (120s)
+[YouTube] Searching YouTube for 'manchester united review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'manchester united review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'manchester united review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'manchester united review reaction breakdown'
+[YouTube] Found 6 videos within date range
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['A8IxwaSPeqw', 'i1Ajd-esyi0', '_stIoGNR3Kg', 'h8szHOHY7y4', 'p2r-IU9PO2w', '0KzYRkM0kCs']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['A8IxwaSPeqw', 'i1Ajd-esyi0', '_stIoGNR3Kg', 'h8szHOHY7y4', 'p2r-IU9PO2w', '0KzYRkM0kCs']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['A8IxwaSPeqw', 'i1Ajd-esyi0', '_stIoGNR3Kg', 'h8szHOHY7y4', 'p2r-IU9PO2w', '0KzYRkM0kCs']
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['A8IxwaSPeqw', 'i1Ajd-esyi0', '_stIoGNR3Kg', 'h8szHOHY7y4', 'p2r-IU9PO2w', '0KzYRkM0kCs']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] yt-dlp transcript transient failure for p2r-IU9PO2w (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for p2r-IU9PO2w (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for p2r-IU9PO2w (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 0KzYRkM0kCs (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 0KzYRkM0kCs (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 0KzYRkM0kCs (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 0KzYRkM0kCs (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for p2r-IU9PO2w (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for p2r-IU9PO2w (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 0KzYRkM0kCs (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 0KzYRkM0kCs (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 0KzYRkM0kCs (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for p2r-IU9PO2w (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for p2r-IU9PO2w: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for p2r-IU9PO2w
+[YouTube] yt-dlp transcript failed for p2r-IU9PO2w (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for p2r-IU9PO2w: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for p2r-IU9PO2w
+[YouTube] Got transcripts for 5/6 videos (1 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript failed for 0KzYRkM0kCs (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 0KzYRkM0kCs: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 0KzYRkM0kCs
+[YouTube] Got transcripts for 5/6 videos (1 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript failed for 0KzYRkM0kCs (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 0KzYRkM0kCs: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 0KzYRkM0kCs
+[YouTube] Got transcripts for 5/6 videos (1 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] yt-dlp transcript failed for 0KzYRkM0kCs (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 0KzYRkM0kCs: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 0KzYRkM0kCs
+[YouTube] Got transcripts for 4/6 videos (2 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[HN] Searching for 'manchester united' (raw: 'manchester united', since 2026-11-07, count=30)
+[RedditKeyless] Dedicated lane: 0 posts from ['reddevils']
+[HN] Found 2 stories
+[HN] Prefix filter removed 2/2 false-positive hits for 'manchester united'
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[GitHub] Star enrichment: fetching 8 repos
+[GitHub] Star enrichment: annotated 6 candidates
+✓ Research complete (268.9s) - Reddit: 0 threads, YouTube: 8 videos, HN: 0 stories, Polymarket: 12 markets, Github: 28 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+
+Bonus: TikTok and Instagram are available with a free ScrapeCreators key at scrapecreators.com (no affiliation).
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/manchester-united-raw-manutd.md

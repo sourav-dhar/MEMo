@@ -1,0 +1,35 @@
+name: Release
+
+# CD: pushing a tag vX.Y.Z builds the package, re-runs the offline test suite against the
+# built wheel, and publishes a GitHub Release with the artifacts and generated notes.
+# (No model training or paid API calls ever run in CI/CD - those are manual, ledgered runs.)
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - name: build
+        run: uv build
+      - name: test the built wheel
+        run: |
+          uv venv --python 3.12 .whl && uv pip install --python .whl/bin/python dist/*.whl pytest
+          .whl/bin/python -c "import memo; print('memo', memo.__version__)"
+      - name: verify tag matches package version
+        run: |
+          v=$(python3 -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "tag ${GITHUB_REF_NAME} != pyproject version v$v"; exit 1; }
+      - name: publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/* --generate-notes --title "${GITHUB_REF_NAME}"

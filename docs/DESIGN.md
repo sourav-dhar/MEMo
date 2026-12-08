@@ -61,7 +61,10 @@ learning-in-public reproduction.
   bonus cheap figures: budget sweep, quantization survival.
 - **Benchmark:** MuSiQue dev subset (~200 q, 1×N distractors) for comparability with the
   paper and memo-vs-rag.
-- **First memory model:** Qwen3-0.6B (cheap, strong tokenizer, runs on a Mac for the demo).
+- **Primary memory model:** Qwen2.5-1.5B-Instruct - the paper's own small configuration (Tables 4-5),
+  so results are directly comparable; 3x the size of Smriti's 0.5B so the demo stands apart; still
+  cheap on one L4 and runnable on a Mac. Qwen3-0.6B, Gemma3-1B and LFM2.5-1.2B join later as the
+  family/size matrix. (Revised 2026-12-08: the earlier Qwen3-0.6B pick sat too close to Smriti.)
 - **Generator/executive access:** any OpenAI-compatible endpoint, env-configured
   (OpenRouter / Gemini compat / local vLLM). All paid calls cached to disk + cost ledger
   with hard budget stops.

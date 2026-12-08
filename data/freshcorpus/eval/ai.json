@@ -1,0 +1,118 @@
+{
+  "answerable": [
+    {
+      "question": "By what percentage does Anthropic say Claude Opus 5.5 reduces typical running costs compared with Claude Opus 5, and which earlier flagship does it say it matches on most work?",
+      "answer": "About 40% cheaper to run than Opus 5, and it matches the performance of Claude Fable 5.1 on most work.",
+      "hops": 1,
+      "docs": [
+        "claude-opus-5-5-launch"
+      ]
+    },
+    {
+      "question": "What was the context window and the per-million-token output price of Gemini 4 Neon at launch?",
+      "answer": "A 1 million-token context window, and $15 per million output tokens.",
+      "hops": 1,
+      "docs": [
+        "gemini-4-neon-launch"
+      ]
+    },
+    {
+      "question": "Which AI company's models did Fast Company say led 26% of the company's AI R&D work as of August?",
+      "answer": "Anthropic's Claude models.",
+      "hops": 1,
+      "docs": [
+        "ai-model-release-cadence-2026"
+      ]
+    },
+    {
+      "question": "How many flagship frontier models has each of the two big US labs released in 2026, according to Fast Company, and which of them launched Claude Opus 5.5?",
+      "answer": "Anthropic has released eight and OpenAI six; Anthropic launched Claude Opus 5.5.",
+      "hops": 2,
+      "docs": [
+        "ai-model-release-cadence-2026",
+        "claude-opus-5-5-launch"
+      ]
+    },
+    {
+      "question": "Which two companies reported finding cryptography weaknesses, and by when are they moving their own systems to post-quantum cryptography?",
+      "answer": "OpenAI and Anthropic; they are moving their own systems in the first half of 2027, with critical systems finishing earlier.",
+      "hops": 1,
+      "docs": [
+        "openai-anthropic-cryptography-weaknesses"
+      ]
+    },
+    {
+      "question": "The nine-company post-quantum statement was published on what date, and what did the later OpenAI and Anthropic statement say about whether the weaknesses affect NIST's post-quantum standards?",
+      "answer": "2 December 2026; the later statement said the findings do not affect NIST's post-quantum standards.",
+      "hops": 2,
+      "docs": [
+        "post-quantum-cryptography-joint-statement",
+        "openai-anthropic-cryptography-weaknesses"
+      ]
+    },
+    {
+      "question": "Which AI model is the successor to the 27B model that a Qwen 4 open-weights tier is expected to replace, and what license did that predecessor use?",
+      "answer": "Qwen3.8-27B, which is a dense vision-language model under Apache 2.0.",
+      "hops": 1,
+      "docs": [
+        "qwen-4-release-timeline"
+      ]
+    },
+    {
+      "question": "Which American AI developer claimed that Moonshot, maker of Kimi K3, ran roughly 23 million exchanges with its chatbot, and what top-end valuation was Moonshot reported to be seeking?",
+      "answer": "As much as $50 billion; Anthropic made the accusation.",
+      "hops": 2,
+      "docs": [
+        "moonshot-ai-kimi-valuation"
+      ]
+    },
+    {
+      "question": "What did Nvidia introduce at a Washington conference on 30 November 2026 for SpaceX's planned satellites, and what amount did Nvidia pay to license a startup's chip and hire its team?",
+      "answer": "Kyber Galaxy, a space-based computing platform designed with SpaceX for its Starmind satellites; $17 billion, to license Groq's chip and hire its team.",
+      "hops": 2,
+      "docs": [
+        "spacex-nvidia-orbital-data-centers",
+        "ai-chip-funding-and-makers-2026"
+      ]
+    },
+    {
+      "question": "On which cloud date did Google make Gemini 4 Argon available, and on which later date did it announce Gemini 4 Neon?",
+      "answer": "Argon on 13 October 2026; Neon on 18 November 2026.",
+      "hops": 2,
+      "docs": [
+        "gemini-4-argon-google-cloud",
+        "gemini-4-neon-launch"
+      ]
+    },
+    {
+      "question": "Name the three customers that Amazon Web Services said want Claude running inside their own data centers through its AI Factories offering.",
+      "answer": "Akbank, Forlex and Petrobras.",
+      "hops": 1,
+      "docs": [
+        "aws-anthropic-claude-on-premises"
+      ]
+    },
+    {
+      "question": "How many weekly users does OpenAI say ChatGPT has, and which beta tool lets businesses claim and manage their information?",
+      "answer": "1.2 billion people each week; Business Hub.",
+      "hops": 1,
+      "docs": [
+        "businesses-in-chatgpt"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "What is the exact parameter count of OpenAI's GPT-6 Astra model?",
+      "why_unanswerable": "No document gives GPT-6 Astra's parameter count."
+    },
+    {
+      "question": "What release date did Alibaba announce for the open-weights Qwen 4 27B model?",
+      "why_unanswerable": "The documents say Alibaba gave no date and no weights had been released as of 24 November 2026."
+    },
+    {
+      "question": "What fine did the Cyberspace Administration of China impose on Moonshot AI?",
+      "why_unanswerable": "The documents say the CAC investigation was ongoing and no penalty had been announced."
+    }
+  ]
+}

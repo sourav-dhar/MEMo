@@ -1,0 +1,142 @@
+/last30days · researching: Premier League
+⏳ [95mProcessing[0m Organizing findings...
+[Planner] Plan: intent=breaking_news, freshness=strict_recent, cluster_mode=story, subqueries=3, source=external
+[Planner]   sq1 label=primary search="Premier League" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq2 label=title search="Premier League title race Arsenal Manchester City Liverpool" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[Planner]   sq3 label=football search="football transfer news Champions League" sources=[reddit,youtube,hackernews,polymarket,github,jobs]
+[HN] Searching for 'premier league' (raw: 'Premier League', since 2026-11-07, count=30)
+[PM] Searching for 'Premier League' with queries: ['Premier League', 'Premier'] (pages=3)
+[YouTube] Searching YouTube for 'premier league' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'premier league'
+[HN] Searching for 'premier league title race arsenal manchester city liverpool' (raw: 'Premier League title race Arsenal Manchester City Liverpool', since 2026-11-07, count=30)
+[PM] Searching for 'Premier League title race Arsenal Manchester City Liverpool' with queries: ['Premier League title race Arsenal Manchester City Liverpool', 'Premier', 'title', 'race', 'Arsenal', 'Manchester'] (pages=3)
+[HN] Searching for 'football transfer champions league' (raw: 'football transfer news Champions League', since 2026-11-07, count=30)
+[YouTube] YouTube search awaiting in-flight query for 'premier league'
+[PM] Searching for 'football transfer news Champions League' with queries: ['football transfer news Champions League', 'football', 'transfer', 'Champions'] (pages=3)
+[GitHub] Searching for 'premier league' (raw: 'Premier League', since 2026-11-07, count=30)
+[GitHub] Searching for 'premier league title race arsenal manchester city liverpool' (raw: 'Premier League title race Arsenal Manchester City Liverpool', since 2026-11-07, count=30)
+[GitHub] Searching for 'football transfer champions league' (raw: 'football transfer news Champions League', since 2026-11-07, count=30)
+[HN] Filtered 8/14 low-engagement stories
+[HN] Found 6 stories
+[HN] Prefix filter removed 3/6 false-positive hits for 'football transfer news Champions League'
+[HN] Filtered 20/40 low-engagement stories
+[HN] Found 20 stories
+[HN] Prefix filter removed 19/20 false-positive hits for 'Premier League'
+[HN] Filtered 20/40 low-engagement stories
+[HN] Found 20 stories
+[HN] Prefix filter removed 18/20 false-positive hits for 'Premier League title race Arsenal Manchester City Liverpool'
+[PM] Domain expansion queries: ['Soccer', 'Games']
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[GitHub] Found 30 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[GitHub] Found 9 issues/PRs
+[GitHub] Enriching top 5 items with comments
+[PM] Domain expansion queries: ['Soccer', 'Games']
+[PM] Domain expansion queries: ['Soccer', 'Hide From New']
+[PM] Found 35 unique events across 4 queries
+[PM] Filtered 19 noise events (topic: 'Premier League')
+[PM] Found 48 unique events across 6 queries
+[PM] Filtered 47 noise events (topic: 'Premier League')
+[PM] Found 74 unique events across 8 queries
+[PM] Filtered 53 noise events (topic: 'Premier League')
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[YouTube] Found 8 videos within date range
+[YouTube] Searching YouTube for 'premier league review reaction breakdown' (since 2026-11-07, count=8)
+[YouTube] YouTube search awaiting in-flight query for 'premier league review reaction breakdown'
+[YouTube] YouTube search awaiting in-flight query for 'premier league review reaction breakdown'
+[YouTube] Found 7 videos within date range
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['iQ2QuljtRi8', '4n0TIK2XJ3Q', 'rnMOttMTmdw', 'xOC1zR6wsB4', 'UA3rj-xqeVg', 'GS6lpBFoaK0']
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['iQ2QuljtRi8', '4n0TIK2XJ3Q', 'rnMOttMTmdw', 'xOC1zR6wsB4', 'UA3rj-xqeVg', 'GS6lpBFoaK0']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] Fetching transcripts for up to 6 videos (target: 2): ['iQ2QuljtRi8', '4n0TIK2XJ3Q', 'rnMOttMTmdw', 'xOC1zR6wsB4', 'UA3rj-xqeVg', 'GS6lpBFoaK0']
+[YouTube] Fetching transcripts for 6 videos
+[YouTube] yt-dlp transcript transient failure for 4n0TIK2XJ3Q (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for UA3rj-xqeVg (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for rnMOttMTmdw (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for iQ2QuljtRi8 (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for iQ2QuljtRi8 (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 4n0TIK2XJ3Q (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for rnMOttMTmdw (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for UA3rj-xqeVg (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for iQ2QuljtRi8 (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 4n0TIK2XJ3Q (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for rnMOttMTmdw (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for UA3rj-xqeVg (attempt 1/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 4n0TIK2XJ3Q (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for UA3rj-xqeVg (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for rnMOttMTmdw (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for iQ2QuljtRi8 (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for iQ2QuljtRi8 (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 4n0TIK2XJ3Q (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for rnMOttMTmdw (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for UA3rj-xqeVg (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for iQ2QuljtRi8 (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for 4n0TIK2XJ3Q (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for rnMOttMTmdw (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript transient failure for UA3rj-xqeVg (attempt 2/3): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] yt-dlp transcript failed for 4n0TIK2XJ3Q (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 4n0TIK2XJ3Q: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 4n0TIK2XJ3Q
+[YouTube] yt-dlp transcript failed for UA3rj-xqeVg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for UA3rj-xqeVg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for UA3rj-xqeVg
+[YouTube] yt-dlp transcript failed for rnMOttMTmdw (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for rnMOttMTmdw: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for rnMOttMTmdw
+[YouTube] yt-dlp transcript failed for iQ2QuljtRi8 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for iQ2QuljtRi8: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for iQ2QuljtRi8
+[YouTube] Got transcripts for 2/6 videos (4 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript failed for iQ2QuljtRi8 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for iQ2QuljtRi8: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for iQ2QuljtRi8
+[YouTube] yt-dlp transcript failed for 4n0TIK2XJ3Q (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 4n0TIK2XJ3Q: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 4n0TIK2XJ3Q
+[YouTube] yt-dlp transcript failed for rnMOttMTmdw (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for rnMOttMTmdw: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for rnMOttMTmdw
+[YouTube] yt-dlp transcript failed for UA3rj-xqeVg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for UA3rj-xqeVg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for UA3rj-xqeVg
+[YouTube] Got transcripts for 2/6 videos (4 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] yt-dlp transcript failed for iQ2QuljtRi8 (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for iQ2QuljtRi8: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for iQ2QuljtRi8
+[YouTube] yt-dlp transcript failed for 4n0TIK2XJ3Q (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for 4n0TIK2XJ3Q: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for 4n0TIK2XJ3Q
+[YouTube] yt-dlp transcript failed for rnMOttMTmdw (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for rnMOttMTmdw: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for rnMOttMTmdw
+[YouTube] yt-dlp transcript failed for UA3rj-xqeVg (exit 1): ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] Transcript fetch failed for UA3rj-xqeVg: ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[YouTube] No transcript available for UA3rj-xqeVg
+[YouTube] Got transcripts for 2/6 videos (4 failed)
+[YouTube] Enriching comments for 3 YouTube videos
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[YouTube] Enriched 3/3 videos with comments
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[GitHub] Star enrichment: fetching 5 repos
+[GitHub] Star enrichment: annotated 4 candidates
+✓ Research complete (144.9s) - Reddit: 0 threads, YouTube: 12 videos, HN: 5 stories, Polymarket: 12 markets, Github: 21 results, Jobs: 0 results
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+Degraded: YouTube.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - YouTube returned 12 videos but only 2 transcripts captured. The most common remaining cause is a stale yt-dlp binary - YouTube's caption format changes frequently and old binaries silently fail every transcript. Update via your package manager: scoop update yt-dlp (Windows), brew upgrade yt-dlp (macOS), or pip install -U yt-dlp.
+
+Bonus: TikTok and Instagram are available with a free ScrapeCreators key at scrapecreators.com (no affiliation).
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/premier-league-raw-epl.md

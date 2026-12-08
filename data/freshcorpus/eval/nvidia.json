@@ -1,0 +1,79 @@
+{
+  "answerable": [
+    {
+      "question": "What was the third-quarter fiscal 2027 revenue NVIDIA reported, and who was quoted in that release in place of Jensen Huang?",
+      "answer": "NVIDIA reported revenue of $115.8 billion for the quarter ended October 25, 2026, and the release quoted Colette Kress, the CFO and interim CEO.",
+      "hops": 2,
+      "docs": [
+        "nvidia-q3-fiscal-2027-results-interim-ceo",
+        "nvidia-ceo-resignation-november-2026"
+      ]
+    },
+    {
+      "question": "By how many dollars did NVIDIA's quarterly revenue grow between its fiscal fourth quarter of 2026 and its fiscal third quarter of 2027, using the reported figures?",
+      "answer": "It grew from $68.1 billion to $115.8 billion, an increase of about $47.7 billion.",
+      "hops": 2,
+      "docs": [
+        "nvidia-q4-fiscal-2026-results",
+        "nvidia-q3-fiscal-2027-results-interim-ceo"
+      ]
+    },
+    {
+      "question": "Which Megaspeed-linked executive's relationship with Nvidia's CEO is cited in the November 2026 securities class action, and what class period does that suit cover?",
+      "answer": "Alice Huang; the class period runs from 9 October 2025 to 8 November 2026.",
+      "hops": 2,
+      "docs": [
+        "megaspeed-alice-huang-profile",
+        "kistenmacher-securities-class-action"
+      ]
+    },
+    {
+      "question": "What condition did the Commerce Department's January 2026 rule set regarding Chinese purchasers of H200 chips, and which date's announcement by the president preceded it?",
+      "answer": "Chinese purchasers must have adopted export compliance procedures including customer screening; the rule followed Trump's 8 December 2025 announcement.",
+      "hops": 2,
+      "docs": [
+        "nvidia-china-export-controls-2026",
+        "cfr-experts-h200-china-decision"
+      ]
+    },
+    {
+      "question": "How much was the settlement of the crypto-mining investor case, and which court is hearing it?",
+      "answer": "$290 million, in the US District Court for the Northern District of California.",
+      "hops": 1,
+      "docs": [
+        "nvidia-crypto-securities-settlement"
+      ]
+    },
+    {
+      "question": "Who did Nvidia name as its inaugural board chair on 12 November 2026?",
+      "answer": "Harvey C. Jones, a former CEO and executive chairman of Synopsys.",
+      "hops": 1,
+      "docs": [
+        "nvidia-ceo-resignation-november-2026"
+      ]
+    },
+    {
+      "question": "Which NVIDIA executive, according to the New York Times as relayed in November 2026 reporting, contacted Commerce investigators about their Megaspeed probe, and whom did Jensen Huang say he relied on for export compliance in his House testimony?",
+      "answer": "General Counsel Tim Teter in both cases; he contacted Commerce investigators in August 2025, and Huang testified he relied on Teter for export control compliance.",
+      "hops": 2,
+      "docs": [
+        "nvidia-doj-antitrust-megaspeed-probes",
+        "huang-house-interview-december-2026"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "Who did NVIDIA's board name as the permanent successor CEO after the search it announced in November 2026?",
+      "why_unanswerable": "The docs say a search was launched and that Huang was later reinstated, but name no permanent successor."
+    },
+    {
+      "question": "What did NVIDIA report for revenue in its fourth quarter of fiscal 2027, due on 24 February 2027?",
+      "why_unanswerable": "That report is in the future relative to the sources; only analyst EPS projections are given."
+    },
+    {
+      "question": "Has the judge granted preliminary approval of the $290 million settlement?",
+      "why_unanswerable": "The docs report only that a preliminary approval motion was filed on 24 November 2026, with no ruling."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "total": 3619,
+  "by_kind": {
+    "direct": 1302,
+    "indirect": 479,
+    "merged": 317,
+    "entity": 834,
+    "cross": 687
+  }
+}

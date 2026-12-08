@@ -1,0 +1,13 @@
+---
+title: Why AI Model Releases Feel Nonstop in 2026
+topics: [ai-models, anthropic, openai, release-cadence]
+date: 2026-09-23
+source: https://www.fastcompany.com/91611158/why-ai-model-releases-feel-nonstop
+---
+Fast Company reported on 23 September 2026 that new frontier AI model announcements seem to arrive constantly, but that many of them repackage and often reprice the capabilities of earlier flagship models. The article used two announcements made on Tuesday, 22 September 2026 as examples. OpenAI announced GPT-6 Sol and GPT-6 Luna, which it described as faster, more affordable models bringing the advances behind its flagship GPT-6 Astra to everyday work. Anthropic announced Claude Opus 5.5, which it says matches the performance of its flagship Claude Fable 5.1 on most work and costs around 40% less to run than Claude Opus 5.
+
+Fast Company contrasted these with SpaceXAI's Grok 4.7, launched on Monday, 21 September 2026. According to the outlet, Grok 4.7 is a genuinely new flagship model with new performance and capabilities rather than an optimized version of an earlier one. The company says it excels at coding and knowledge work and can run longer tasks and verify its outputs.
+
+The article gave release-cadence figures. Anthropic's cadence for frontier models roughly doubled during 2026, from a model every 46 days in the first half of the year to one every 26 days so far in the second half. OpenAI's moved from every 46 days in the first half to every 51 days so far in the second. However, Fast Company said the time between genuinely new flagship models has not changed much for either company. It reported that Anthropic has released eight flagship frontier models this year and OpenAI six. The outlet's conclusion was that a faster release cadence does not necessarily mean faster underlying progress, because one breakthrough can spawn a family of cheaper or specialized versions, making launch pace an unreliable proxy for progress.
+
+The article also covered what AI labs call recursive self-improvement, the use of AI to design and build new models. Fast Company reported that Anthropic says that as of August its Claude models were leading 26% of its AI research and development work and collaborating on more than 90%. OpenAI says that before June 2026 its total AI agent run time was less than human labor hours, but that as of mid-August its agents were working 3.1 days for every day of human labor, based on an eight-hour workday. Researchers are also using AI to design computing infrastructure, generate synthetic training data and write and optimize model code, the outlet said.

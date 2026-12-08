@@ -1,0 +1,37 @@
+/last30days · researching: Manchester United
+⏳ [95mProcessing[0m Scoring and ranking...
+[Planner] No --plan passed. If you are the reasoning model hosting this skill (Claude Code, Codex, Hermes, Gemini, or any agent runtime), YOU ARE the planner: generate a JSON query plan yourself and pass it via --plan. You do not need an API key or credentials; you ARE the LLM. The deterministic fallback below is the headless/cron path only. See LAW 7 in SKILL.md and Step 0.75 for the plan schema.
+[Planner] Plan: intent=concept, freshness=evergreen_ok, cluster_mode=none, subqueries=1, source=deterministic
+[Planner]   sq1 label=primary search=""Manchester United" manchester united" sources=[reddit]
+[RedditKeyless] Tier 1 (RSS) 0 posts; listing discovery 0; 0 scored cards
+[Reddit] Expanded 'Manchester United' into 1 queries: ['manchester united']
+[Reddit] Searching pre-resolved subreddits: ['reddevils', 'soccer']
+[Reddit]   -> 7 results from pre-resolved r/reddevils
+[Reddit]   -> 7 results from pre-resolved r/soccer
+[Reddit] Global search 1/1: 'manchester united' (sort=relevance)
+[Reddit]   -> 25 results for 'manchester united'
+[Reddit] Discovered subreddits: ['soccer', 'ManchesterUnited']
+[Reddit] Subreddit search: r/soccer for 'manchester united'
+[Reddit] Subreddit search: r/ManchesterUnited for 'manchester united'
+[Reddit]   -> 7 results from r/soccer
+[Reddit]   -> 7 results from r/ManchesterUnited
+[Reddit] After dedup: 36 unique posts
+[Reddit] Relevance floor dropped 5 off-topic posts
+[Reddit] Final: 31 Reddit posts
+[Reddit] Enriching comments for 3 posts (by total engagement)
+[Reddit] Enriched 3/3 posts in 5.3s
+✓ Research complete (27.0s) - Reddit: 6 threads
+
+💡 Unlock X: log into x.com in your browser, then re-run. Firefox works on all platforms. Safari works on macOS (detected automatically). Chrome, Brave, Edge, Arc, Vivaldi, Opera, or Chromium on macOS require FROM_BROWSER=auto in .env (Keychain dialog). On Windows only Firefox is supported. Or add AUTH_TOKEN/CT0 or XAI_API_KEY.
+
+Research quality: 4/5 core sources.
+Missing: X/Twitter.
+Bonus source silent: Instagram.
+
+Free fixes:
+  - X/Twitter: real-time posts with likes and reposts - the fastest signal for breaking topics. Three options: log into x.com in your browser and re-run (cookies detected automatically), or add XAI_API_KEY to your .env (get key at api.x.ai), or add XQUIK_API_KEY to your .env (get key at xquik.com).
+  - Instagram returned 0 reels despite SC being configured. SC's v2 reels endpoint wraps Google Search and 500's frequently on multi-token queries. The skill now retries with hashtag-form automatically; if zero items still appear, the topic may have no reel coverage on Instagram. Try a single-word topic like the most distinctive noun in your query.
+  - Your SC key also powers Threads, Pinterest and YouTube comments. Add them to INCLUDE_SOURCES in your .env to enable.
+
+last30days has no affiliation with any API provider.
+[last30days] Saved output to /Users/sourav/Workspace/MEMo/research/last30days/manchester-united-raw-sctest.md
