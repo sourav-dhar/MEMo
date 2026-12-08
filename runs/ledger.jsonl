@@ -618,3 +618,4 @@
 {"ts": 1796727172.20874, "kind": "synth", "model": "claude-haiku-5-5", "usd": 0.053244, "meta": {"prompt_tokens": 21079, "completion_tokens": 6433, "usage": "reported"}}
 {"ts": 1796727182.523655, "kind": "synth", "model": "claude-haiku-5-5", "usd": 0.032858, "meta": {"prompt_tokens": 9883, "completion_tokens": 4595, "usage": "reported"}}
 {"ts": 1796727182.524606, "kind": "synth", "model": "claude-haiku-5-5", "usd": 0.061135, "meta": {"prompt_tokens": 27005, "completion_tokens": 6826, "usage": "reported"}}
+{"ts": 1796728345.521394, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": 0.2275056455400255, "meta": {"run": "freshcorpus_v2", "status": "failed", "error": "RemoteError"}}
