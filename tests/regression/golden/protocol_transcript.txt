@@ -1,0 +1,21 @@
+----------------------------------------------------------------------------------------
+QUESTION  Who is Linda to Earl?
+----------------------------------------------------------------------------------------
+
+I. Grounding
+  executive > Who is Earl?
+  memory    > Earl is a retired machinist.
+  executive > Who cared for Earl?
+  memory    > His wife, Linda.
+
+II. Entity identification
+  executive > Who is Linda to Earl?
+  memory    > Linda is Earl's wife.
+  entity pinned: Linda (confirmed)
+
+III. Answer seeking
+  executive > What did Linda do for Earl?
+  memory    > She nursed him.
+
+----------------------------------------------------------------------------------------
+Linda is Earl's wife and cared for him.

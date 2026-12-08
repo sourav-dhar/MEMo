@@ -23,8 +23,10 @@ class LocalMemory:
                 "base_model_name_or_path"
             ]
         self.device = (
-            "cuda" if torch.cuda.is_available()
-            else "mps" if torch.backends.mps.is_available()
+            "cuda"
+            if torch.cuda.is_available()
+            else "mps"
+            if torch.backends.mps.is_available()
             else "cpu"
         )
         self.tokenizer = AutoTokenizer.from_pretrained(base_model)
@@ -47,4 +49,4 @@ class LocalMemory:
                 temperature=temperature if sample else None,
                 pad_token_id=self.tokenizer.eos_token_id,
             )
-        return self.tokenizer.decode(out[0][ids.shape[1]:], skip_special_tokens=True).strip()
+        return self.tokenizer.decode(out[0][ids.shape[1] :], skip_special_tokens=True).strip()

@@ -21,9 +21,13 @@ def render_text(t: Transcript, width: int = 88) -> str:
         lines += ["", f"{['I', 'II', 'III'][stage - 1]}. {name}"]
         for turn in turns:
             tag = "executive" if turn.speaker == "executive" else "memory   "
-            lines.append(f"  {tag} > {_shown(turn.text) if turn.speaker == 'memory' else turn.text}")
+            lines.append(
+                f"  {tag} > {_shown(turn.text) if turn.speaker == 'memory' else turn.text}"
+            )
         if stage == 2 and t.entity:
-            lines.append(f"  entity pinned: {t.entity} ({'confirmed' if t.confirmed else 'best guess'})")
+            lines.append(
+                f"  entity pinned: {t.entity} ({'confirmed' if t.confirmed else 'best guess'})"
+            )
     if t.entity and not any(x.stage == 2 for x in t.turns):
         lines += ["", f"entity: {t.entity} ({'confirmed' if t.confirmed else 'best guess'})"]
     lines += ["", rule, t.answer]

@@ -63,7 +63,9 @@ def run_pipeline(
 ) -> PipelineStats:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    steps = {n: _StepFile(out_dir / f"{n}.jsonl") for n in ["step1", "step2", "step3", "step4", "step5"]}
+    steps = {
+        n: _StepFile(out_dir / f"{n}.jsonl") for n in ["step1", "step2", "step3", "step4", "step5"]
+    }
 
     def process_doc(doc: Doc) -> tuple[list[QAPair], list[QAPair]]:
         doc_verified: list[QAPair] = []
@@ -94,17 +96,15 @@ def run_pipeline(
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(process_doc, docs))  # map preserves document order
-    verified_by_doc = {d.id: r[0] for d, r in zip(docs, results)}
-    entities_by_doc = {d.id: r[1] for d, r in zip(docs, results)}
+    verified_by_doc = {d.id: r[0] for d, r in zip(docs, results, strict=True)}
+    entities_by_doc = {d.id: r[1] for d, r in zip(docs, results, strict=True)}
 
     def process_group(item: tuple[str, list[str]]) -> list[QAPair]:
         topic, doc_ids = item
         done = steps["step5"].get(topic)
         if done is None:
             group_pairs = [
-                p
-                for d in doc_ids
-                for p in verified_by_doc.get(d, []) + entities_by_doc.get(d, [])
+                p for d in doc_ids for p in verified_by_doc.get(d, []) + entities_by_doc.get(d, [])
             ]
             done = step5_cross(client, group_pairs) if len(doc_ids) > 1 else []
             steps["step5"].put(topic, done)
@@ -127,5 +127,7 @@ def run_pipeline(
     for p in final:
         by_kind[p.kind] = by_kind.get(p.kind, 0) + 1
     stats = PipelineStats(total=len(final), by_kind=by_kind)
-    (out_dir / "stats.json").write_text(json.dumps({"total": stats.total, "by_kind": by_kind}, indent=2))
+    (out_dir / "stats.json").write_text(
+        json.dumps({"total": stats.total, "by_kind": by_kind}, indent=2)
+    )
     return stats

@@ -58,8 +58,12 @@ def test_stage2_pins_entity_within_budget():
     exe = FakeClient(
         [
             j(sub_questions=["Who cared for Earl?"]),
-            j(candidates=["Linda", "Marge"], entity=None,
-              next_question="Who nursed Earl at home?", about="Linda"),
+            j(
+                candidates=["Linda", "Marge"],
+                entity=None,
+                next_question="Who nursed Earl at home?",
+                about="Linda",
+            ),
             j(candidates=["Linda"], entity="Linda", next_question=None),
             j(next_question="What is Linda's relation to Earl?", entity=None, done=False),
             j(next_question=None, entity=None, done=True),
@@ -97,7 +101,9 @@ def test_budget_exhausted_without_pin_falls_back_to_best_candidate():
     exe = FakeClient(
         {
             "[[STAGE1]]": j(sub_questions=["q?"]),
-            "[[STAGE2]]": j(candidates=["A", "B"], entity=None, next_question="about A?", about="A"),
+            "[[STAGE2]]": j(
+                candidates=["A", "B"], entity=None, next_question="about A?", about="A"
+            ),
             "[[STAGE3]]": j(next_question=None, entity=None, done=True),
             "[[FINAL]]": "best guess",
         }

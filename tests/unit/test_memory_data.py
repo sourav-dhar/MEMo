@@ -16,7 +16,7 @@ def test_dedupe_and_eval_exclusion(tmp_path):
         [
             ("Who released Qwen3?", "Alibaba.", "direct"),
             ("Who released Qwen3?", "Alibaba did.", "merged"),  # exact dup question
-            ("who released qwen3 ?", "Alibaba.", "entity"),     # normalized dup
+            ("who released qwen3 ?", "Alibaba.", "entity"),  # normalized dup
             ("Who released Gemma-3?", "Google.", "direct"),
             ("What is the capital of France?", "Paris.", "direct"),  # in eval set
         ],
@@ -24,7 +24,7 @@ def test_dedupe_and_eval_exclusion(tmp_path):
     out = tmp_path / "train.jsonl"
     n = build_training_file(pairs_path, out, eval_questions=["What is the capital of France?"])
 
-    rows = [json.loads(l) for l in out.read_text().splitlines()]
+    rows = [json.loads(line) for line in out.read_text().splitlines()]
     questions = [r["messages"][0]["content"] for r in rows]
     assert n == len(rows) == 2
     assert "Who released Qwen3?" in questions

@@ -52,9 +52,7 @@ def test_parse_unparseable_returns_empty():
 
 
 def test_parse_tolerates_code_fences():
-    fenced = "```json\n" + qa_json(
-        [{"question": "q?", "answer": "a", "kind": "direct"}]
-    ) + "\n```"
+    fenced = "```json\n" + qa_json([{"question": "q?", "answer": "a", "kind": "direct"}]) + "\n```"
     pairs = parse_qa_json(fenced, allowed_kinds={"direct"})
     assert len(pairs) == 1
 
@@ -98,7 +96,11 @@ def test_step3_drops_and_rewrites():
         [
             json.dumps(
                 [
-                    {"index": 0, "verdict": "rewrite", "question": "What did the MeMo authors propose?"},
+                    {
+                        "index": 0,
+                        "verdict": "rewrite",
+                        "question": "What did the MeMo authors propose?",
+                    },
                     {"index": 1, "verdict": "keep"},
                     {"index": 2, "verdict": "drop"},
                 ]
@@ -144,7 +146,7 @@ def test_step4_entity_pairs_answer_names_entity():
 def test_parse_salvages_complete_pairs_from_truncated_array():
     """Replies cut off at max_tokens must still yield every complete pair."""
     truncated = (
-        '```json\n[\n'
+        "```json\n[\n"
         '  {"question": "q1?", "answer": "a1", "kind": "direct"},\n'
         '  {"question": "q2?", "answer": "a2", "kind": "indirect"},\n'
         '  {"question": "q3 cut off mid-sent'

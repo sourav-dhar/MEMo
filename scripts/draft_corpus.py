@@ -79,7 +79,9 @@ def main() -> None:
         cache_path="runs/cache.sqlite",
         kind="corpus",
         cap=CAP,
-        extra_body={"thinking": {"type": "between_tools"}},  # Sonnet 5.5 otherwise burns max_tokens on hidden reasoning
+        extra_body={
+            "thinking": {"type": "between_tools"}
+        },  # Sonnet 5.5 otherwise burns max_tokens on hidden reasoning
     )
     out_dir = Path("data/freshcorpus")
     (out_dir / "eval").mkdir(parents=True, exist_ok=True)
@@ -104,7 +106,9 @@ def main() -> None:
             )
             (out_dir / f"{topic}-{i:02d}-{slug}.md").write_text(front + d["body"].strip() + "\n")
         (out_dir / "eval" / f"{topic}.json").write_text(json.dumps(data["eval"], indent=2))
-        print(f"{topic}: {len(data['docs'])} docs from {len(arts)} articles; unsure: {data.get('unsure')}")
+        print(
+            f"{topic}: {len(data['docs'])} docs from {len(arts)} articles; unsure: {data.get('unsure')}"
+        )
     print(f"corpus spend ${ledger.spent('corpus'):.3f}")
 
 

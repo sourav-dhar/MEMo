@@ -56,7 +56,7 @@ def test_pipeline_writes_all_artifacts(tmp_path):
 
     for name in ["step1", "step2", "step3", "step4", "step5"]:
         assert (tmp_path / f"{name}.jsonl").exists(), name
-    pairs = [json.loads(l) for l in (tmp_path / "pairs.jsonl").read_text().splitlines()]
+    pairs = [json.loads(line) for line in (tmp_path / "pairs.jsonl").read_text().splitlines()]
     assert stats.total == len(pairs) > 0
     kinds = {p["kind"] for p in pairs}
     assert "cross" in kinds and "entity" in kinds
@@ -76,7 +76,9 @@ def test_pipeline_resumes_skipping_done_chunks(tmp_path):
 
 
 def test_parallel_workers_match_sequential_output(tmp_path):
-    docs = [Doc(id=f"d{i}", title=str(i), text=f"Fact number {i}.", topics=["models"]) for i in range(6)]
+    docs = [
+        Doc(id=f"d{i}", title=str(i), text=f"Fact number {i}.", topics=["models"]) for i in range(6)
+    ]
     groups = {"models": [d.id for d in docs]}
 
     run_pipeline(FakeClient(SCRIPT), docs, groups, out_dir=tmp_path / "seq", workers=1)

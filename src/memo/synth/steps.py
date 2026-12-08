@@ -44,11 +44,7 @@ def step3_verify(client: Chat, pairs: list[QAPair], chunk: str) -> list[QAPair]:
     """
     if not pairs:
         return []
-    prompt = (
-        prompts.STEP3_VERIFY
-        .replace("{chunk}", chunk)
-        .replace("{pairs}", _pairs_json(pairs))
-    )
+    prompt = prompts.STEP3_VERIFY.replace("{chunk}", chunk).replace("{pairs}", _pairs_json(pairs))
     text = _ask(client, prompt)
     try:
         raw = text.strip()
@@ -67,7 +63,9 @@ def step3_verify(client: Chat, pairs: list[QAPair], chunk: str) -> list[QAPair]:
         if action == "drop":
             continue
         if action == "rewrite" and verdict.get("question"):
-            pair = QAPair(question=str(verdict["question"]).strip(), answer=pair.answer, kind=pair.kind)
+            pair = QAPair(
+                question=str(verdict["question"]).strip(), answer=pair.answer, kind=pair.kind
+            )
         kept.append(pair)
     return kept
 

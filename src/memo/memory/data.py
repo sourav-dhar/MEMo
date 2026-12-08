@@ -12,9 +12,7 @@ def _normalize(question: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", question.lower()).strip()
 
 
-def build_training_file(
-    pairs_path: Path, out_path: Path, eval_questions: list[str]
-) -> int:
+def build_training_file(pairs_path: Path, out_path: Path, eval_questions: list[str]) -> int:
     """Write chat-format JSONL; dedupe normalized questions; exclude any
     question whose normalized form appears in the eval set. Returns row count."""
     excluded = {_normalize(q) for q in eval_questions}

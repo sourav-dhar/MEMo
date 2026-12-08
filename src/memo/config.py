@@ -16,9 +16,9 @@ EVAL_CAP = 5.0
 
 # USD per 1M tokens (input, output). Free tiers are 0; paid entries from provider price pages.
 PRICES: dict[str, tuple[float, float]] = {
-    "qwen/qwen3.8-27b": (0.0, 0.0),            # Groq free tier
-    "gemini-2.5-flash": (0.0, 0.0),            # Gemini free tier
-    "gemini-2.5-flash-lite": (0.0, 0.0),       # Gemini free tier
+    "qwen/qwen3.8-27b": (0.0, 0.0),  # Groq free tier
+    "gemini-2.5-flash": (0.0, 0.0),  # Gemini free tier
+    "gemini-2.5-flash-lite": (0.0, 0.0),  # Gemini free tier
     # Anthropic prices below are ESTIMATES (5.x pricing not verified); caps bound the risk.
     "claude-haiku-5-5": (1.0, 5.0),
     "claude-sonnet-5-5": (3.0, 15.0),
@@ -50,7 +50,7 @@ class Config:
     runs_dir: Path = field(default_factory=lambda: Path("runs"))
 
     @classmethod
-    def from_env(cls, dotenv_path: str | Path | None = ".env") -> "Config":
+    def from_env(cls, dotenv_path: str | Path | None = ".env") -> Config:
         if dotenv_path:
             load_dotenv(dotenv_path)
         return cls(

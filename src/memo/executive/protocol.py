@@ -84,12 +84,21 @@ def _parse(raw: str) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
+def _as_list(value) -> list:
+    """LLM control JSON is untrusted: a field meant to be a list may be anything."""
+    return value if isinstance(value, list) else []
+
+
 def _ask_exec(executive: Chat, prompt: str, temperature: float) -> str:
-    return executive.complete([{"role": "user", "content": prompt}], temperature=temperature, max_tokens=800)
+    return executive.complete(
+        [{"role": "user", "content": prompt}], temperature=temperature, max_tokens=800
+    )
 
 
 def _ask_memory(memory: Chat, question: str, temperature: float) -> str:
-    return memory.complete([{"role": "user", "content": question}], temperature=temperature, max_tokens=200)
+    return memory.complete(
+        [{"role": "user", "content": question}], temperature=temperature, max_tokens=200
+    )
 
 
 def _fmt(pairs: list[tuple[str, str]]) -> str:
@@ -107,7 +116,7 @@ def run_protocol(
 
     # ---- Stage 1: grounding -------------------------------------------------
     d = _parse(_ask_exec(executive, prompts.STAGE1.format(question=question), T_STAGE1[0]))
-    subs = [s for s in (d or {}).get("sub_questions", []) if isinstance(s, str) and s.strip()]
+    subs = [s for s in _as_list((d or {}).get("sub_questions")) if isinstance(s, str) and s.strip()]
     subs = subs or [question]
     grounding: list[tuple[str, str]] = []
     for sq in subs:
@@ -128,7 +137,7 @@ def run_protocol(
         d = _parse(_ask_exec(executive, prompt, T_STAGE2[0]))
         if d is None:
             break
-        for c in d.get("candidates") or []:
+        for c in _as_list(d.get("candidates")):
             if isinstance(c, str) and c not in candidates:
                 candidates.append(c)
         if d.get("entity"):

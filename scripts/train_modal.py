@@ -18,15 +18,12 @@ import modal
 
 app = modal.App("memo-train")
 
-image = (
-    modal.Image.debian_slim(python_version="3.12")
-    .pip_install(
-        "torch==2.5.1",
-        "transformers==4.51.3",
-        "peft==0.15.2",
-        "accelerate==1.6.0",
-        "datasets==3.1.0",
-    )
+image = modal.Image.debian_slim(python_version="3.12").pip_install(
+    "torch==2.5.1",
+    "transformers==4.51.3",
+    "peft==0.15.2",
+    "accelerate==1.6.0",
+    "datasets==3.1.0",
 )
 
 volume = modal.Volume.from_name("memo-models", create_if_missing=True)
@@ -68,7 +65,7 @@ def train(
     )
     model.print_trainable_parameters()
 
-    rows = [json.loads(l) for l in train_jsonl.splitlines() if l.strip()]
+    rows = [json.loads(line) for line in train_jsonl.splitlines() if line.strip()]
 
     def encode(row):
         messages = row["messages"]
@@ -77,7 +74,7 @@ def train(
             messages[:1], tokenize=True, add_generation_prompt=True
         )
         # answer-token-only loss: -100 strictly before the assistant's tokens
-        labels = [-100] * len(prompt) + full[len(prompt):]
+        labels = [-100] * len(prompt) + full[len(prompt) :]
         return {"input_ids": full, "labels": labels[: len(full)]}
 
     examples = [encode(r) for r in rows]
@@ -122,9 +119,7 @@ def train(
     model.save_pretrained(out_dir)
     tokenizer.save_pretrained(out_dir)
     loss_log = [
-        {"step": h["step"], "loss": h["loss"]}
-        for h in trainer.state.log_history
-        if "loss" in h
+        {"step": h["step"], "loss": h["loss"]} for h in trainer.state.log_history if "loss" in h
     ]
     Path(out_dir, "loss_log.json").write_text(json.dumps(loss_log, indent=2))
     volume.commit()

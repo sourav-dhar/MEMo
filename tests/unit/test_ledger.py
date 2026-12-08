@@ -14,7 +14,7 @@ def test_record_appends_jsonl(ledger):
     ledger.record("synth", "qwen/qwen3.8-27b", 0.0012, {"step": 1})
     ledger.record("synth", "qwen/qwen3.8-27b", 0.0034, {"step": 2})
 
-    lines = [json.loads(l) for l in ledger.path.read_text().splitlines()]
+    lines = [json.loads(line) for line in ledger.path.read_text().splitlines()]
     assert len(lines) == 2
     assert lines[0]["kind"] == "synth"
     assert lines[0]["usd"] == 0.0012
@@ -52,8 +52,12 @@ def test_config_reads_extra_body_from_env(monkeypatch):
     from memo.config import Config
 
     for k, v in {
-        "GEN_BASE_URL": "http://g", "GEN_API_KEY": "k", "GEN_MODEL": "m",
-        "EXEC_BASE_URL": "http://e", "EXEC_API_KEY": "k", "EXEC_MODEL": "m",
+        "GEN_BASE_URL": "http://g",
+        "GEN_API_KEY": "k",
+        "GEN_MODEL": "m",
+        "EXEC_BASE_URL": "http://e",
+        "EXEC_API_KEY": "k",
+        "EXEC_MODEL": "m",
         "GEN_EXTRA_BODY": '{"thinking": {"type": "between_tools"}}',
     }.items():
         monkeypatch.setenv(k, v)

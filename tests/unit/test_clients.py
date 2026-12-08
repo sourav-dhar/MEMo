@@ -71,8 +71,6 @@ def test_retries_without_temperature_when_model_rejects_it(tmp_path):
     """Newer models reject `temperature`; the client must retry once without it."""
     import types
 
-    import openai
-
     seen = []
 
     class FakeCompletions:
@@ -82,9 +80,7 @@ def test_retries_without_temperature_when_model_rejects_it(tmp_path):
                 raise _bad_request("`temperature` is deprecated for this model.")
             msg = types.SimpleNamespace(content="ok")
             usage = types.SimpleNamespace(prompt_tokens=3, completion_tokens=1)
-            return types.SimpleNamespace(
-                choices=[types.SimpleNamespace(message=msg)], usage=usage
-            )
+            return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg)], usage=usage)
 
     cfg = RoleConfig(base_url="http://x", api_key="k", model="claude-sonnet-5-5")
     client = OpenAICompatClient(cfg, Ledger(tmp_path / "l.jsonl"), tmp_path / "c.sqlite", "corpus")
@@ -120,7 +116,10 @@ def test_extra_body_is_forwarded_to_sdk(tmp_path):
 
     cfg = RoleConfig(base_url="http://x", api_key="k", model="claude-sonnet-5-5")
     client = OpenAICompatClient(
-        cfg, Ledger(tmp_path / "l.jsonl"), tmp_path / "c.sqlite", "corpus",
+        cfg,
+        Ledger(tmp_path / "l.jsonl"),
+        tmp_path / "c.sqlite",
+        "corpus",
         extra_body={"thinking": {"type": "between_tools"}},
     )
     client._sdk = types.SimpleNamespace(chat=types.SimpleNamespace(completions=FakeCompletions()))

@@ -99,7 +99,9 @@ def main() -> None:
         nwords = len(d.text.split())
         flags = []
         if missing:
-            flags.append(f"{len(set(missing))} unverified number(s): {', '.join(sorted(set(missing))[:6])}")
+            flags.append(
+                f"{len(set(missing))} unverified number(s): {', '.join(sorted(set(missing))[:6])}"
+            )
         if SENSITIVE.search(d.text):
             flags.append("real-person / allegation language: check attribution")
         if len(ATTRIB.findall(d.text)) < 2:
@@ -129,15 +131,34 @@ def main() -> None:
         data = json.loads(p.read_text())
         for q in data.get("answerable", []):
             leaked = [i for i, t in all_text.items() if leak(q["question"], t)]
-            missing_docs = [s for s in q.get("docs", []) if not any(i.endswith(s) or s in i for i in all_text)]
+            missing_docs = [
+                s for s in q.get("docs", []) if not any(i.endswith(s) or s in i for i in all_text)
+            ]
             evals.append(
-                {"topic": p.stem, "kind": "answerable", **q, "leaks": leaked, "bad_docs": missing_docs}
+                {
+                    "topic": p.stem,
+                    "kind": "answerable",
+                    **q,
+                    "leaks": leaked,
+                    "bad_docs": missing_docs,
+                }
             )
         for q in data.get("unanswerable", []):
-            evals.append({"topic": p.stem, "kind": "unanswerable", **q, "leaks": [], "bad_docs": []})
+            evals.append(
+                {"topic": p.stem, "kind": "unanswerable", **q, "leaks": [], "bad_docs": []}
+            )
 
     sources = {
-        t: [{"title": a["title"], "url": a["url"], "source": a["source"], "published": a["published"][:16], "content": a["content"]} for a in arts]
+        t: [
+            {
+                "title": a["title"],
+                "url": a["url"],
+                "source": a["source"],
+                "published": a["published"][:16],
+                "content": a["content"],
+            }
+            for a in arts
+        ]
         for t, arts in raw.items()
     }
     payload = json.dumps({"items": items, "evals": evals, "sources": sources}).replace("</", "<\\/")
@@ -146,7 +167,9 @@ def main() -> None:
     (out / "index.html").write_text(TEMPLATE.replace("/*DATA*/", payload))
     flagged = sum(1 for i in items if i["flags"])
     leaks = sum(1 for e in evals if e["leaks"])
-    print(f"review/index.html: {len(items)} docs ({flagged} flagged), {len(evals)} eval items ({leaks} leaking)")
+    print(
+        f"review/index.html: {len(items)} docs ({flagged} flagged), {len(evals)} eval items ({leaks} leaking)"
+    )
 
 
 TEMPLATE = r"""<!doctype html>

@@ -7,6 +7,7 @@ and recorded in the cost ledger before the response is returned.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import sqlite3
@@ -19,9 +20,7 @@ from memo.ledger import Ledger
 
 
 class Chat(Protocol):
-    def complete(
-        self, messages: list[dict], temperature: float, max_tokens: int = 1024
-    ) -> str: ...
+    def complete(self, messages: list[dict], temperature: float, max_tokens: int = 1024) -> str: ...
 
 
 class FakeClient:
@@ -67,10 +66,21 @@ class OpenAICompatClient:
         self._db.commit()
         self._sdk = None
 
+    def close(self) -> None:
+        self._db.close()
+
+    def __enter__(self) -> OpenAICompatClient:
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.close()
+
+    def __del__(self) -> None:
+        with contextlib.suppress(Exception):  # interpreter shutdown or already closed
+            self._db.close()
+
     def _cache_key(self, messages: list[dict], temperature: float, max_tokens: int) -> str:
-        payload = json.dumps(
-            [self.cfg.model, temperature, max_tokens, messages], sort_keys=True
-        )
+        payload = json.dumps([self.cfg.model, temperature, max_tokens, messages], sort_keys=True)
         return hashlib.sha256(payload.encode()).hexdigest()
 
     def _api_call(
