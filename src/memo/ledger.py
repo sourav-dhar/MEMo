@@ -7,7 +7,9 @@ an overrun never loses spend history (see docs/DESIGN.md anti-goals).
 from __future__ import annotations
 
 import json
+import threading
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 
@@ -19,13 +21,19 @@ class Ledger:
     def __init__(self, path: Path | str):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
+        self._pending: dict[str, float] = {}
 
     def record(self, kind: str, model: str, usd: float, meta: dict) -> None:
         entry = {"ts": time.time(), "kind": kind, "model": model, "usd": usd, "meta": meta}
-        with self.path.open("a") as f:
+        with self._lock, self.path.open("a") as f:
             f.write(json.dumps(entry) + "\n")
 
     def spent(self, kind: str) -> float:
+        with self._lock:
+            return self._spent_unlocked(kind)
+
+    def _spent_unlocked(self, kind: str) -> float:
         if not self.path.exists():
             return 0.0
         total = 0.0
@@ -42,3 +50,26 @@ class Ledger:
                 f"{kind} spend ${spent:.4f} exceeds cap ${cap:.2f}; "
                 f"raise the cap in config or stop."
             )
+
+    @contextmanager
+    def reserve(self, kind: str, est_usd: float, cap: float | None = None):
+        """Atomically claim worst-case budget for one in-flight paid call.
+
+        The check and the claim happen under one lock, so N concurrent workers cannot all
+        pass the cap check before any of them has recorded spend. The claim is released
+        when the block exits (the caller records the real cost inside the block).
+        """
+        with self._lock:
+            if cap is not None:
+                committed = self._spent_unlocked(kind) + self._pending.get(kind, 0.0)
+                if committed + est_usd > cap:
+                    raise BudgetExceeded(
+                        f"{kind}: ${committed:.4f} committed + ${est_usd:.4f} estimated "
+                        f"would exceed cap ${cap:.2f}"
+                    )
+            self._pending[kind] = self._pending.get(kind, 0.0) + est_usd
+        try:
+            yield
+        finally:
+            with self._lock:
+                self._pending[kind] -= est_usd

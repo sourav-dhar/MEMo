@@ -1,3 +1,4 @@
+import pytest
 import json
 
 from memo.clients import FakeClient
@@ -194,3 +195,67 @@ def test_malformed_decomposition_falls_back_to_the_question():
 
     assert mem.calls[0]["messages"][-1]["content"] == Q
     assert t.answer == "no idea"
+
+
+# ---- review findings: untrusted executive output, unbounded fan-out, failing executive ----
+
+
+class RaisingExecutive:
+    """Mirrors the real client: an empty completion is a RuntimeError, not ''."""
+
+    def __init__(self, exc):
+        self.exc = exc
+
+    def complete(self, messages, temperature, max_tokens=1024):
+        raise self.exc
+
+
+def test_unhashable_about_field_does_not_crash():
+    exe = FakeClient(
+        [
+            j(sub_questions=["q?"]),
+            '{"candidates": ["A"], "next_question": "about A?", "about": ["A"]}',
+            j(candidates=["A"], entity="A", next_question=None),
+            j(next_question=None, entity=None, done=True),
+            "ok",
+        ]
+    )
+    t = run_protocol(exe, FakeClient(["g", "m"]), Q)
+    assert t.answer == "ok"
+
+
+def test_stage1_fanout_is_capped():
+    exe = FakeClient(
+        [
+            j(sub_questions=[f"q{i}?" for i in range(100)]),
+            j(candidates=[], entity=None, next_question=None),
+            "done",
+        ]
+    )
+    mem = FakeClient({"?": "fact"})
+    run_protocol(exe, mem, Q)
+    assert len(mem.calls) <= 5
+
+
+def test_long_memory_answers_are_truncated_in_executive_prompts():
+    exe = FakeClient(
+        [
+            j(sub_questions=["q?"]),
+            j(candidates=[], entity=None, next_question=None),
+            "done",
+        ]
+    )
+    run_protocol(exe, FakeClient(["x" * 50_000]), Q)
+    assert all(len(c["messages"][-1]["content"]) < 5_000 for c in exe.calls)
+
+
+def test_failing_executive_degrades_to_an_answer_not_a_crash():
+    t = run_protocol(RaisingExecutive(RuntimeError("empty completion")), FakeClient({"?": "x"}), Q)
+    assert "could not" in t.answer.lower()
+
+
+def test_budget_exceeded_still_propagates_through_the_protocol():
+    from memo.ledger import BudgetExceeded
+
+    with pytest.raises(BudgetExceeded):
+        run_protocol(RaisingExecutive(BudgetExceeded("cap")), FakeClient({"?": "x"}), Q)

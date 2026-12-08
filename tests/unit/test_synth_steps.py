@@ -153,3 +153,20 @@ def test_parse_salvages_complete_pairs_from_truncated_array():
     )
     pairs = parse_qa_json(truncated, allowed_kinds={"direct", "indirect"})
     assert [p.question for p in pairs] == ["q1?", "q2?"]
+
+
+# ---- review finding: step 3 verdict indices are untrusted generator JSON ----
+
+
+def test_step3_unhashable_or_stringy_index_does_not_crash_or_fail_open():
+    pairs = [
+        QAPair(question="What did they say?", answer="a", kind="direct"),
+        QAPair(question="Who released Qwen3?", answer="Alibaba.", kind="direct"),
+    ]
+    fake = FakeClient(
+        [json.dumps([{"index": [0], "verdict": "drop"}, {"index": "0", "verdict": "drop"}])]
+    )
+    out = step3_verify(fake, pairs, chunk=CHUNK)
+    assert [p.question for p in out] == ["Who released Qwen3?"], (
+        "a stringified index '0' must still apply; a list index must be ignored, not crash"
+    )

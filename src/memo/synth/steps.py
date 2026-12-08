@@ -55,7 +55,15 @@ def step3_verify(client: Chat, pairs: list[QAPair], chunk: str) -> list[QAPair]:
     if not isinstance(verdicts, list):
         return pairs
 
-    by_index = {v.get("index"): v for v in verdicts if isinstance(v, dict)}
+    by_index: dict[int, dict] = {}
+    for v in verdicts:
+        if not isinstance(v, dict):
+            continue
+        idx = v.get("index")
+        if isinstance(idx, str) and idx.strip().isdigit():
+            idx = int(idx)
+        if isinstance(idx, int) and not isinstance(idx, bool):  # lists/dicts/bools are ignored
+            by_index[idx] = v
     kept: list[QAPair] = []
     for i, pair in enumerate(pairs):
         verdict = by_index.get(i, {"verdict": "keep"})

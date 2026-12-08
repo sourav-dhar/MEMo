@@ -53,7 +53,7 @@ def test_cache_key_includes_max_tokens(tmp_path):
                 usage=types.SimpleNamespace(prompt_tokens=1, completion_tokens=1),
             )
 
-    cfg = RoleConfig("http://x", "k", "m")
+    cfg = RoleConfig("http://x", "k", "gemini-2.5-flash")
     client = OpenAICompatClient(cfg, Ledger(tmp_path / "l.jsonl"), tmp_path / "c.sqlite", "synth")
     client._sdk = types.SimpleNamespace(chat=types.SimpleNamespace(completions=Completions()))
     client.complete(MSGS, 0.1, max_tokens=100)

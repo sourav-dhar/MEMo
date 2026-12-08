@@ -15,7 +15,7 @@ import threading
 from pathlib import Path
 from typing import Protocol
 
-from memo.config import RoleConfig, price
+from memo.config import RoleConfig, estimate_usd, price
 from memo.ledger import Ledger
 
 
@@ -115,16 +115,31 @@ class OpenAICompatClient:
         if row is not None:
             return row[0]
 
-        if self.cap is not None:
-            self.ledger.check(self.kind, self.cap)
-        text, prompt_tokens, completion_tokens = self._api_call(messages, temperature, max_tokens)
-        usd = price(self.cfg.model, prompt_tokens, completion_tokens)
-        self.ledger.record(
-            self.kind,
-            self.cfg.model,
-            usd,
-            {"prompt_tokens": prompt_tokens, "completion_tokens": completion_tokens},
-        )
+        est = estimate_usd(self.cfg.model, messages, max_tokens)  # raises for unpriced models
+        with self.ledger.reserve(self.kind, est, self.cap):
+            try:
+                text, prompt_tokens, completion_tokens = self._api_call(
+                    messages, temperature, max_tokens
+                )
+            except Exception as exc:
+                self.ledger.record(
+                    self.kind, self.cfg.model, 0.0, {"error": f"{type(exc).__name__}: {exc}"[:300]}
+                )
+                raise
+            if prompt_tokens == 0 and completion_tokens == 0:
+                usd, usage = est, "missing: charged worst-case estimate"
+            else:
+                usd, usage = price(self.cfg.model, prompt_tokens, completion_tokens), "reported"
+            self.ledger.record(
+                self.kind,
+                self.cfg.model,
+                usd,
+                {
+                    "prompt_tokens": prompt_tokens,
+                    "completion_tokens": completion_tokens,
+                    "usage": usage,
+                },
+            )
         if not text.strip():
             raise RuntimeError(
                 f"empty completion from {self.cfg.model} (ledgered, not cached); "

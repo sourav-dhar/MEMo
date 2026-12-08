@@ -22,12 +22,29 @@ PRICES: dict[str, tuple[float, float]] = {
     # Anthropic prices below are ESTIMATES (5.x pricing not verified); caps bound the risk.
     "claude-haiku-5-5": (1.0, 5.0),
     "claude-sonnet-5-5": (3.0, 15.0),
+    "claude-opus-5-5": (15.0, 75.0),  # estimate
 }
 
 
+class UnknownModelPrice(KeyError):
+    """A model with no entry in PRICES. Refusing is the safe default: pricing it at $0
+    would silently disable every budget cap."""
+
+
 def price(model: str, prompt_tokens: int, completion_tokens: int) -> float:
-    inp, out = PRICES.get(model, (0.0, 0.0))
+    try:
+        inp, out = PRICES[model]
+    except KeyError:
+        raise UnknownModelPrice(
+            f"no price for model {model!r}; add it to PRICES (use (0.0, 0.0) only if it is truly free)"
+        ) from None
     return (prompt_tokens * inp + completion_tokens * out) / 1_000_000
+
+
+def estimate_usd(model: str, messages: list[dict], max_tokens: int) -> float:
+    """Worst-case cost of one call: prompt size (~3 chars/token) plus the full max_tokens."""
+    prompt_tokens = sum(len(m.get("content", "")) for m in messages) // 3 + 1
+    return price(model, prompt_tokens, max_tokens)
 
 
 def _json_env(name: str) -> dict | None:

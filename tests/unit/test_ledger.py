@@ -64,3 +64,49 @@ def test_config_reads_extra_body_from_env(monkeypatch):
     cfg = Config.from_env(dotenv_path=None)
     assert cfg.generator.extra_body == {"thinking": {"type": "between_tools"}}
     assert cfg.executive.extra_body is None
+
+
+# ---- atomic reservations (review finding: check-then-call raced under threads) ----
+
+import threading  # noqa: E402
+
+
+def test_reserve_blocks_when_spent_plus_estimate_exceeds_cap(ledger):
+    ledger.record("synth", "m", 0.70, {})
+    with pytest.raises(BudgetExceeded):
+        with ledger.reserve("synth", est_usd=0.40, cap=1.0):
+            pass  # 0.70 + 0.40 > 1.0 even though 0.70 alone is under the cap
+
+
+def test_reserve_releases_pending_on_exception(ledger):
+    with pytest.raises(ValueError):
+        with ledger.reserve("synth", est_usd=0.9, cap=1.0):
+            raise ValueError("api blew up")
+    with ledger.reserve("synth", est_usd=0.9, cap=1.0):  # capacity is back
+        pass
+
+
+def test_concurrent_reservations_never_exceed_cap(ledger):
+    """8 workers all ask for 0.40 against a 1.00 cap: exactly 2 may be in flight."""
+    entered, rejected = [], []
+    hold = threading.Event()
+
+    def worker():
+        try:
+            with ledger.reserve("synth", est_usd=0.40, cap=1.0):
+                entered.append(1)
+                hold.wait(5)
+        except BudgetExceeded:
+            rejected.append(1)
+
+    threads = [threading.Thread(target=worker) for _ in range(8)]
+    for th in threads:
+        th.start()
+    for _ in range(100):  # wait until every worker has either entered or been rejected
+        if len(entered) + len(rejected) == 8:
+            break
+        threading.Event().wait(0.02)
+    hold.set()
+    for th in threads:
+        th.join()
+    assert len(entered) == 2 and len(rejected) == 6

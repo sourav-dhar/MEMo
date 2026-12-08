@@ -13,12 +13,17 @@ from dataclasses import dataclass, field
 
 from memo.clients import Chat
 from memo.executive import prompts
+from memo.ledger import BudgetExceeded
 
 # (executive temperature, memory temperature) per stage - paper Table 14
 T_STAGE1 = (0.4, 0.1)
 T_STAGE2 = (0.4, 0.1)
 T_STAGE3 = (1.0, 0.3)
 T_FINAL = 0.3
+
+MAX_SUBQUESTIONS = 5  # paper: a handful of atomic sub-questions per query
+MAX_ANSWER_CHARS = 400  # memory answers are short facts; cap what is replayed into prompts
+NO_ANSWER = "The executive model could not produce an answer."
 
 UNCERTAIN = re.compile(
     r"\b(don'?t know|do not know|not sure|no information|no record|unknown|unable to|cannot|can'?t)\b",
@@ -90,9 +95,21 @@ def _as_list(value) -> list:
 
 
 def _ask_exec(executive: Chat, prompt: str, temperature: float) -> str:
-    return executive.complete(
-        [{"role": "user", "content": prompt}], temperature=temperature, max_tokens=800
-    )
+    """Executive call. A failing executive (empty completion, API error) degrades to ''
+    so the protocol can fall back; a blown budget must still stop everything."""
+    try:
+        return executive.complete(
+            [{"role": "user", "content": prompt}], temperature=temperature, max_tokens=800
+        )
+    except BudgetExceeded:
+        raise
+    except Exception:
+        return ""
+
+
+def _text(value) -> str | None:
+    """Untrusted scalar from control JSON: only a non-empty string is usable."""
+    return value.strip() if isinstance(value, str) and value.strip() else None
 
 
 def _ask_memory(memory: Chat, question: str, temperature: float) -> str:
@@ -102,22 +119,28 @@ def _ask_memory(memory: Chat, question: str, temperature: float) -> str:
 
 
 def _fmt(pairs: list[tuple[str, str]]) -> str:
-    return "\n".join(f"Q: {q}\nA: {a or '(no answer)'}" for q, a in pairs) or "(none)"
+    def cap(a: str) -> str:
+        return a[:MAX_ANSWER_CHARS] + ("..." if len(a) > MAX_ANSWER_CHARS else "")
+
+    return "\n".join(f"Q: {q}\nA: {cap(a) if a else '(no answer)'}" for q, a in pairs) or "(none)"
 
 
 def run_protocol(
     executive: Chat,
     memory: Chat,
     question: str,
-    budgets: tuple[int, int, int] = (1, 7, 8),
+    entity_budget: int = 7,
+    answer_budget: int = 8,
 ) -> Transcript:
+    """Stage 1 is a single executive turn (<= MAX_SUBQUESTIONS sub-questions, paper budget 1);
+    entity identification gets `entity_budget` turns and answer seeking `answer_budget`."""
     t = Transcript(question=question)
     tracker = StreakTracker()
 
     # ---- Stage 1: grounding -------------------------------------------------
     d = _parse(_ask_exec(executive, prompts.STAGE1.format(question=question), T_STAGE1[0]))
-    subs = [s for s in _as_list((d or {}).get("sub_questions")) if isinstance(s, str) and s.strip()]
-    subs = subs or [question]
+    subs = [x for x in map(_text, _as_list((d or {}).get("sub_questions"))) if x]
+    subs = (subs or [question])[:MAX_SUBQUESTIONS]
     grounding: list[tuple[str, str]] = []
     for sq in subs:
         ans = _ask_memory(memory, sq, T_STAGE1[1])
@@ -127,7 +150,7 @@ def run_protocol(
     # ---- Stage 2: entity identification -------------------------------------
     candidates: list[str] = []
     history: list[tuple[str, str]] = []
-    for _ in range(budgets[1]):
+    for _ in range(entity_budget):
         prompt = prompts.STAGE2.format(
             question=question,
             grounding=_fmt(grounding),
@@ -137,19 +160,19 @@ def run_protocol(
         d = _parse(_ask_exec(executive, prompt, T_STAGE2[0]))
         if d is None:
             break
-        for c in _as_list(d.get("candidates")):
-            if isinstance(c, str) and c not in candidates:
+        for c in map(_text, _as_list(d.get("candidates"))):
+            if c and c not in candidates:
                 candidates.append(c)
-        if d.get("entity"):
-            t.entity, t.confirmed = str(d["entity"]), True
+        if _text(d.get("entity")):
+            t.entity, t.confirmed = _text(d["entity"]), True
             break
-        nq = d.get("next_question")
+        nq = _text(d.get("next_question"))
         if not nq:
             break
-        ans = _ask_memory(memory, str(nq), T_STAGE2[1])
-        history.append((str(nq), ans))
-        t.turns += [Turn(2, "executive", str(nq)), Turn(2, "memory", ans)]
-        about = d.get("about") or (candidates[0] if candidates else None)
+        ans = _ask_memory(memory, nq, T_STAGE2[1])
+        history.append((nq, ans))
+        t.turns += [Turn(2, "executive", nq), Turn(2, "memory", ans)]
+        about = _text(d.get("about")) or (candidates[0] if candidates else None)
         tracker.update(about, answered=not is_uncertain(ans))
 
     if t.entity is None and candidates:
@@ -158,7 +181,7 @@ def run_protocol(
     # ---- Stage 3: answer seeking (skipped when no entity was found) ----------
     facts: list[tuple[str, str]] = []
     if t.entity is not None:
-        for _ in range(budgets[2]):
+        for _ in range(answer_budget):
             prompt = prompts.STAGE3.format(
                 question=question,
                 entity=t.entity,
@@ -169,16 +192,16 @@ def run_protocol(
             d = _parse(_ask_exec(executive, prompt, T_STAGE3[0]))
             if d is None:
                 break
-            new = d.get("entity")
-            if new and str(new) != t.entity:  # entity pivot correction
-                t.entity, t.confirmed = str(new), False
-            nq = d.get("next_question")
+            new = _text(d.get("entity"))
+            if new and new != t.entity:  # entity pivot correction
+                t.entity, t.confirmed = new, False
+            nq = _text(d.get("next_question"))
             if d.get("done") or not nq:
                 break
-            ans = _ask_memory(memory, str(nq), T_STAGE3[1])
-            t.turns += [Turn(3, "executive", str(nq)), Turn(3, "memory", ans)]
+            ans = _ask_memory(memory, nq, T_STAGE3[1])
+            t.turns += [Turn(3, "executive", nq), Turn(3, "memory", ans)]
             if not is_uncertain(ans):
-                facts.append((str(nq), ans))
+                facts.append((nq, ans))
 
     # ---- Final synthesis -----------------------------------------------------
     final = prompts.FINAL.format(
@@ -188,5 +211,5 @@ def run_protocol(
         grounding=_fmt([g for g in grounding if not is_uncertain(g[1])]),
         facts=_fmt(facts),
     )
-    t.answer = _ask_exec(executive, final, T_FINAL).strip()
+    t.answer = _ask_exec(executive, final, T_FINAL).strip() or NO_ANSWER
     return t
