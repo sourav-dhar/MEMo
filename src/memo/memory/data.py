@@ -48,6 +48,8 @@ def mask_labels(input_ids: list[int], assistant_start: int) -> list[int]:
 
 import hashlib  # noqa: E402
 
+from memo.eval.metrics import normalize_text  # noqa: E402
+
 
 def load_eval_questions(eval_dir: Path) -> list[str]:
     """Every held-out question: answerable and unanswerable, across all eval files."""
@@ -68,18 +70,29 @@ def _manifest_path(train_path: Path) -> Path:
     return Path(train_path).with_suffix(".manifest.json")
 
 
-def build_training_set(pairs_path: Path, out_path: Path, eval_dir: Path) -> dict:
+def _jaccard(a: set[str], b: set[str]) -> float:
+    return len(a & b) / len(a | b) if a | b else 0.0
+
+
+NEAR_DUPLICATE = 0.8  # token-overlap at or above this counts as the same question
+
+
+def build_training_set(pairs_path: Path | list[Path], out_path: Path, eval_dir: Path) -> dict:
     """Dedupe, exclude every held-out question, quarantine unattributed allegations,
     and write a manifest binding the file to the eval set it was filtered against."""
     from memo.synth.audit import find_unattributed
     from memo.synth.schemas import QAPair
 
-    held_out = {_normalize(q) for q in load_eval_questions(eval_dir)}
+    eval_questions = load_eval_questions(eval_dir)
+    held_out = {_normalize(q) for q in eval_questions}
+    eval_tokens = [set(normalize_text(q).split()) for q in eval_questions]
     seen: set[str] = set()
     kept: list[dict] = []
     quarantined: list[dict] = []
-    excluded = dupes = 0
-    for line in Path(pairs_path).read_text().splitlines():
+    excluded = dupes = near = 0
+    sources = [Path(p) for p in (pairs_path if isinstance(pairs_path, list) else [pairs_path])]
+    lines = [line for src in sources for line in src.read_text().splitlines()]
+    for line in lines:
         pair = json.loads(line)
         key = _normalize(pair["question"])
         if key in held_out:
@@ -87,6 +100,10 @@ def build_training_set(pairs_path: Path, out_path: Path, eval_dir: Path) -> dict
             continue
         if key in seen:
             dupes += 1
+            continue
+        q_tokens = set(normalize_text(pair["question"]).split())
+        if any(_jaccard(q_tokens, e) >= NEAR_DUPLICATE for e in eval_tokens):
+            near += 1  # a near-copy of a held-out question would leak its wording
             continue
         seen.add(key)
         if find_unattributed(
@@ -113,7 +130,9 @@ def build_training_set(pairs_path: Path, out_path: Path, eval_dir: Path) -> dict
     report = {
         "rows": len(kept),
         "eval_excluded": excluded,
+        "sources": len(sources),
         "duplicates": dupes,
+        "near_duplicate_excluded": near,
         "quarantined": len(quarantined),
         "eval_fingerprint": eval_fingerprint(load_eval_questions(eval_dir)),
         "train_sha256": hashlib.sha256(out_path.read_bytes()).hexdigest(),

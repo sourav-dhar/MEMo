@@ -56,3 +56,9 @@ def contains_match(gold: str, pred: str) -> bool:
         return False
     haystack = " " + normalize_text(pred) + " "
     return all(f" {p} " in haystack for p in parts)
+
+
+def token_overlap(gold: str, out: str) -> float:
+    """Jaccard similarity of normalised token sets."""
+    g, o = set(normalize_text(gold).split()), set(normalize_text(out).split())
+    return len(g & o) / len(g | o) if g | o else 0.0

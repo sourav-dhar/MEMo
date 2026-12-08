@@ -19,6 +19,12 @@ def main() -> None:
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--temperature", type=float, default=0.7)
+    parser.add_argument(
+        "--variant",
+        default="",
+        help="extra instruction appended to generating prompts so this pass explores new angles",
+    )
     parser.add_argument(
         "--model", help="generator model, e.g. claude-haiku-5-5 (default: GEN_* from .env)"
     )
@@ -38,7 +44,15 @@ def main() -> None:
     docs = load_corpus(args.corpus)
     groups = topic_groups(docs)
     print(f"{len(docs)} docs, {len(groups)} topic groups")
-    stats = run_pipeline(client, docs, groups, out_dir=args.out, workers=args.workers)
+    stats = run_pipeline(
+        client,
+        docs,
+        groups,
+        out_dir=args.out,
+        workers=args.workers,
+        variant=args.variant,
+        temperature=args.temperature,
+    )
     print(f"done: {stats.total} pairs {stats.by_kind}; synth spend ${ledger.spent('synth'):.4f}")
 
 

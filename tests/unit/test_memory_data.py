@@ -186,3 +186,67 @@ def test_manifest_detects_a_training_file_edited_after_the_build(tmp_path):
         )
     with pytest.raises(ValueError, match="changed"):
         verify_manifest(out, evaldir)
+
+
+# ---- experiment #20: more synthesis passes -> more chances of a near-copy of an eval question ----
+
+
+def test_near_duplicates_of_eval_questions_are_excluded_from_training(tmp_path):
+    pairs = tmp_path / "pairs.jsonl"
+    write_pairs(
+        pairs,
+        [
+            # 11 of 12 content tokens shared with the eval question below: a near-copy
+            (
+                "What did Nvidia name its first board chair on 12 November?",
+                "Harvey C. Jones.",
+                "direct",
+            ),
+            (
+                "Who is Nvidia's board chair?",
+                "Harvey C. Jones.",
+                "direct",
+            ),  # a genuinely different ask
+        ],
+    )
+    evaldir = tmp_path / "eval"
+    evaldir.mkdir()
+    (evaldir / "t.json").write_text(
+        json.dumps(
+            {
+                "answerable": [
+                    {
+                        "question": "What did Nvidia name its first board chair on 12 November 2026?",
+                        "answer": "Harvey C. Jones",
+                        "docs": ["x"],
+                    }
+                ],
+                "unanswerable": [],
+            }
+        )
+    )
+    report = build_training_set(pairs, tmp_path / "train.jsonl", evaldir)
+    assert report["near_duplicate_excluded"] == 1 and report["rows"] == 1
+    kept = json.loads((tmp_path / "train.jsonl").read_text().splitlines()[0])
+    assert kept["messages"][0]["content"] == "Who is Nvidia's board chair?"
+
+
+def test_build_training_set_merges_several_pair_files_and_dedupes_across_them(tmp_path):
+    a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    write_pairs(
+        a, [("Who makes Alpha?", "Acme.", "direct"), ("When did Alpha launch?", "March.", "direct")]
+    )
+    write_pairs(
+        b,
+        [
+            ("who makes alpha ?", "Acme Corp.", "direct"),
+            ("Where is Acme based?", "Oslo.", "direct"),
+        ],
+    )
+    evaldir = tmp_path / "eval"
+    evaldir.mkdir()
+    (evaldir / "t.json").write_text(json.dumps({"answerable": [], "unanswerable": []}))
+
+    report = build_training_set([a, b], tmp_path / "train.jsonl", evaldir)
+    assert report["rows"] == 3 and report["duplicates"] == 1
+    assert report["sources"] == 2

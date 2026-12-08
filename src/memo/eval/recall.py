@@ -11,13 +11,7 @@ import random
 from collections.abc import Callable
 from pathlib import Path
 
-from memo.eval.metrics import normalize_text
-
-
-def token_overlap(gold: str, out: str) -> float:
-    """Jaccard similarity of normalised token sets."""
-    g, o = set(normalize_text(gold).split()), set(normalize_text(out).split())
-    return len(g & o) / len(g | o) if g | o else 0.0
+from memo.eval.metrics import token_overlap  # noqa: F401  (re-exported)
 
 
 def recall_report(
