@@ -36,6 +36,7 @@ def main() -> None:
     ap.add_argument("--audit-n", type=int, default=30)
     ap.add_argument("--skip-judge", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--note", default="", help="free text recorded in the results header")
     args = ap.parse_args()
 
     cfg = Config.from_env()
@@ -103,6 +104,8 @@ def main() -> None:
         "audit judge": args.audit_judge,
         "spend (USD)": spent,
     }
+    if args.note:
+        meta["note"] = args.note
     results = build_results(items, predictions, verdicts, audit=audit, meta=meta)
     (out / "results.json").write_text(json.dumps(results, indent=2, default=list))
     (out / "results.md").write_text(render_markdown(results))

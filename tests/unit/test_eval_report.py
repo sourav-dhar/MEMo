@@ -117,3 +117,32 @@ def test_markdown_warns_when_judges_disagree():
     md = render_markdown(r)
     assert "full_protocol" in md and "Hypotheses" in md
     assert "agreement below 0.8" in md.lower()
+
+
+# ---- v2 run: every memory system sat at the floor, so ">=" comparisons were vacuous ties ----
+
+
+def test_comparisons_between_systems_at_the_floor_are_unresolved_not_met():
+    floor = {
+        "single_turn": preds(["x", "x", "x", "x", "x", "y"]),
+        "full_protocol": preds(["x", "x", "x", "x", "x", "y"]),
+    }
+    v = {
+        **verdicts("single_turn", [X, X, X, X, "answered", "answered"]),
+        **verdicts("full_protocol", [X, X, X, X, "answered", "answered"]),
+    }
+    hyp = {h["id"]: h for h in evaluate_hypotheses(build_results(ITEMS, floor, v))}
+    assert hyp["H3"]["status"] == "unresolved (floor effect)"
+    assert "floor" in hyp["H3"]["evidence"].lower()
+
+
+def test_hops_hypothesis_is_unresolved_when_one_hop_accuracy_is_itself_at_the_floor():
+    low = {"full_protocol": preds(["x", "x", "x", "x", "x", "y"])}
+    v0 = verdicts("full_protocol", [X, X, X, X, "answered", "answered"])
+    hyp = {h["id"]: h for h in evaluate_hypotheses(build_results(ITEMS, low, v0))}
+    assert hyp["H5"]["status"] == "unresolved (floor effect)"
+
+
+def test_a_real_gap_above_the_floor_is_still_reported_normally():
+    hyp = {h["id"]: h for h in evaluate_hypotheses(build_results(ITEMS, PREDS, VERD))}
+    assert hyp["H1"]["status"] == "met"  # 75% vs 0% is nowhere near the floor

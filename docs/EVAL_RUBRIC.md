@@ -61,3 +61,9 @@ question, and cost per question from the ledger.
   forms" originally used "Harvey Jones" / "Harvey C. Jones", which is a real eval gold answer. It was
   replaced with "Jon Smith" / "Jonathan Smith" so the judge's instructions never contain a gold
   answer. Verdict semantics are unchanged. A regression test now pins this.
+- **2026-12-08, AFTER the first full results (v2)**: every memory-based system scored at the floor
+  (2%), so ">=" comparisons between them (H3, H4) and the hops comparison (H5) came out "met" as
+  vacuous ties. The report now marks a comparison **"unresolved (floor effect)"** when both systems
+  are at or below 10% judged accuracy (H5: when 1-hop accuracy is at or below 10%). This changes
+  how results are *described*, not how any question is judged. It was added after seeing results,
+  to stop the report claiming findings it cannot support; the v2 numbers are unchanged.

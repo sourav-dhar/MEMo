@@ -8,6 +8,7 @@ from memo.eval.metrics import contains_match, mcnemar_exact, wilson
 ORDER = ["closed_book", "bm25_rag", "gold_docs", "memory_alone", "single_turn", "full_protocol"]
 MEMORY_SYSTEMS = ["memory_alone", "single_turn", "full_protocol"]
 ALPHA = 0.05
+FLOOR = 0.10  # at or below this, differences are a handful of questions, not a finding
 
 
 def _split(k: int, n: int) -> dict:
@@ -112,20 +113,16 @@ def evaluate_hypotheses(results: dict) -> list[dict]:
         diff = s[a]["acc"] - s[b]["acc"]
         holds = diff > 0 if strict else diff >= 0
         p = pairs[f"{a}__vs__{b}"]["p"]
-        if not holds:
+        evidence = f"{a} {s[a]['acc']:.0%} vs {b} {s[b]['acc']:.0%}, McNemar p={p:.3f}"
+        if max(s[a]["acc"], s[b]["acc"]) <= FLOOR:
+            status, evidence = "unresolved (floor effect)", f"both at the floor: {evidence}"
+        elif not holds:
             status = "not met"
         elif strict and p >= ALPHA:
             status = "unresolved"
         else:
             status = "met"
-        out.append(
-            {
-                "id": hid,
-                "text": text,
-                "status": status,
-                "evidence": f"{a} {s[a]['acc']:.0%} vs {b} {s[b]['acc']:.0%}, McNemar p={p:.3f}",
-            }
-        )
+        out.append({"id": hid, "text": text, "status": status, "evidence": evidence})
 
     if need(
         "H1", "full_protocol beats closed_book by >= 15 points", ["full_protocol", "closed_book"]
@@ -150,14 +147,16 @@ def evaluate_hypotheses(results: dict) -> list[dict]:
     if not present:
         out.append(_na("H5", text5, MEMORY_SYSTEMS))
     else:
-        ok = all(s[m]["by_hops"]["2+"]["acc"] < s[m]["by_hops"]["1"]["acc"] for m in present)
         ev = "; ".join(
             f"{m}: 1-hop {s[m]['by_hops']['1']['acc']:.0%} vs 2+ {s[m]['by_hops']['2+']['acc']:.0%}"
             for m in present
         )
-        out.append(
-            {"id": "H5", "text": text5, "status": "met" if ok else "not met", "evidence": ev}
-        )
+        if all(s[m]["by_hops"]["1"]["acc"] <= FLOOR for m in present):
+            status = "unresolved (floor effect)"
+        else:
+            ok = all(s[m]["by_hops"]["2+"]["acc"] < s[m]["by_hops"]["1"]["acc"] for m in present)
+            status = "met" if ok else "not met"
+        out.append({"id": "H5", "text": text5, "status": status, "evidence": ev})
 
     if need(
         "H6", "memory_alone hallucinates on >= 70% of unanswerable questions", ["memory_alone"]
