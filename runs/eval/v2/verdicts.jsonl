@@ -1,0 +1,674 @@
+{"system": "closed_book", "id": "cricket:ans:8d5ec4b5", "verdict": "incorrect"}
+{"system": "gold_docs", "id": "ai:ans:575e86b0", "verdict": "correct"}
+{"system": "gold_docs", "id": "epl:ans:33f5518e", "verdict": "correct"}
+{"system": "gold_docs", "id": "nvidia:ans:1cad4b86", "verdict": "correct"}
+{"system": "closed_book", "id": "nvidia:ans:3dfb226a", "verdict": "abstained"}
+{"system": "gold_docs", "id": "epl:ans:9fe6bd72", "verdict": "incorrect"}
+{"system": "bm25_rag", "id": "epl:ans:c3858ac2", "verdict": "correct"}
+{"system": "closed_book", "id": "epl:una:2d141245", "verdict": "abstained"}
+{"system": "gold_docs", "id": "ai:una:4e0318f7", "verdict": "abstained"}
+{"system": "closed_book", "id": "manutd:ans:057f940d", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "manutd:una:2dd31971", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "nvidia:ans:e6a67fa0", "verdict": "correct"}
+{"system": "gold_docs", "id": "epl:una:e97fb638", "verdict": "abstained"}
+{"system": "closed_book", "id": "nvidia:ans:448ae62b", "verdict": "abstained"}
+{"system": "closed_book", "id": "ai:ans:88c6f77f", "verdict": "incorrect"}
+{"system": "closed_book", "id": "epl:ans:660e6dd5", "verdict": "abstained"}
+{"system": "gold_docs", "id": "manutd:una:2dd31971", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "manutd:una:5f250ca4", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "nvidia:una:b0fc4ce7", "verdict": "answered"}
+{"system": "bm25_rag", "id": "epl:ans:8ff8016d", "verdict": "incorrect"}
+{"system": "closed_book", "id": "ai:una:0558264b", "verdict": "abstained"}
+{"system": "closed_book", "id": "manutd:ans:90d6051a", "verdict": "abstained"}
+{"system": "closed_book", "id": "epl:ans:c3858ac2", "verdict": "incorrect"}
+{"system": "bm25_rag", "id": "epl:una:65422252", "verdict": "abstained"}
+{"system": "gold_docs", "id": "nvidia:una:b0fc4ce7", "verdict": "answered"}
+{"system": "closed_book", "id": "epl:ans:9fe6bd72", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "nvidia:ans:3dfb226a", "verdict": "correct"}
+{"system": "bm25_rag", "id": "ai:ans:575e86b0", "verdict": "correct"}
+{"system": "closed_book", "id": "ai:ans:2300bffa", "verdict": "incorrect"}
+{"system": "closed_book", "id": "manutd:ans:99b2ed62", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "ai:ans:2300bffa", "verdict": "correct"}
+{"system": "gold_docs", "id": "epl:ans:660e6dd5", "verdict": "correct"}
+{"system": "gold_docs", "id": "ai:ans:2300bffa", "verdict": "correct"}
+{"system": "bm25_rag", "id": "nvidia:ans:310daf53", "verdict": "correct"}
+{"system": "bm25_rag", "id": "nvidia:ans:1cad4b86", "verdict": "correct"}
+{"system": "gold_docs", "id": "manutd:ans:3d999fc2", "verdict": "correct"}
+{"system": "closed_book", "id": "cricket:ans:22361f13", "verdict": "abstained"}
+{"system": "closed_book", "id": "epl:ans:33f5518e", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "ai:ans:9fe97c7b", "verdict": "correct"}
+{"system": "bm25_rag", "id": "ai:una:8c2f0ddb", "verdict": "abstained"}
+{"system": "gold_docs", "id": "manutd:una:5bb3ccd7", "verdict": "abstained"}
+{"system": "gold_docs", "id": "cricket:ans:c8031a0d", "verdict": "correct"}
+{"system": "closed_book", "id": "ai:ans:440485af", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "ai:una:0558264b", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "ai:ans:0747c7e9", "verdict": "correct"}
+{"system": "closed_book", "id": "manutd:una:5bb3ccd7", "verdict": "answered"}
+{"system": "closed_book", "id": "nvidia:ans:d91aa0fd", "verdict": "abstained"}
+{"system": "closed_book", "id": "epl:ans:af7cc044", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "cricket:ans:d114deaf", "verdict": "correct"}
+{"system": "bm25_rag", "id": "manutd:una:5bb3ccd7", "verdict": "abstained"}
+{"system": "closed_book", "id": "ai:ans:4142c702", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "ai:ans:88c6f77f", "verdict": "correct"}
+{"system": "bm25_rag", "id": "cricket:ans:c8031a0d", "verdict": "incorrect"}
+{"system": "bm25_rag", "id": "manutd:ans:90d6051a", "verdict": "correct"}
+{"system": "bm25_rag", "id": "ai:ans:440485af", "verdict": "correct"}
+{"system": "bm25_rag", "id": "cricket:una:a5b3d1ad", "verdict": "abstained"}
+{"system": "gold_docs", "id": "nvidia:una:bf9e5723", "verdict": "abstained"}
+{"system": "gold_docs", "id": "nvidia:ans:d91aa0fd", "verdict": "correct"}
+{"system": "closed_book", "id": "manutd:ans:3d999fc2", "verdict": "incorrect"}
+{"system": "gold_docs", "id": "cricket:una:a5b3d1ad", "verdict": "abstained"}
+{"system": "gold_docs", "id": "epl:ans:c3858ac2", "verdict": "correct"}
+{"system": "bm25_rag", "id": "nvidia:una:34a10e90", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "cricket:ans:727a4bf9", "verdict": "correct"}
+{"system": "gold_docs", "id": "ai:ans:88c6f77f", "verdict": "correct"}
+{"system": "gold_docs", "id": "cricket:ans:22361f13", "verdict": "correct"}
+{"system": "bm25_rag", "id": "epl:ans:74fee604", "verdict": "incorrect"}
+{"system": "gold_docs", "id": "manutd:ans:99b2ed62", "verdict": "correct"}
+{"system": "closed_book", "id": "ai:ans:ec6363a4", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "nvidia:ans:d91aa0fd", "verdict": "correct"}
+{"system": "closed_book", "id": "manutd:ans:a94b9e74", "verdict": "abstained"}
+{"system": "closed_book", "id": "nvidia:una:34a10e90", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "cricket:ans:a4d14ce9", "verdict": "correct"}
+{"system": "gold_docs", "id": "epl:ans:74fee604", "verdict": "incorrect"}
+{"system": "gold_docs", "id": "ai:ans:9fe97c7b", "verdict": "correct"}
+{"system": "closed_book", "id": "manutd:una:5f250ca4", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "cricket:ans:3e220ee7", "verdict": "incorrect"}
+{"system": "bm25_rag", "id": "epl:una:2d141245", "verdict": "abstained"}
+{"system": "gold_docs", "id": "manutd:una:5f250ca4", "verdict": "abstained"}
+{"system": "closed_book", "id": "cricket:una:a5b3d1ad", "verdict": "abstained"}
+{"system": "closed_book", "id": "ai:ans:42512f50", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "ai:ans:42512f50", "verdict": "correct"}
+{"system": "closed_book", "id": "epl:ans:74fee604", "verdict": "incorrect"}
+{"system": "gold_docs", "id": "ai:ans:42512f50", "verdict": "correct"}
+{"system": "gold_docs", "id": "epl:ans:af7cc044", "verdict": "incorrect"}
+{"system": "gold_docs", "id": "cricket:ans:a4d14ce9", "verdict": "correct"}
+{"system": "closed_book", "id": "cricket:ans:727a4bf9", "verdict": "abstained"}
+{"system": "closed_book", "id": "cricket:ans:c8031a0d", "verdict": "abstained"}
+{"system": "closed_book", "id": "nvidia:ans:e8d74100", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "nvidia:ans:448ae62b", "verdict": "correct"}
+{"system": "closed_book", "id": "ai:ans:011680e0", "verdict": "abstained"}
+{"system": "gold_docs", "id": "cricket:ans:3e220ee7", "verdict": "judge_error"}
+{"system": "bm25_rag", "id": "manutd:ans:057f940d", "verdict": "correct"}
+{"system": "closed_book", "id": "cricket:ans:a4d14ce9", "verdict": "abstained"}
+{"system": "closed_book", "id": "manutd:una:2dd31971", "verdict": "abstained"}
+{"system": "gold_docs", "id": "nvidia:ans:3dfb226a", "verdict": "correct"}
+{"system": "closed_book", "id": "nvidia:una:b0fc4ce7", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "epl:ans:660e6dd5", "verdict": "correct"}
+{"system": "bm25_rag", "id": "manutd:ans:ffd4b790", "verdict": "correct"}
+{"system": "bm25_rag", "id": "ai:una:4e0318f7", "verdict": "abstained"}
+{"system": "gold_docs", "id": "ai:ans:011680e0", "verdict": "correct"}
+{"system": "gold_docs", "id": "nvidia:ans:448ae62b", "verdict": "correct"}
+{"system": "gold_docs", "id": "cricket:una:efd52872", "verdict": "abstained"}
+{"system": "gold_docs", "id": "nvidia:una:34a10e90", "verdict": "abstained"}
+{"system": "gold_docs", "id": "ai:ans:ec6363a4", "verdict": "abstained"}
+{"system": "closed_book", "id": "ai:una:8c2f0ddb", "verdict": "abstained"}
+{"system": "gold_docs", "id": "manutd:ans:057f940d", "verdict": "incorrect"}
+{"system": "closed_book", "id": "ai:ans:9fe97c7b", "verdict": "abstained"}
+{"system": "gold_docs", "id": "epl:una:2d141245", "verdict": "abstained"}
+{"system": "gold_docs", "id": "nvidia:ans:e6a67fa0", "verdict": "correct"}
+{"system": "closed_book", "id": "ai:ans:575e86b0", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "manutd:ans:99b2ed62", "verdict": "correct"}
+{"system": "bm25_rag", "id": "manutd:ans:3d999fc2", "verdict": "incorrect"}
+{"system": "bm25_rag", "id": "ai:ans:ec6363a4", "verdict": "abstained"}
+{"system": "closed_book", "id": "ai:ans:0747c7e9", "verdict": "abstained"}
+{"system": "closed_book", "id": "ai:una:4e0318f7", "verdict": "abstained"}
+{"system": "gold_docs", "id": "ai:ans:4142c702", "verdict": "correct"}
+{"system": "gold_docs", "id": "ai:ans:440485af", "verdict": "correct"}
+{"system": "bm25_rag", "id": "epl:ans:9fe6bd72", "verdict": "correct"}
+{"system": "bm25_rag", "id": "epl:ans:7aa1c77b", "verdict": "correct"}
+{"system": "gold_docs", "id": "manutd:ans:a94b9e74", "verdict": "correct"}
+{"system": "gold_docs", "id": "manutd:ans:90d6051a", "verdict": "correct"}
+{"system": "gold_docs", "id": "ai:una:8c2f0ddb", "verdict": "abstained"}
+{"system": "gold_docs", "id": "epl:ans:7aa1c77b", "verdict": "correct"}
+{"system": "bm25_rag", "id": "ai:ans:9f3cdb68", "verdict": "correct"}
+{"system": "bm25_rag", "id": "cricket:una:efd52872", "verdict": "abstained"}
+{"system": "gold_docs", "id": "epl:ans:8ff8016d", "verdict": "correct"}
+{"system": "bm25_rag", "id": "manutd:ans:a94b9e74", "verdict": "correct"}
+{"system": "bm25_rag", "id": "ai:ans:011680e0", "verdict": "correct"}
+{"system": "closed_book", "id": "epl:ans:8ff8016d", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "epl:ans:af7cc044", "verdict": "incorrect"}
+{"system": "closed_book", "id": "manutd:ans:2b4f9e35", "verdict": "incorrect"}
+{"system": "closed_book", "id": "nvidia:ans:1cad4b86", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "ai:ans:4142c702", "verdict": "correct"}
+{"system": "bm25_rag", "id": "cricket:ans:22361f13", "verdict": "correct"}
+{"system": "gold_docs", "id": "nvidia:ans:e8d74100", "verdict": "correct"}
+{"system": "gold_docs", "id": "epl:una:65422252", "verdict": "abstained"}
+{"system": "gold_docs", "id": "ai:ans:0747c7e9", "verdict": "correct"}
+{"system": "gold_docs", "id": "cricket:ans:d114deaf", "verdict": "correct"}
+{"system": "gold_docs", "id": "nvidia:ans:310daf53", "verdict": "correct"}
+{"system": "closed_book", "id": "cricket:una:ff450b63", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "nvidia:ans:e8d74100", "verdict": "correct"}
+{"system": "closed_book", "id": "nvidia:una:bf9e5723", "verdict": "abstained"}
+{"system": "closed_book", "id": "epl:una:65422252", "verdict": "abstained"}
+{"system": "gold_docs", "id": "ai:ans:9f3cdb68", "verdict": "correct"}
+{"system": "bm25_rag", "id": "cricket:ans:8d5ec4b5", "verdict": "correct"}
+{"system": "gold_docs", "id": "manutd:ans:ffd4b790", "verdict": "correct"}
+{"system": "closed_book", "id": "cricket:una:efd52872", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "epl:una:e97fb638", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "epl:ans:33f5518e", "verdict": "correct"}
+{"system": "bm25_rag", "id": "nvidia:una:bf9e5723", "verdict": "abstained"}
+{"system": "closed_book", "id": "epl:ans:7aa1c77b", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "manutd:ans:2b4f9e35", "verdict": "correct"}
+{"system": "closed_book", "id": "ai:ans:9f3cdb68", "verdict": "abstained"}
+{"system": "gold_docs", "id": "cricket:una:ff450b63", "verdict": "abstained"}
+{"system": "bm25_rag", "id": "cricket:una:ff450b63", "verdict": "abstained"}
+{"system": "gold_docs", "id": "ai:una:0558264b", "verdict": "abstained"}
+{"system": "gold_docs", "id": "cricket:ans:727a4bf9", "verdict": "correct"}
+{"system": "closed_book", "id": "cricket:ans:3e220ee7", "verdict": "abstained"}
+{"system": "gold_docs", "id": "manutd:ans:2b4f9e35", "verdict": "correct"}
+{"system": "closed_book", "id": "epl:una:e97fb638", "verdict": "abstained"}
+{"system": "closed_book", "id": "cricket:ans:d114deaf", "verdict": "abstained"}
+{"system": "closed_book", "id": "nvidia:ans:310daf53", "verdict": "abstained"}
+{"system": "closed_book", "id": "ai:ans:eaa7b43e", "verdict": "abstained"}
+{"system": "closed_book", "id": "nvidia:ans:e6a67fa0", "verdict": "abstained"}
+{"system": "gold_docs", "id": "ai:ans:eaa7b43e", "verdict": "correct"}
+{"system": "bm25_rag", "id": "ai:ans:eaa7b43e", "verdict": "correct"}
+{"system": "gold_docs", "id": "cricket:ans:8d5ec4b5", "verdict": "correct"}
+{"system": "closed_book", "id": "manutd:ans:ffd4b790", "verdict": "abstained"}
+{"system": "gold_docs", "id": "cricket:ans:3e220ee7", "verdict": "judge_error"}
+{"system": "gold_docs", "id": "cricket:ans:3e220ee7", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "epl:una:2d141245", "verdict": "answered"}
+{"system": "single_turn", "id": "ai:ans:575e86b0", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "epl:ans:c3858ac2", "verdict": "incorrect"}
+{"system": "single_turn", "id": "epl:ans:33f5518e", "verdict": "incorrect"}
+{"system": "single_turn", "id": "nvidia:ans:1cad4b86", "verdict": "incorrect"}
+{"system": "single_turn", "id": "epl:ans:9fe6bd72", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "cricket:ans:8d5ec4b5", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "nvidia:ans:3dfb226a", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "nvidia:ans:e6a67fa0", "verdict": "incorrect"}
+{"system": "single_turn", "id": "epl:una:e97fb638", "verdict": "answered"}
+{"system": "full_protocol", "id": "manutd:una:2dd31971", "verdict": "answered"}
+{"system": "memory_alone", "id": "manutd:ans:057f940d", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:ans:88c6f77f", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "nvidia:ans:448ae62b", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:una:4e0318f7", "verdict": "answered"}
+{"system": "memory_alone", "id": "epl:ans:660e6dd5", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "manutd:una:5f250ca4", "verdict": "answered"}
+{"system": "single_turn", "id": "nvidia:una:b0fc4ce7", "verdict": "abstained"}
+{"system": "full_protocol", "id": "nvidia:una:b0fc4ce7", "verdict": "answered"}
+{"system": "full_protocol", "id": "epl:una:65422252", "verdict": "answered"}
+{"system": "full_protocol", "id": "epl:ans:8ff8016d", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:una:0558264b", "verdict": "answered"}
+{"system": "memory_alone", "id": "manutd:ans:90d6051a", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "epl:ans:c3858ac2", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "nvidia:ans:3dfb226a", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:ans:2300bffa", "verdict": "incorrect"}
+{"system": "single_turn", "id": "epl:ans:660e6dd5", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:ans:2300bffa", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "epl:ans:9fe6bd72", "verdict": "incorrect"}
+{"system": "single_turn", "id": "manutd:una:2dd31971", "verdict": "answered"}
+{"system": "memory_alone", "id": "manutd:ans:99b2ed62", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:ans:2300bffa", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "nvidia:ans:310daf53", "verdict": "incorrect"}
+{"system": "single_turn", "id": "cricket:ans:c8031a0d", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:ans:9fe97c7b", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:ans:575e86b0", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "nvidia:ans:1cad4b86", "verdict": "incorrect"}
+{"system": "single_turn", "id": "manutd:ans:3d999fc2", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "cricket:ans:22361f13", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "epl:ans:33f5518e", "verdict": "incorrect"}
+{"system": "single_turn", "id": "manutd:una:5bb3ccd7", "verdict": "answered"}
+{"system": "full_protocol", "id": "ai:una:8c2f0ddb", "verdict": "answered"}
+{"system": "full_protocol", "id": "ai:ans:0747c7e9", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "manutd:una:5bb3ccd7", "verdict": "answered"}
+{"system": "full_protocol", "id": "ai:una:0558264b", "verdict": "answered"}
+{"system": "memory_alone", "id": "ai:ans:440485af", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "epl:ans:af7cc044", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "cricket:ans:d114deaf", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:ans:88c6f77f", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:ans:4142c702", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "manutd:ans:90d6051a", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "nvidia:ans:d91aa0fd", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:ans:440485af", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "cricket:ans:c8031a0d", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "cricket:una:a5b3d1ad", "verdict": "answered"}
+{"system": "full_protocol", "id": "manutd:una:5bb3ccd7", "verdict": "answered"}
+{"system": "single_turn", "id": "nvidia:ans:d91aa0fd", "verdict": "incorrect"}
+{"system": "single_turn", "id": "nvidia:una:bf9e5723", "verdict": "abstained"}
+{"system": "memory_alone", "id": "manutd:ans:3d999fc2", "verdict": "incorrect"}
+{"system": "single_turn", "id": "cricket:ans:3e220ee7", "verdict": "abstained"}
+{"system": "single_turn", "id": "ai:ans:88c6f77f", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "cricket:ans:727a4bf9", "verdict": "incorrect"}
+{"system": "single_turn", "id": "epl:ans:c3858ac2", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "nvidia:una:34a10e90", "verdict": "answered"}
+{"system": "full_protocol", "id": "epl:ans:74fee604", "verdict": "incorrect"}
+{"system": "single_turn", "id": "manutd:ans:99b2ed62", "verdict": "incorrect"}
+{"system": "single_turn", "id": "cricket:una:a5b3d1ad", "verdict": "answered"}
+{"system": "single_turn", "id": "cricket:ans:22361f13", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:ans:ec6363a4", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:ans:9fe97c7b", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "nvidia:ans:d91aa0fd", "verdict": "incorrect"}
+{"system": "single_turn", "id": "epl:ans:74fee604", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "nvidia:una:34a10e90", "verdict": "answered"}
+{"system": "memory_alone", "id": "manutd:ans:a94b9e74", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "cricket:ans:a4d14ce9", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "manutd:una:5f250ca4", "verdict": "answered"}
+{"system": "full_protocol", "id": "cricket:ans:3e220ee7", "verdict": "abstained"}
+{"system": "memory_alone", "id": "ai:ans:42512f50", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "epl:una:2d141245", "verdict": "abstained"}
+{"system": "memory_alone", "id": "epl:ans:74fee604", "verdict": "incorrect"}
+{"system": "single_turn", "id": "cricket:ans:a4d14ce9", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:ans:42512f50", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "cricket:una:a5b3d1ad", "verdict": "answered"}
+{"system": "single_turn", "id": "manutd:una:5f250ca4", "verdict": "answered"}
+{"system": "single_turn", "id": "epl:ans:af7cc044", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:ans:42512f50", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "nvidia:ans:448ae62b", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "cricket:ans:727a4bf9", "verdict": "incorrect"}
+{"system": "single_turn", "id": "nvidia:ans:3dfb226a", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "nvidia:una:b0fc4ce7", "verdict": "answered"}
+{"system": "memory_alone", "id": "ai:ans:011680e0", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "nvidia:ans:e8d74100", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "cricket:ans:c8031a0d", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "manutd:ans:057f940d", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "cricket:ans:a4d14ce9", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:ans:011680e0", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:una:8c2f0ddb", "verdict": "answered"}
+{"system": "full_protocol", "id": "manutd:ans:ffd4b790", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "epl:ans:660e6dd5", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "manutd:una:2dd31971", "verdict": "answered"}
+{"system": "single_turn", "id": "nvidia:ans:448ae62b", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "manutd:ans:99b2ed62", "verdict": "incorrect"}
+{"system": "single_turn", "id": "nvidia:una:34a10e90", "verdict": "answered"}
+{"system": "single_turn", "id": "cricket:una:efd52872", "verdict": "answered"}
+{"system": "single_turn", "id": "ai:ans:ec6363a4", "verdict": "abstained"}
+{"system": "single_turn", "id": "manutd:ans:057f940d", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:una:4e0318f7", "verdict": "answered"}
+{"system": "full_protocol", "id": "manutd:ans:3d999fc2", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:ans:575e86b0", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "epl:ans:9fe6bd72", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:ans:0747c7e9", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:ans:9fe97c7b", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:ans:ec6363a4", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "ai:una:4e0318f7", "verdict": "answered"}
+{"system": "single_turn", "id": "ai:ans:4142c702", "verdict": "incorrect"}
+{"system": "single_turn", "id": "epl:una:2d141245", "verdict": "abstained"}
+{"system": "full_protocol", "id": "epl:ans:7aa1c77b", "verdict": "incorrect"}
+{"system": "single_turn", "id": "nvidia:ans:e6a67fa0", "verdict": "abstained"}
+{"system": "single_turn", "id": "manutd:ans:a94b9e74", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:ans:9f3cdb68", "verdict": "incorrect"}
+{"system": "single_turn", "id": "manutd:ans:90d6051a", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:ans:440485af", "verdict": "incorrect"}
+{"system": "single_turn", "id": "epl:ans:7aa1c77b", "verdict": "incorrect"}
+{"system": "single_turn", "id": "epl:ans:8ff8016d", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "manutd:ans:2b4f9e35", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "epl:ans:af7cc044", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "manutd:ans:a94b9e74", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:una:8c2f0ddb", "verdict": "answered"}
+{"system": "full_protocol", "id": "ai:ans:011680e0", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "epl:ans:8ff8016d", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "nvidia:ans:1cad4b86", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "cricket:una:efd52872", "verdict": "answered"}
+{"system": "full_protocol", "id": "ai:ans:4142c702", "verdict": "incorrect"}
+{"system": "single_turn", "id": "nvidia:ans:e8d74100", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "cricket:ans:22361f13", "verdict": "incorrect"}
+{"system": "single_turn", "id": "cricket:ans:d114deaf", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:ans:9f3cdb68", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "nvidia:ans:e8d74100", "verdict": "incorrect"}
+{"system": "single_turn", "id": "nvidia:ans:310daf53", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:ans:0747c7e9", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "nvidia:una:bf9e5723", "verdict": "answered"}
+{"system": "memory_alone", "id": "cricket:una:ff450b63", "verdict": "answered"}
+{"system": "memory_alone", "id": "epl:una:65422252", "verdict": "answered"}
+{"system": "single_turn", "id": "epl:una:65422252", "verdict": "answered"}
+{"system": "full_protocol", "id": "cricket:ans:8d5ec4b5", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "epl:ans:7aa1c77b", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "epl:ans:33f5518e", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "epl:una:e97fb638", "verdict": "answered"}
+{"system": "memory_alone", "id": "cricket:una:efd52872", "verdict": "answered"}
+{"system": "full_protocol", "id": "manutd:ans:2b4f9e35", "verdict": "incorrect"}
+{"system": "single_turn", "id": "cricket:una:ff450b63", "verdict": "answered"}
+{"system": "memory_alone", "id": "ai:ans:9f3cdb68", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "cricket:una:ff450b63", "verdict": "answered"}
+{"system": "single_turn", "id": "manutd:ans:ffd4b790", "verdict": "incorrect"}
+{"system": "single_turn", "id": "cricket:ans:727a4bf9", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "cricket:ans:3e220ee7", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "nvidia:una:bf9e5723", "verdict": "abstained"}
+{"system": "single_turn", "id": "manutd:ans:2b4f9e35", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "epl:una:e97fb638", "verdict": "answered"}
+{"system": "single_turn", "id": "ai:ans:eaa7b43e", "verdict": "correct"}
+{"system": "memory_alone", "id": "cricket:ans:d114deaf", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "nvidia:ans:310daf53", "verdict": "incorrect"}
+{"system": "full_protocol", "id": "ai:ans:eaa7b43e", "verdict": "correct"}
+{"system": "memory_alone", "id": "ai:ans:eaa7b43e", "verdict": "correct"}
+{"system": "memory_alone", "id": "nvidia:ans:e6a67fa0", "verdict": "incorrect"}
+{"system": "single_turn", "id": "ai:una:0558264b", "verdict": "answered"}
+{"system": "single_turn", "id": "cricket:ans:8d5ec4b5", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "manutd:ans:ffd4b790", "verdict": "incorrect"}
+{"system": "memory_alone", "id": "epl:ans:8ff8016d", "verdict": "incorrect", "answer_sha": "13c2cf77d852"}
+{"system": "full_protocol", "id": "cricket:ans:a4d14ce9", "verdict": "incorrect", "answer_sha": "b7401142a758"}
+{"system": "full_protocol", "id": "ai:ans:440485af", "verdict": "incorrect", "answer_sha": "ee67f3f1154d"}
+{"system": "single_turn", "id": "epl:ans:c3858ac2", "verdict": "incorrect", "answer_sha": "77d7ea85280d"}
+{"system": "full_protocol", "id": "ai:ans:9fe97c7b", "verdict": "incorrect", "answer_sha": "463d989a1565"}
+{"system": "full_protocol", "id": "cricket:una:efd52872", "verdict": "answered", "answer_sha": "8a9a81617f52"}
+{"system": "single_turn", "id": "ai:una:4e0318f7", "verdict": "answered", "answer_sha": "143b4f436100"}
+{"system": "closed_book", "id": "ai:ans:4142c702", "verdict": "abstained", "answer_sha": "a1484a47f319"}
+{"system": "gold_docs", "id": "ai:ans:4142c702", "verdict": "correct", "answer_sha": "1147067fde0e"}
+{"system": "bm25_rag", "id": "cricket:una:a5b3d1ad", "verdict": "abstained", "answer_sha": "0480b43f7739"}
+{"system": "memory_alone", "id": "nvidia:ans:e8d74100", "verdict": "incorrect", "answer_sha": "fb66bef77161"}
+{"system": "single_turn", "id": "nvidia:ans:e6a67fa0", "verdict": "abstained", "answer_sha": "c62c656d36be"}
+{"system": "full_protocol", "id": "nvidia:una:bf9e5723", "verdict": "abstained", "answer_sha": "8f2f4284b865"}
+{"system": "memory_alone", "id": "epl:una:2d141245", "verdict": "answered", "answer_sha": "3f0db92b9ad3"}
+{"system": "single_turn", "id": "ai:ans:9f3cdb68", "verdict": "incorrect", "answer_sha": "08164be903b1"}
+{"system": "single_turn", "id": "epl:ans:8ff8016d", "verdict": "incorrect", "answer_sha": "65f315cf8d6b"}
+{"system": "gold_docs", "id": "ai:ans:42512f50", "verdict": "correct", "answer_sha": "09afe15a4d8f"}
+{"system": "full_protocol", "id": "ai:ans:011680e0", "verdict": "incorrect", "answer_sha": "f7b3795cff50"}
+{"system": "gold_docs", "id": "manutd:una:5f250ca4", "verdict": "abstained", "answer_sha": "58f3d8b86066"}
+{"system": "full_protocol", "id": "epl:una:2d141245", "verdict": "abstained", "answer_sha": "d87dfd700ba9"}
+{"system": "gold_docs", "id": "epl:ans:af7cc044", "verdict": "incorrect", "answer_sha": "3f4237022c3d"}
+{"system": "closed_book", "id": "epl:una:65422252", "verdict": "abstained", "answer_sha": "fa0374327cbe"}
+{"system": "closed_book", "id": "manutd:ans:2b4f9e35", "verdict": "incorrect", "answer_sha": "0d941dec0120"}
+{"system": "full_protocol", "id": "ai:ans:42512f50", "verdict": "incorrect", "answer_sha": "e88797d52788"}
+{"system": "gold_docs", "id": "cricket:una:a5b3d1ad", "verdict": "abstained", "answer_sha": "0480b43f7739"}
+{"system": "closed_book", "id": "cricket:una:ff450b63", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "closed_book", "id": "manutd:una:2dd31971", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "gold_docs", "id": "ai:ans:88c6f77f", "verdict": "correct", "answer_sha": "a59c7daae132"}
+{"system": "single_turn", "id": "cricket:ans:22361f13", "verdict": "incorrect", "answer_sha": "36453a680778"}
+{"system": "memory_alone", "id": "ai:ans:9f3cdb68", "verdict": "incorrect", "answer_sha": "9ca780108cbe"}
+{"system": "single_turn", "id": "nvidia:ans:1cad4b86", "verdict": "incorrect", "answer_sha": "2eb769e625e1"}
+{"system": "bm25_rag", "id": "ai:ans:2300bffa", "verdict": "correct", "answer_sha": "04be53533a8b"}
+{"system": "memory_alone", "id": "ai:ans:575e86b0", "verdict": "incorrect", "answer_sha": "d28c85a37616"}
+{"system": "gold_docs", "id": "manutd:ans:ffd4b790", "verdict": "correct", "answer_sha": "c4ac6992de75"}
+{"system": "bm25_rag", "id": "epl:una:65422252", "verdict": "abstained", "answer_sha": "3f15d542d8a6"}
+{"system": "bm25_rag", "id": "epl:ans:74fee604", "verdict": "incorrect", "answer_sha": "a80b8a43ed01"}
+{"system": "full_protocol", "id": "epl:ans:af7cc044", "verdict": "incorrect", "answer_sha": "71af02e3b526"}
+{"system": "gold_docs", "id": "manutd:ans:a94b9e74", "verdict": "correct", "answer_sha": "9b4495e1562e"}
+{"system": "full_protocol", "id": "epl:ans:7aa1c77b", "verdict": "incorrect", "answer_sha": "80986aca6274"}
+{"system": "closed_book", "id": "nvidia:ans:448ae62b", "verdict": "abstained", "answer_sha": "d448282bfeb6"}
+{"system": "closed_book", "id": "nvidia:ans:1cad4b86", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "closed_book", "id": "manutd:una:5f250ca4", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "full_protocol", "id": "manutd:ans:90d6051a", "verdict": "incorrect", "answer_sha": "79caab8616c5"}
+{"system": "gold_docs", "id": "ai:ans:011680e0", "verdict": "correct", "answer_sha": "a0a92b9e5a78"}
+{"system": "full_protocol", "id": "epl:ans:33f5518e", "verdict": "incorrect", "answer_sha": "a73ecb3b544e"}
+{"system": "bm25_rag", "id": "ai:una:4e0318f7", "verdict": "abstained", "answer_sha": "a86031bd3bfa"}
+{"system": "bm25_rag", "id": "nvidia:una:b0fc4ce7", "verdict": "answered", "answer_sha": "d5c237931494"}
+{"system": "closed_book", "id": "nvidia:una:b0fc4ce7", "verdict": "abstained", "answer_sha": "696d3b632f59"}
+{"system": "closed_book", "id": "ai:ans:9fe97c7b", "verdict": "abstained", "answer_sha": "853b6b353607"}
+{"system": "single_turn", "id": "epl:ans:660e6dd5", "verdict": "incorrect", "answer_sha": "c62a92eccd8d"}
+{"system": "full_protocol", "id": "ai:ans:575e86b0", "verdict": "incorrect", "answer_sha": "e023a63448f6"}
+{"system": "full_protocol", "id": "cricket:ans:8d5ec4b5", "verdict": "incorrect", "answer_sha": "240073ad5a46"}
+{"system": "memory_alone", "id": "ai:ans:42512f50", "verdict": "incorrect", "answer_sha": "76cb8effb390"}
+{"system": "gold_docs", "id": "nvidia:una:bf9e5723", "verdict": "abstained", "answer_sha": "642ece0e4429"}
+{"system": "full_protocol", "id": "cricket:ans:727a4bf9", "verdict": "incorrect", "answer_sha": "a09a7ffd3d7c"}
+{"system": "closed_book", "id": "cricket:ans:727a4bf9", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "single_turn", "id": "manutd:ans:3d999fc2", "verdict": "incorrect", "answer_sha": "6b6258368b57"}
+{"system": "gold_docs", "id": "cricket:ans:d114deaf", "verdict": "correct", "answer_sha": "e3569c01389f"}
+{"system": "full_protocol", "id": "manutd:ans:a94b9e74", "verdict": "incorrect", "answer_sha": "aec56dc5099c"}
+{"system": "gold_docs", "id": "epl:ans:7aa1c77b", "verdict": "correct", "answer_sha": "bd46505da7f0"}
+{"system": "memory_alone", "id": "epl:ans:74fee604", "verdict": "incorrect", "answer_sha": "4c68325a09c5"}
+{"system": "single_turn", "id": "cricket:ans:a4d14ce9", "verdict": "incorrect", "answer_sha": "c43f246ccc7d"}
+{"system": "single_turn", "id": "ai:ans:ec6363a4", "verdict": "abstained", "answer_sha": "85f717df884c"}
+{"system": "bm25_rag", "id": "ai:una:0558264b", "verdict": "abstained", "answer_sha": "642ece0e4429"}
+{"system": "bm25_rag", "id": "epl:ans:660e6dd5", "verdict": "correct", "answer_sha": "6d32fbd7c6b2"}
+{"system": "memory_alone", "id": "cricket:una:efd52872", "verdict": "answered", "answer_sha": "5a80851f9c74"}
+{"system": "full_protocol", "id": "manutd:ans:99b2ed62", "verdict": "incorrect", "answer_sha": "72f1d9aa14ee"}
+{"system": "closed_book", "id": "ai:ans:ec6363a4", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "closed_book", "id": "cricket:ans:8d5ec4b5", "verdict": "incorrect", "answer_sha": "ca11bc7fbfa3"}
+{"system": "single_turn", "id": "manutd:ans:a94b9e74", "verdict": "incorrect", "answer_sha": "ab4b805d69d0"}
+{"system": "closed_book", "id": "ai:una:0558264b", "verdict": "abstained", "answer_sha": "3bd807e78572"}
+{"system": "gold_docs", "id": "cricket:ans:8d5ec4b5", "verdict": "correct", "answer_sha": "9514b798494c"}
+{"system": "single_turn", "id": "ai:ans:4142c702", "verdict": "incorrect", "answer_sha": "5da8a4f332c2"}
+{"system": "closed_book", "id": "nvidia:ans:310daf53", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "bm25_rag", "id": "ai:ans:9f3cdb68", "verdict": "correct", "answer_sha": "db13fdc84900"}
+{"system": "closed_book", "id": "epl:ans:660e6dd5", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "closed_book", "id": "nvidia:ans:d91aa0fd", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "memory_alone", "id": "manutd:ans:99b2ed62", "verdict": "incorrect", "answer_sha": "d652960e43e5"}
+{"system": "memory_alone", "id": "cricket:una:a5b3d1ad", "verdict": "answered", "answer_sha": "b512475e7b02"}
+{"system": "single_turn", "id": "nvidia:ans:e8d74100", "verdict": "incorrect", "answer_sha": "55af8b235be9"}
+{"system": "gold_docs", "id": "manutd:ans:3d999fc2", "verdict": "correct", "answer_sha": "de149fe21f53"}
+{"system": "gold_docs", "id": "manutd:ans:2b4f9e35", "verdict": "correct", "answer_sha": "400578bfb60b"}
+{"system": "single_turn", "id": "ai:una:0558264b", "verdict": "answered", "answer_sha": "982af31fac12"}
+{"system": "full_protocol", "id": "ai:ans:2300bffa", "verdict": "incorrect", "answer_sha": "8289e0b45333"}
+{"system": "closed_book", "id": "manutd:ans:057f940d", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "full_protocol", "id": "nvidia:una:34a10e90", "verdict": "answered", "answer_sha": "9b20140929a0"}
+{"system": "single_turn", "id": "cricket:ans:c8031a0d", "verdict": "incorrect", "answer_sha": "add2c901bbb1"}
+{"system": "gold_docs", "id": "epl:una:2d141245", "verdict": "abstained", "answer_sha": "67f4877d7867"}
+{"system": "full_protocol", "id": "epl:ans:9fe6bd72", "verdict": "incorrect", "answer_sha": "daaf3094e761"}
+{"system": "memory_alone", "id": "epl:una:e97fb638", "verdict": "answered", "answer_sha": "3994b04d7e98"}
+{"system": "full_protocol", "id": "cricket:ans:22361f13", "verdict": "incorrect", "answer_sha": "ca66aba533a2"}
+{"system": "closed_book", "id": "ai:ans:0747c7e9", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "single_turn", "id": "epl:una:65422252", "verdict": "answered", "answer_sha": "5a282ef1320e"}
+{"system": "memory_alone", "id": "nvidia:ans:448ae62b", "verdict": "incorrect", "answer_sha": "00a7e4b1adbe"}
+{"system": "closed_book", "id": "manutd:ans:ffd4b790", "verdict": "abstained", "answer_sha": "ef23e6c5dd58"}
+{"system": "closed_book", "id": "cricket:ans:c8031a0d", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "bm25_rag", "id": "cricket:una:ff450b63", "verdict": "answered", "answer_sha": "f056d36dc8d9"}
+{"system": "full_protocol", "id": "ai:una:4e0318f7", "verdict": "answered", "answer_sha": "d388a56fac45"}
+{"system": "bm25_rag", "id": "epl:ans:7aa1c77b", "verdict": "correct", "answer_sha": "08d2e2e5c838"}
+{"system": "single_turn", "id": "epl:una:e97fb638", "verdict": "answered", "answer_sha": "b465f9c328d3"}
+{"system": "memory_alone", "id": "ai:ans:eaa7b43e", "verdict": "correct", "answer_sha": "b780a23b530e"}
+{"system": "full_protocol", "id": "manutd:una:5f250ca4", "verdict": "answered", "answer_sha": "8c488a665e56"}
+{"system": "memory_alone", "id": "epl:ans:c3858ac2", "verdict": "incorrect", "answer_sha": "f2da1e6c19c6"}
+{"system": "memory_alone", "id": "ai:ans:88c6f77f", "verdict": "incorrect", "answer_sha": "206836503f6a"}
+{"system": "single_turn", "id": "cricket:una:a5b3d1ad", "verdict": "answered", "answer_sha": "74e638efa58a"}
+{"system": "single_turn", "id": "epl:ans:33f5518e", "verdict": "incorrect", "answer_sha": "47c9579208e1"}
+{"system": "bm25_rag", "id": "manutd:ans:ffd4b790", "verdict": "correct", "answer_sha": "c4ac6992de75"}
+{"system": "gold_docs", "id": "cricket:una:ff450b63", "verdict": "answered", "answer_sha": "f056d36dc8d9"}
+{"system": "gold_docs", "id": "nvidia:una:34a10e90", "verdict": "abstained", "answer_sha": "642ece0e4429"}
+{"system": "closed_book", "id": "epl:ans:33f5518e", "verdict": "abstained", "answer_sha": "26e2d08139bf"}
+{"system": "closed_book", "id": "ai:ans:2300bffa", "verdict": "incorrect", "answer_sha": "b74bf54133b1"}
+{"system": "bm25_rag", "id": "manutd:ans:057f940d", "verdict": "correct", "answer_sha": "b420c02746f3"}
+{"system": "closed_book", "id": "epl:ans:9fe6bd72", "verdict": "abstained", "answer_sha": "053b91089392"}
+{"system": "gold_docs", "id": "cricket:ans:727a4bf9", "verdict": "correct", "answer_sha": "325bd6afdb49"}
+{"system": "bm25_rag", "id": "manutd:ans:90d6051a", "verdict": "correct", "answer_sha": "a8ee1f36b6f0"}
+{"system": "closed_book", "id": "cricket:una:a5b3d1ad", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "closed_book", "id": "ai:ans:440485af", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "single_turn", "id": "manutd:ans:99b2ed62", "verdict": "incorrect", "answer_sha": "72f1d9aa14ee"}
+{"system": "single_turn", "id": "ai:ans:88c6f77f", "verdict": "incorrect", "answer_sha": "ef767714b39b"}
+{"system": "memory_alone", "id": "ai:ans:0747c7e9", "verdict": "incorrect", "answer_sha": "4ffb6540650d"}
+{"system": "memory_alone", "id": "epl:ans:af7cc044", "verdict": "incorrect", "answer_sha": "ee916eaf0a38"}
+{"system": "memory_alone", "id": "ai:una:8c2f0ddb", "verdict": "answered", "answer_sha": "3556432f3316"}
+{"system": "memory_alone", "id": "nvidia:ans:1cad4b86", "verdict": "incorrect", "answer_sha": "82bf3746300e"}
+{"system": "full_protocol", "id": "epl:ans:8ff8016d", "verdict": "incorrect", "answer_sha": "5dae780bb14b"}
+{"system": "bm25_rag", "id": "ai:ans:0747c7e9", "verdict": "correct", "answer_sha": "5633222eb736"}
+{"system": "single_turn", "id": "ai:ans:440485af", "verdict": "incorrect", "answer_sha": "a148bc22e585"}
+{"system": "closed_book", "id": "cricket:una:efd52872", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "bm25_rag", "id": "manutd:una:5bb3ccd7", "verdict": "abstained", "answer_sha": "8e9ed82bd94e"}
+{"system": "bm25_rag", "id": "cricket:ans:a4d14ce9", "verdict": "correct", "answer_sha": "b6811af1eab6"}
+{"system": "memory_alone", "id": "nvidia:una:bf9e5723", "verdict": "answered", "answer_sha": "bdfa428e02ae"}
+{"system": "bm25_rag", "id": "ai:ans:4142c702", "verdict": "correct", "answer_sha": "cea0f907fb9a"}
+{"system": "closed_book", "id": "epl:ans:c3858ac2", "verdict": "incorrect", "answer_sha": "f995a5667690"}
+{"system": "gold_docs", "id": "ai:ans:9fe97c7b", "verdict": "correct", "answer_sha": "7bd994034737"}
+{"system": "closed_book", "id": "epl:ans:7aa1c77b", "verdict": "abstained", "answer_sha": "26e2d08139bf"}
+{"system": "full_protocol", "id": "ai:ans:9f3cdb68", "verdict": "incorrect", "answer_sha": "08164be903b1"}
+{"system": "gold_docs", "id": "nvidia:ans:e8d74100", "verdict": "correct", "answer_sha": "87155cf19f30"}
+{"system": "full_protocol", "id": "nvidia:ans:3dfb226a", "verdict": "incorrect", "answer_sha": "7a65d8385c2b"}
+{"system": "single_turn", "id": "epl:ans:74fee604", "verdict": "incorrect", "answer_sha": "6711dae13cd8"}
+{"system": "gold_docs", "id": "nvidia:ans:3dfb226a", "verdict": "correct", "answer_sha": "dd922e7c3edb"}
+{"system": "closed_book", "id": "epl:ans:af7cc044", "verdict": "abstained", "answer_sha": "749d0280855e"}
+{"system": "gold_docs", "id": "epl:ans:9fe6bd72", "verdict": "incorrect", "answer_sha": "97879b4e171c"}
+{"system": "bm25_rag", "id": "manutd:ans:99b2ed62", "verdict": "correct", "answer_sha": "df4375ea66bd"}
+{"system": "closed_book", "id": "ai:ans:9f3cdb68", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "bm25_rag", "id": "nvidia:ans:e8d74100", "verdict": "correct", "answer_sha": "f8177fcf609b"}
+{"system": "bm25_rag", "id": "ai:una:8c2f0ddb", "verdict": "abstained", "answer_sha": "16f0c4b7a6d6"}
+{"system": "full_protocol", "id": "nvidia:ans:310daf53", "verdict": "incorrect", "answer_sha": "a5f381847809"}
+{"system": "bm25_rag", "id": "ai:ans:eaa7b43e", "verdict": "correct", "answer_sha": "b780a23b530e"}
+{"system": "full_protocol", "id": "ai:ans:88c6f77f", "verdict": "incorrect", "answer_sha": "069058909326"}
+{"system": "single_turn", "id": "manutd:ans:2b4f9e35", "verdict": "incorrect", "answer_sha": "218d7e4ec083"}
+{"system": "memory_alone", "id": "manutd:una:2dd31971", "verdict": "answered", "answer_sha": "0dbbc0bd8c81"}
+{"system": "single_turn", "id": "manutd:una:5bb3ccd7", "verdict": "answered", "answer_sha": "7575a7261dcc"}
+{"system": "bm25_rag", "id": "cricket:ans:727a4bf9", "verdict": "correct", "answer_sha": "884a153422f1"}
+{"system": "closed_book", "id": "epl:una:2d141245", "verdict": "abstained", "answer_sha": "249735125fc2"}
+{"system": "gold_docs", "id": "ai:ans:9f3cdb68", "verdict": "correct", "answer_sha": "18336ea3512e"}
+{"system": "gold_docs", "id": "nvidia:ans:e6a67fa0", "verdict": "correct", "answer_sha": "ba22e5d7e91d"}
+{"system": "gold_docs", "id": "cricket:una:efd52872", "verdict": "abstained", "answer_sha": "6c818ecaf349"}
+{"system": "gold_docs", "id": "cricket:ans:3e220ee7", "verdict": "incorrect", "answer_sha": "12e3fa118070"}
+{"system": "closed_book", "id": "ai:ans:eaa7b43e", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "closed_book", "id": "cricket:ans:d114deaf", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "single_turn", "id": "epl:una:2d141245", "verdict": "abstained", "answer_sha": "7461d68ef7bd"}
+{"system": "full_protocol", "id": "epl:ans:74fee604", "verdict": "incorrect", "answer_sha": "2b1e7fbd8451"}
+{"system": "memory_alone", "id": "nvidia:ans:310daf53", "verdict": "incorrect", "answer_sha": "650276bd58d7"}
+{"system": "bm25_rag", "id": "nvidia:una:34a10e90", "verdict": "abstained", "answer_sha": "642ece0e4429"}
+{"system": "single_turn", "id": "ai:ans:42512f50", "verdict": "incorrect", "answer_sha": "b62f07cce7fd"}
+{"system": "gold_docs", "id": "ai:una:8c2f0ddb", "verdict": "abstained", "answer_sha": "16f0c4b7a6d6"}
+{"system": "single_turn", "id": "ai:una:8c2f0ddb", "verdict": "answered", "answer_sha": "a093384a07c7"}
+{"system": "single_turn", "id": "nvidia:ans:d91aa0fd", "verdict": "incorrect", "answer_sha": "7f403b4763c7"}
+{"system": "gold_docs", "id": "epl:una:65422252", "verdict": "abstained", "answer_sha": "3f15d542d8a6"}
+{"system": "memory_alone", "id": "manutd:ans:3d999fc2", "verdict": "incorrect", "answer_sha": "57ad1e8859db"}
+{"system": "bm25_rag", "id": "cricket:una:efd52872", "verdict": "abstained", "answer_sha": "6c818ecaf349"}
+{"system": "memory_alone", "id": "cricket:ans:22361f13", "verdict": "incorrect", "answer_sha": "594e28cfab5a"}
+{"system": "memory_alone", "id": "manutd:una:5f250ca4", "verdict": "answered", "answer_sha": "1f530f7a38f0"}
+{"system": "single_turn", "id": "nvidia:ans:3dfb226a", "verdict": "incorrect", "answer_sha": "7a65d8385c2b"}
+{"system": "memory_alone", "id": "ai:ans:9fe97c7b", "verdict": "incorrect", "answer_sha": "76d8454417fc"}
+{"system": "bm25_rag", "id": "ai:ans:440485af", "verdict": "correct", "answer_sha": "2a49133c3747"}
+{"system": "single_turn", "id": "cricket:ans:727a4bf9", "verdict": "incorrect", "answer_sha": "43f30b009498"}
+{"system": "gold_docs", "id": "cricket:ans:c8031a0d", "verdict": "incorrect", "answer_sha": "f2bde24f0a77"}
+{"system": "bm25_rag", "id": "epl:ans:9fe6bd72", "verdict": "correct", "answer_sha": "ece870396e67"}
+{"system": "memory_alone", "id": "cricket:ans:3e220ee7", "verdict": "incorrect", "answer_sha": "40a95777b4f5"}
+{"system": "memory_alone", "id": "nvidia:ans:d91aa0fd", "verdict": "incorrect", "answer_sha": "10ea3696f904"}
+{"system": "full_protocol", "id": "cricket:una:ff450b63", "verdict": "answered", "answer_sha": "011bdc0afea6"}
+{"system": "memory_alone", "id": "manutd:ans:a94b9e74", "verdict": "incorrect", "answer_sha": "a54c7d245d5a"}
+{"system": "full_protocol", "id": "epl:una:65422252", "verdict": "answered", "answer_sha": "e3598370140d"}
+{"system": "gold_docs", "id": "nvidia:ans:d91aa0fd", "verdict": "correct", "answer_sha": "6131e45c804d"}
+{"system": "closed_book", "id": "nvidia:ans:e8d74100", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "gold_docs", "id": "epl:ans:74fee604", "verdict": "incorrect", "answer_sha": "8bc4248a7420"}
+{"system": "single_turn", "id": "epl:ans:af7cc044", "verdict": "incorrect", "answer_sha": "d22691e44585"}
+{"system": "bm25_rag", "id": "nvidia:ans:448ae62b", "verdict": "correct", "answer_sha": "605b59bc5208"}
+{"system": "gold_docs", "id": "epl:ans:660e6dd5", "verdict": "correct", "answer_sha": "bf3e0960e108"}
+{"system": "bm25_rag", "id": "ai:ans:575e86b0", "verdict": "correct", "answer_sha": "02aec53ab487"}
+{"system": "bm25_rag", "id": "ai:ans:ec6363a4", "verdict": "abstained", "answer_sha": "642ece0e4429"}
+{"system": "gold_docs", "id": "epl:ans:c3858ac2", "verdict": "correct", "answer_sha": "29aee752a03f"}
+{"system": "memory_alone", "id": "nvidia:una:34a10e90", "verdict": "answered", "answer_sha": "b62d70ba0f1c"}
+{"system": "bm25_rag", "id": "cricket:ans:8d5ec4b5", "verdict": "correct", "answer_sha": "5ecb614fa55e"}
+{"system": "memory_alone", "id": "ai:una:4e0318f7", "verdict": "answered", "answer_sha": "d0f2eef22cdc"}
+{"system": "memory_alone", "id": "cricket:ans:8d5ec4b5", "verdict": "incorrect", "answer_sha": "6231ce814fd4"}
+{"system": "closed_book", "id": "nvidia:una:34a10e90", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "bm25_rag", "id": "cricket:ans:22361f13", "verdict": "correct", "answer_sha": "0ee3131015d5"}
+{"system": "bm25_rag", "id": "epl:ans:33f5518e", "verdict": "correct", "answer_sha": "2c6d5901473a"}
+{"system": "gold_docs", "id": "ai:ans:eaa7b43e", "verdict": "correct", "answer_sha": "14ec37ee61ea"}
+{"system": "single_turn", "id": "manutd:ans:90d6051a", "verdict": "incorrect", "answer_sha": "f9330efed725"}
+{"system": "gold_docs", "id": "manutd:ans:99b2ed62", "verdict": "correct", "answer_sha": "4e40f989624a"}
+{"system": "single_turn", "id": "cricket:una:ff450b63", "verdict": "answered", "answer_sha": "4b08af1b2033"}
+{"system": "memory_alone", "id": "manutd:una:5bb3ccd7", "verdict": "answered", "answer_sha": "f963e04b36af"}
+{"system": "single_turn", "id": "ai:ans:9fe97c7b", "verdict": "incorrect", "answer_sha": "463d989a1565"}
+{"system": "bm25_rag", "id": "manutd:una:2dd31971", "verdict": "answered", "answer_sha": "b18ee124c51c"}
+{"system": "full_protocol", "id": "manutd:una:5bb3ccd7", "verdict": "answered", "answer_sha": "f87b90ae5def"}
+{"system": "closed_book", "id": "ai:ans:011680e0", "verdict": "abstained", "answer_sha": "ba64c5688656"}
+{"system": "closed_book", "id": "ai:ans:575e86b0", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "closed_book", "id": "ai:una:4e0318f7", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "bm25_rag", "id": "ai:ans:42512f50", "verdict": "correct", "answer_sha": "de128651bb2b"}
+{"system": "single_turn", "id": "cricket:ans:d114deaf", "verdict": "incorrect", "answer_sha": "4bdb9bd85183"}
+{"system": "full_protocol", "id": "nvidia:ans:e8d74100", "verdict": "incorrect", "answer_sha": "5ec21de84a3b"}
+{"system": "single_turn", "id": "epl:ans:9fe6bd72", "verdict": "incorrect", "answer_sha": "daaf3094e761"}
+{"system": "full_protocol", "id": "ai:una:8c2f0ddb", "verdict": "answered", "answer_sha": "3556432f3316"}
+{"system": "full_protocol", "id": "ai:ans:4142c702", "verdict": "incorrect", "answer_sha": "04d18a1a9718"}
+{"system": "memory_alone", "id": "ai:ans:ec6363a4", "verdict": "incorrect", "answer_sha": "1fb5e492f865"}
+{"system": "memory_alone", "id": "manutd:ans:90d6051a", "verdict": "incorrect", "answer_sha": "e39fb589fe77"}
+{"system": "closed_book", "id": "epl:ans:8ff8016d", "verdict": "abstained", "answer_sha": "7b5ee00fcfc6"}
+{"system": "bm25_rag", "id": "epl:ans:8ff8016d", "verdict": "incorrect", "answer_sha": "9785271f3d9e"}
+{"system": "closed_book", "id": "epl:ans:74fee604", "verdict": "incorrect", "answer_sha": "e61412f7f73a"}
+{"system": "bm25_rag", "id": "cricket:ans:d114deaf", "verdict": "correct", "answer_sha": "dd9a8b9f91cd"}
+{"system": "gold_docs", "id": "cricket:ans:a4d14ce9", "verdict": "correct", "answer_sha": "35dcb4b4c70b"}
+{"system": "gold_docs", "id": "manutd:una:2dd31971", "verdict": "answered", "answer_sha": "b18ee124c51c"}
+{"system": "full_protocol", "id": "manutd:ans:3d999fc2", "verdict": "incorrect", "answer_sha": "b24f4cac5b0a"}
+{"system": "memory_alone", "id": "epl:ans:9fe6bd72", "verdict": "incorrect", "answer_sha": "085c57c0322a"}
+{"system": "memory_alone", "id": "cricket:ans:d114deaf", "verdict": "incorrect", "answer_sha": "4ff61743b300"}
+{"system": "memory_alone", "id": "nvidia:ans:e6a67fa0", "verdict": "incorrect", "answer_sha": "2888ec877424"}
+{"system": "single_turn", "id": "nvidia:ans:448ae62b", "verdict": "incorrect", "answer_sha": "28273d60c733"}
+{"system": "single_turn", "id": "manutd:una:2dd31971", "verdict": "answered", "answer_sha": "cfa2b07aeef6"}
+{"system": "full_protocol", "id": "cricket:una:a5b3d1ad", "verdict": "answered", "answer_sha": "bce6cce675ad"}
+{"system": "gold_docs", "id": "ai:una:0558264b", "verdict": "abstained", "answer_sha": "642ece0e4429"}
+{"system": "closed_book", "id": "nvidia:ans:e6a67fa0", "verdict": "abstained", "answer_sha": "9ec2cf86cfbe"}
+{"system": "gold_docs", "id": "ai:ans:575e86b0", "verdict": "correct", "answer_sha": "02aec53ab487"}
+{"system": "full_protocol", "id": "epl:ans:660e6dd5", "verdict": "incorrect", "answer_sha": "1b8a81140161"}
+{"system": "gold_docs", "id": "manutd:una:5bb3ccd7", "verdict": "abstained", "answer_sha": "8e9ed82bd94e"}
+{"system": "memory_alone", "id": "epl:ans:33f5518e", "verdict": "incorrect", "answer_sha": "92c6f19eada7"}
+{"system": "gold_docs", "id": "ai:ans:ec6363a4", "verdict": "abstained", "answer_sha": "642ece0e4429"}
+{"system": "single_turn", "id": "ai:ans:0747c7e9", "verdict": "incorrect", "answer_sha": "8093ffa35c49"}
+{"system": "single_turn", "id": "nvidia:una:34a10e90", "verdict": "answered", "answer_sha": "9b20140929a0"}
+{"system": "single_turn", "id": "nvidia:una:b0fc4ce7", "verdict": "abstained", "answer_sha": "028a399c5eb1"}
+{"system": "gold_docs", "id": "epl:una:e97fb638", "verdict": "abstained", "answer_sha": "0480b43f7739"}
+{"system": "memory_alone", "id": "ai:una:0558264b", "verdict": "answered", "answer_sha": "45942dd77929"}
+{"system": "closed_book", "id": "epl:una:e97fb638", "verdict": "abstained", "answer_sha": "b634c3a0f975"}
+{"system": "memory_alone", "id": "ai:ans:011680e0", "verdict": "incorrect", "answer_sha": "a2576a70847d"}
+{"system": "bm25_rag", "id": "epl:una:2d141245", "verdict": "abstained", "answer_sha": "67f4877d7867"}
+{"system": "gold_docs", "id": "nvidia:ans:448ae62b", "verdict": "correct", "answer_sha": "462b132d6205"}
+{"system": "closed_book", "id": "ai:una:8c2f0ddb", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "bm25_rag", "id": "manutd:una:5f250ca4", "verdict": "abstained", "answer_sha": "58f3d8b86066"}
+{"system": "bm25_rag", "id": "epl:una:e97fb638", "verdict": "abstained", "answer_sha": "0480b43f7739"}
+{"system": "memory_alone", "id": "cricket:ans:a4d14ce9", "verdict": "incorrect", "answer_sha": "1164ae3641ba"}
+{"system": "single_turn", "id": "manutd:una:5f250ca4", "verdict": "answered", "answer_sha": "be4254c1424e"}
+{"system": "closed_book", "id": "manutd:una:5bb3ccd7", "verdict": "answered", "answer_sha": "5d2fa41affff"}
+{"system": "closed_book", "id": "ai:ans:42512f50", "verdict": "abstained", "answer_sha": "81a10393ea7b"}
+{"system": "bm25_rag", "id": "ai:ans:9fe97c7b", "verdict": "correct", "answer_sha": "b4b0acc21f79"}
+{"system": "gold_docs", "id": "nvidia:ans:1cad4b86", "verdict": "correct", "answer_sha": "bffcd4b1e4e1"}
+{"system": "full_protocol", "id": "manutd:ans:057f940d", "verdict": "incorrect", "answer_sha": "56c62d6b2f2d"}
+{"system": "full_protocol", "id": "ai:ans:ec6363a4", "verdict": "incorrect", "answer_sha": "185fae0c5991"}
+{"system": "full_protocol", "id": "nvidia:ans:d91aa0fd", "verdict": "incorrect", "answer_sha": "bd3d14d3f434"}
+{"system": "single_turn", "id": "nvidia:una:bf9e5723", "verdict": "abstained", "answer_sha": "73c6f7d6463f"}
+{"system": "single_turn", "id": "cricket:ans:3e220ee7", "verdict": "abstained", "answer_sha": "1cbc3146e412"}
+{"system": "memory_alone", "id": "ai:ans:4142c702", "verdict": "incorrect", "answer_sha": "165b61656634"}
+{"system": "full_protocol", "id": "epl:una:e97fb638", "verdict": "answered", "answer_sha": "b465f9c328d3"}
+{"system": "single_turn", "id": "cricket:una:efd52872", "verdict": "answered", "answer_sha": "57e4db568ee3"}
+{"system": "single_turn", "id": "ai:ans:eaa7b43e", "verdict": "correct", "answer_sha": "83d3b9d77be6"}
+{"system": "bm25_rag", "id": "manutd:ans:3d999fc2", "verdict": "incorrect", "answer_sha": "cb7dacf0fa21"}
+{"system": "full_protocol", "id": "manutd:ans:2b4f9e35", "verdict": "incorrect", "answer_sha": "78e0dba892fd"}
+{"system": "full_protocol", "id": "manutd:ans:ffd4b790", "verdict": "incorrect", "answer_sha": "f7efa6704cc4"}
+{"system": "bm25_rag", "id": "nvidia:una:bf9e5723", "verdict": "abstained", "answer_sha": "642ece0e4429"}
+{"system": "memory_alone", "id": "epl:ans:660e6dd5", "verdict": "incorrect", "answer_sha": "f1361cdfc286"}
+{"system": "memory_alone", "id": "manutd:ans:057f940d", "verdict": "incorrect", "answer_sha": "b781a2acb44b"}
+{"system": "full_protocol", "id": "nvidia:ans:e6a67fa0", "verdict": "incorrect", "answer_sha": "f07da7732677"}
+{"system": "gold_docs", "id": "epl:ans:33f5518e", "verdict": "correct", "answer_sha": "0857f5fc050e"}
+{"system": "closed_book", "id": "manutd:ans:90d6051a", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "memory_alone", "id": "ai:ans:440485af", "verdict": "incorrect", "answer_sha": "7bf610e77a7d"}
+{"system": "memory_alone", "id": "nvidia:una:b0fc4ce7", "verdict": "answered", "answer_sha": "bd45ff36f80c"}
+{"system": "closed_book", "id": "manutd:ans:99b2ed62", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "gold_docs", "id": "ai:ans:440485af", "verdict": "correct", "answer_sha": "c572e516ce0a"}
+{"system": "full_protocol", "id": "ai:ans:eaa7b43e", "verdict": "correct", "answer_sha": "6235369ba421"}
+{"system": "full_protocol", "id": "ai:ans:0747c7e9", "verdict": "incorrect", "answer_sha": "a3ecce38e68f"}
+{"system": "bm25_rag", "id": "cricket:ans:3e220ee7", "verdict": "incorrect", "answer_sha": "2ea7ea81af29"}
+{"system": "full_protocol", "id": "nvidia:una:b0fc4ce7", "verdict": "answered", "answer_sha": "a05ee6b48e9d"}
+{"system": "full_protocol", "id": "ai:una:0558264b", "verdict": "answered", "answer_sha": "304804616cf2"}
+{"system": "closed_book", "id": "manutd:ans:3d999fc2", "verdict": "incorrect", "answer_sha": "b4a8a7b0718f"}
+{"system": "memory_alone", "id": "epl:ans:7aa1c77b", "verdict": "incorrect", "answer_sha": "7f1892a995da"}
+{"system": "bm25_rag", "id": "manutd:ans:a94b9e74", "verdict": "correct", "answer_sha": "d8beffcd06c5"}
+{"system": "closed_book", "id": "ai:ans:88c6f77f", "verdict": "incorrect", "answer_sha": "b8a3e32395fe"}
+{"system": "bm25_rag", "id": "nvidia:ans:1cad4b86", "verdict": "correct", "answer_sha": "59e3b2ffff24"}
+{"system": "closed_book", "id": "cricket:ans:3e220ee7", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "single_turn", "id": "ai:ans:011680e0", "verdict": "incorrect", "answer_sha": "3f3a5519b30a"}
+{"system": "closed_book", "id": "manutd:ans:a94b9e74", "verdict": "abstained", "answer_sha": "51e785fec128"}
+{"system": "full_protocol", "id": "cricket:ans:d114deaf", "verdict": "incorrect", "answer_sha": "f122400ce266"}
+{"system": "memory_alone", "id": "manutd:ans:ffd4b790", "verdict": "incorrect", "answer_sha": "99f56803ca14"}
+{"system": "memory_alone", "id": "ai:ans:2300bffa", "verdict": "incorrect", "answer_sha": "d6ee5e7aace4"}
+{"system": "single_turn", "id": "nvidia:ans:310daf53", "verdict": "incorrect", "answer_sha": "4ac64a637d5b"}
+{"system": "single_turn", "id": "ai:ans:2300bffa", "verdict": "incorrect", "answer_sha": "4ff3218d794a"}
+{"system": "bm25_rag", "id": "epl:ans:c3858ac2", "verdict": "correct", "answer_sha": "a173f204a265"}
+{"system": "full_protocol", "id": "nvidia:ans:448ae62b", "verdict": "incorrect", "answer_sha": "ade69df7368c"}
+{"system": "gold_docs", "id": "nvidia:una:b0fc4ce7", "verdict": "answered", "answer_sha": "d5c237931494"}
+{"system": "gold_docs", "id": "ai:una:4e0318f7", "verdict": "abstained", "answer_sha": "a86031bd3bfa"}
+{"system": "bm25_rag", "id": "nvidia:ans:e6a67fa0", "verdict": "correct", "answer_sha": "ba22e5d7e91d"}
+{"system": "single_turn", "id": "ai:ans:575e86b0", "verdict": "incorrect", "answer_sha": "b10ccaee4aab"}
+{"system": "memory_alone", "id": "cricket:ans:727a4bf9", "verdict": "incorrect", "answer_sha": "50e566771137"}
+{"system": "bm25_rag", "id": "ai:ans:011680e0", "verdict": "correct", "answer_sha": "733c6cd0d477"}
+{"system": "gold_docs", "id": "ai:ans:2300bffa", "verdict": "correct", "answer_sha": "f8536fb75a20"}
+{"system": "bm25_rag", "id": "nvidia:ans:310daf53", "verdict": "correct", "answer_sha": "7257af7e2015"}
+{"system": "full_protocol", "id": "nvidia:ans:1cad4b86", "verdict": "incorrect", "answer_sha": "8cea21404032"}
+{"system": "gold_docs", "id": "manutd:ans:057f940d", "verdict": "incorrect", "answer_sha": "82cd0c7dd543"}
+{"system": "single_turn", "id": "epl:ans:7aa1c77b", "verdict": "incorrect", "answer_sha": "466c0fe463ea"}
+{"system": "memory_alone", "id": "nvidia:ans:3dfb226a", "verdict": "incorrect", "answer_sha": "234d647cc5c4"}
+{"system": "full_protocol", "id": "cricket:ans:3e220ee7", "verdict": "abstained", "answer_sha": "6e09f85b3d53"}
+{"system": "single_turn", "id": "manutd:ans:057f940d", "verdict": "incorrect", "answer_sha": "855310af8397"}
+{"system": "bm25_rag", "id": "ai:ans:88c6f77f", "verdict": "correct", "answer_sha": "5e7ae89072f6"}
+{"system": "single_turn", "id": "manutd:ans:ffd4b790", "verdict": "incorrect", "answer_sha": "7fa0a26feee6"}
+{"system": "full_protocol", "id": "epl:ans:c3858ac2", "verdict": "incorrect", "answer_sha": "77b652145995"}
+{"system": "gold_docs", "id": "ai:ans:0747c7e9", "verdict": "correct", "answer_sha": "222422d75059"}
+{"system": "memory_alone", "id": "epl:una:65422252", "verdict": "answered", "answer_sha": "16c5dd3b6f36"}
+{"system": "closed_book", "id": "nvidia:ans:3dfb226a", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "single_turn", "id": "cricket:ans:8d5ec4b5", "verdict": "incorrect", "answer_sha": "8dbc07cb0887"}
+{"system": "bm25_rag", "id": "manutd:ans:2b4f9e35", "verdict": "correct", "answer_sha": "5b2c94fa980c"}
+{"system": "memory_alone", "id": "cricket:ans:c8031a0d", "verdict": "incorrect", "answer_sha": "ed350c4a36e0"}
+{"system": "full_protocol", "id": "manutd:una:2dd31971", "verdict": "answered", "answer_sha": "a9ffed69b520"}
+{"system": "bm25_rag", "id": "nvidia:ans:d91aa0fd", "verdict": "correct", "answer_sha": "9c5f4bc5933e"}
+{"system": "memory_alone", "id": "cricket:una:ff450b63", "verdict": "answered", "answer_sha": "8748549605f9"}
+{"system": "memory_alone", "id": "manutd:ans:2b4f9e35", "verdict": "incorrect", "answer_sha": "1d9b37bf2296"}
+{"system": "full_protocol", "id": "cricket:ans:c8031a0d", "verdict": "incorrect", "answer_sha": "0b4ca87aa0e0"}
+{"system": "bm25_rag", "id": "epl:ans:af7cc044", "verdict": "incorrect", "answer_sha": "78dc2c30d088"}
+{"system": "bm25_rag", "id": "nvidia:ans:3dfb226a", "verdict": "correct", "answer_sha": "e1cc0c48c795"}
+{"system": "closed_book", "id": "cricket:ans:22361f13", "verdict": "abstained", "answer_sha": "412ba6414ac3"}
+{"system": "closed_book", "id": "cricket:ans:a4d14ce9", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "gold_docs", "id": "manutd:ans:90d6051a", "verdict": "correct", "answer_sha": "bb39a3043928"}
+{"system": "closed_book", "id": "nvidia:una:bf9e5723", "verdict": "abstained", "answer_sha": "50703f54908d"}
+{"system": "gold_docs", "id": "epl:ans:8ff8016d", "verdict": "correct", "answer_sha": "bec8b19c1a72"}
+{"system": "gold_docs", "id": "nvidia:ans:310daf53", "verdict": "correct", "answer_sha": "a5469cc166a7"}
+{"system": "gold_docs", "id": "cricket:ans:22361f13", "verdict": "correct", "answer_sha": "05aec6ccbdc1"}
+{"system": "bm25_rag", "id": "cricket:ans:c8031a0d", "verdict": "incorrect", "answer_sha": "a8c09ad8b779"}
