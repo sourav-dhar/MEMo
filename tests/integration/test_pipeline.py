@@ -91,3 +91,40 @@ def test_parallel_workers_match_sequential_output(tmp_path):
     again = FakeClient(SCRIPT)
     run_pipeline(again, docs, groups, out_dir=tmp_path / "par", workers=4)
     assert len(again.calls) == 0
+
+
+# ---- review finding: resume keys must follow content, not just ids ----
+
+
+def test_editing_a_doc_invalidates_its_cached_steps_but_not_its_neighbours(tmp_path):
+    docs = [
+        Doc(id="a", title="A", text="Alpha is red.", topics=["models"]),
+        Doc(id="b", title="B", text="Beta is green.", topics=["models"]),
+    ]
+    groups = {"models": ["a", "b"]}
+    first = FakeClient(SCRIPT)
+    run_pipeline(first, docs, groups, out_dir=tmp_path)
+
+    edited = [Doc(id="a", title="A", text="Alpha is blue now.", topics=["models"]), docs[1]]
+    second = FakeClient(SCRIPT)
+    run_pipeline(second, edited, groups, out_dir=tmp_path)
+
+    assert 0 < len(second.calls) < len(first.calls), (
+        "the edited chunk must be regenerated (steps 1-3); the untouched doc must replay"
+    )
+    prompts_seen = " ".join(c["messages"][-1]["content"] for c in second.calls)
+    assert "Alpha is blue now." in prompts_seen
+    assert "Beta is green." not in prompts_seen
+
+
+def test_adding_a_doc_to_a_group_regenerates_cross_document_pairs(tmp_path):
+    a = Doc(id="a", title="A", text="Alpha.", topics=["models"])
+    b = Doc(id="b", title="B", text="Beta.", topics=["models"])
+    c = Doc(id="c", title="C", text="Gamma.", topics=["models"])
+    run_pipeline(FakeClient(SCRIPT), [a, b], {"models": ["a", "b"]}, out_dir=tmp_path)
+
+    second = FakeClient(SCRIPT)
+    run_pipeline(second, [a, b, c], {"models": ["a", "b", "c"]}, out_dir=tmp_path)
+    assert any("ACROSS documents" in x["messages"][-1]["content"] for x in second.calls), (
+        "a changed group must re-run step 5, not replay the stale topic-keyed result"
+    )

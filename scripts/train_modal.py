@@ -11,29 +11,38 @@ loss on answer tokens only.
 """
 
 import json
+import sys
 import time
 from pathlib import Path
 
 import modal
 
+# src layout: the image is built at import time, so `memo` must be importable right now
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
 app = modal.App("memo-train")
 
-image = modal.Image.debian_slim(python_version="3.12").pip_install(
-    "torch==2.5.1",
-    "transformers==4.51.3",
-    "peft==0.15.2",
-    "accelerate==1.6.0",
-    "datasets==3.1.0",
+image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .pip_install(
+        "torch==2.5.1",
+        "transformers==4.51.3",
+        "peft==0.15.2",
+        "accelerate==1.6.0",
+        "datasets==3.1.0",
+    )
+    .add_local_python_source("memo")  # ships src/memo so the tested encoder runs remotely
 )
 
 volume = modal.Volume.from_name("memo-models", create_if_missing=True)
 
 GPU = "L4"
 GPU_USD_PER_HOUR = 0.80
+MAX_HOURS = 4  # matches the function timeout; the worst-case bill is reserved up front
 LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
 
-@app.function(image=image, gpu=GPU, volumes={"/vol": volume}, timeout=4 * 3600)
+@app.function(image=image, gpu=GPU, volumes={"/vol": volume}, timeout=MAX_HOURS * 3600)
 def train(
     train_jsonl: str,
     base_model: str = "Qwen/Qwen2.5-1.5B-Instruct",
@@ -67,15 +76,10 @@ def train(
 
     rows = [json.loads(line) for line in train_jsonl.splitlines() if line.strip()]
 
+    from memo.memory.data import encode_example  # tested: masks the prompt, guards the template
+
     def encode(row):
-        messages = row["messages"]
-        full = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=False)
-        prompt = tokenizer.apply_chat_template(
-            messages[:1], tokenize=True, add_generation_prompt=True
-        )
-        # answer-token-only loss: -100 strictly before the assistant's tokens
-        labels = [-100] * len(prompt) + full[len(prompt) :]
-        return {"input_ids": full, "labels": labels[: len(full)]}
+        return encode_example(tokenizer, row["messages"], max_len=2048)
 
     examples = [encode(r) for r in rows]
 
@@ -144,41 +148,72 @@ def main(
     epochs: int = 4,
     smoke: bool = False,
 ):
-    import sys
-
-    sys.path.insert(0, "src")
     from memo.config import TRAIN_CAP
     from memo.ledger import Ledger
+    from memo.memory.data import verify_manifest
 
     ledger = Ledger("runs/ledger.jsonl")
-    ledger.check("train", TRAIN_CAP)
+    worst_case = MAX_HOURS * GPU_USD_PER_HOUR
 
     if smoke:
         run_name = run_name or "smoke"
         rows = Path(train_file or "runs/train/freshcorpus.jsonl").read_text().splitlines()[:32]
-        jsonl, max_steps, epochs = "\n".join(rows), 10, 1
+        jsonl, max_steps, epochs, worst_case = "\n".join(rows), 10, 1, 0.25
     else:
         assert train_file and run_name, "--train-file and --run-name required"
+        # refuses any file not built by scripts/build_train.py against the current eval set
+        manifest = verify_manifest(Path(train_file), Path("data/freshcorpus/eval"))
+        print(f"manifest ok: {manifest['rows']} rows, {manifest['quarantined']} quarantined")
         jsonl, max_steps = Path(train_file).read_text(), -1
 
-    result = train.remote(
-        train_jsonl=jsonl, base_model=base, run_name=run_name, epochs=epochs, max_steps=max_steps
-    )
+    started = time.time()
+    # Reserve the worst-case bill (timeout x rate) BEFORE launching: a crash, OOM or
+    # timeout still bills GPU time, so the wall-clock cost is recorded in `finally`.
+    with ledger.reserve("train", worst_case, TRAIN_CAP):
+        try:
+            result = train.remote(
+                train_jsonl=jsonl,
+                base_model=base,
+                run_name=run_name,
+                epochs=epochs,
+                max_steps=max_steps,
+            )
+        except BaseException as exc:
+            usd = (time.time() - started) * GPU_USD_PER_HOUR / 3600
+            ledger.record(
+                "train",
+                f"modal/{GPU}/{base}",
+                usd,
+                {"run": run_name, "status": "failed", "error": f"{type(exc).__name__}"[:120]},
+            )
+            raise
+        # wall-clock covers container start, model download, tokenisation and saving
+        usd = (time.time() - started) * GPU_USD_PER_HOUR / 3600
+        ledger.record(
+            "train",
+            f"modal/{GPU}/{base}",
+            usd,
+            {
+                "run": run_name,
+                "status": "ok",
+                "wall_seconds": time.time() - started,
+                "gpu_seconds": result["gpu_seconds"],
+                "train_loss": result["train_loss"],
+            },
+        )
 
     out = Path(f"runs/train/{run_name}")
     out.mkdir(parents=True, exist_ok=True)
     for name, blob in result["files"].items():
         (out / name).write_bytes(blob)
 
-    usd = result["gpu_seconds"] * GPU_USD_PER_HOUR / 3600
-    ledger.record(
-        "train",
-        f"modal/{GPU}/{base}",
-        usd,
-        {"run": run_name, "gpu_seconds": result["gpu_seconds"], "train_loss": result["train_loss"]},
-    )
     losses = result["loss_log"]
-    print(f"adapter -> {out}; loss {losses[0]['loss']:.3f} -> {losses[-1]['loss']:.3f}; ${usd:.3f}")
+    if losses:
+        print(
+            f"adapter -> {out}; loss {losses[0]['loss']:.3f} -> {losses[-1]['loss']:.3f}; ${usd:.3f}"
+        )
+    else:
+        print(f"adapter -> {out}; no loss logged (run shorter than one logging step); ${usd:.3f}")
 
 
 if __name__ == "__main__":

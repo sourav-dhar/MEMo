@@ -7,6 +7,7 @@ Final dataset follows the paper: Q_final = Q_ver ∪ Q_ent ∪ Q_cross.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -23,6 +24,15 @@ from memo.synth.steps import (
     step4_entities,
     step5_cross,
 )
+
+
+def _h(*parts: str) -> str:
+    """Short content hash. Resume keys embed it so edited text never replays stale results."""
+    return hashlib.sha256("\x1f".join(parts).encode()).hexdigest()[:12]
+
+
+def _pairs_blob(pairs: list[QAPair]) -> str:
+    return json.dumps([p.to_dict() for p in pairs], sort_keys=True)
 
 
 @dataclass
@@ -70,7 +80,7 @@ def run_pipeline(
     def process_doc(doc: Doc) -> tuple[list[QAPair], list[QAPair]]:
         doc_verified: list[QAPair] = []
         for ci, text in enumerate(chunk(doc, max_chars=max_chars)):
-            key = f"{doc.id}#{ci}"
+            key = f"{doc.id}#{ci}@{_h(text)}"
 
             extracted = steps["step1"].get(key)
             if extracted is None:
@@ -88,10 +98,11 @@ def run_pipeline(
                 steps["step3"].put(key, verified)
             doc_verified.extend(verified)
 
-        entity_pairs = steps["step4"].get(doc.id)
+        key4 = f"{doc.id}@{_h(_pairs_blob(doc_verified))}"
+        entity_pairs = steps["step4"].get(key4)
         if entity_pairs is None:
             entity_pairs = step4_entities(client, doc_verified)
-            steps["step4"].put(doc.id, entity_pairs)
+            steps["step4"].put(key4, entity_pairs)
         return doc_verified, entity_pairs
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -101,13 +112,14 @@ def run_pipeline(
 
     def process_group(item: tuple[str, list[str]]) -> list[QAPair]:
         topic, doc_ids = item
-        done = steps["step5"].get(topic)
+        group_pairs = [
+            p for d in doc_ids for p in verified_by_doc.get(d, []) + entities_by_doc.get(d, [])
+        ]
+        key5 = f"{topic}@{_h(','.join(sorted(doc_ids)), _pairs_blob(group_pairs))}"
+        done = steps["step5"].get(key5)
         if done is None:
-            group_pairs = [
-                p for d in doc_ids for p in verified_by_doc.get(d, []) + entities_by_doc.get(d, [])
-            ]
             done = step5_cross(client, group_pairs) if len(doc_ids) > 1 else []
-            steps["step5"].put(topic, done)
+            steps["step5"].put(key5, done)
         return done
 
     with ThreadPoolExecutor(max_workers=workers) as pool:

@@ -13,13 +13,19 @@ These are SOURCE material only - the corpus docs are written from them
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 
+from memo.config import COLLECT_CAP, TAVILY_USD_PER_SEARCH
+from memo.ledger import BudgetExceeded, Ledger
+
 load_dotenv(".env")
+LEDGER = Ledger("runs/ledger.jsonl")
+QUOTA_CODES = {401, 402, 429, 432, 433}  # auth/quota: stop, do not pretend the corpus is complete
 
 TOPICS: dict[str, dict] = {
     "manutd": {
@@ -101,8 +107,18 @@ def search(query: str, days: int) -> list[dict]:
     req = urllib.request.Request(
         "https://api.tavily.com/search", body, {"Content-Type": "application/json"}
     )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        return json.load(resp).get("results", [])
+    with LEDGER.reserve("collect", TAVILY_USD_PER_SEARCH, COLLECT_CAP):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                results = json.load(resp).get("results", [])
+        except urllib.error.HTTPError as exc:
+            if exc.code in QUOTA_CODES:
+                raise SystemExit(
+                    f"Tavily refused the request (HTTP {exc.code}): key or quota problem"
+                ) from exc
+            raise
+        LEDGER.record("collect", "tavily/search-advanced", TAVILY_USD_PER_SEARCH, {"query": query})
+        return results
 
 
 def main() -> None:
@@ -115,7 +131,9 @@ def main() -> None:
         for q in spec["queries"]:
             try:
                 results = search(q, spec["days"])
-            except Exception as exc:  # network / quota: keep going, report
+            except BudgetExceeded:
+                raise
+            except Exception as exc:  # transient network error: keep going, report
                 print(f"  ! {topic}: {q!r} failed: {exc}")
                 continue
             for r in results:

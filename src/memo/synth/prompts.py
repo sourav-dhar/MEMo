@@ -7,7 +7,12 @@ generated text.
 
 JSON_RULES = """Respond with ONLY a JSON array. Each item: {"question": "...", "answer": "...", "kind": "..."}.
 Every question must be answerable with no access to any source text: name entities explicitly,
-never use pronouns without their referent, never refer to "the passage", "the document" or "the text"."""
+never use pronouns without their referent, never refer to "the passage", "the document" or "the text".
+
+ATTRIBUTION RULE (strict): any allegation, accusation, criticism, quotation, disputed figure or claim about a
+named person must keep its source in the ANSWER ("per NPR", "the House committee said", "Sky Sports reported").
+Present an allegation as an allegation, never as established fact, and keep any caveat the source gave
+(for example "not independently confirmed"). Official actions and scoreboard facts need no attribution."""
 
 STEP1_EXTRACT = (
     """You are building a question-answer training set from a text chunk.

@@ -1,5 +1,6 @@
-import pytest
 import json
+
+import pytest
 
 from memo.clients import FakeClient
 from memo.executive.protocol import StreakTracker, best_candidate, run_protocol

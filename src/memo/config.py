@@ -13,6 +13,9 @@ from dotenv import load_dotenv
 SYNTH_CAP = 8.0
 TRAIN_CAP = 10.0
 EVAL_CAP = 5.0
+COLLECT_CAP = 3.0
+# Tavily 'advanced' search = 2 credits; ~$0.008/credit on pay-as-you-go (estimate, deliberately high)
+TAVILY_USD_PER_SEARCH = 0.016
 
 # USD per 1M tokens (input, output). Free tiers are 0; paid entries from provider price pages.
 PRICES: dict[str, tuple[float, float]] = {

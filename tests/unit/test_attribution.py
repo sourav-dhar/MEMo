@@ -1,0 +1,52 @@
+"""Claims about real people must keep their source. Prompts demand it; the audit finds violations."""
+
+import pytest
+
+from memo.synth import prompts
+from memo.synth.audit import find_unattributed
+from memo.synth.schemas import QAPair
+
+
+@pytest.mark.parametrize(
+    "template",
+    [prompts.STEP1_EXTRACT, prompts.STEP2_CONSOLIDATE, prompts.STEP4_ENTITIES, prompts.STEP5_CROSS],
+)
+def test_every_generating_prompt_carries_the_attribution_rule(template):
+    low = template.lower()
+    assert "attribut" in low and "allegation" in low and "named person" in low
+
+
+def pair(q, a):
+    return QAPair(question=q, answer=a, kind="direct")
+
+
+def test_audit_flags_bare_allegation_about_a_named_person():
+    flagged = find_unattributed(
+        [pair("What was Jensen Huang accused of?", "He was accused of smuggling chips.")]
+    )
+    assert len(flagged) == 1
+
+
+def test_audit_accepts_attributed_allegation():
+    ok = pair(
+        "What did NPR report about Jensen Huang?", "Per NPR, Huang resigned amid a spy scandal."
+    )
+    assert find_unattributed([ok]) == []
+
+
+def test_audit_ignores_ordinary_facts_and_non_person_topics():
+    facts = [
+        pair("When did Nvidia report Q1 results?", "20 May 2026."),
+        pair(
+            "What does Gemini 4 Neon score on the index?", "It scores 61 on the Intelligence Index."
+        ),
+    ]
+    assert find_unattributed(facts) == []
+
+
+def test_audit_treats_official_actions_as_facts_not_allegations():
+    official = pair(
+        "Which club sacked Michael Carrick?",
+        "Manchester United announced the sacking in October 2026.",
+    )
+    assert find_unattributed([official]) == []

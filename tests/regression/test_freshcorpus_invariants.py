@@ -41,17 +41,19 @@ def test_freshcorpus_eval_sets_are_well_formed_and_do_not_leak():
     assert answerable >= 30
 
 
-def test_training_file_contains_no_eval_question():
-    """The shipped training set must never contain a held-out eval question."""
-    train = Path(__file__).resolve().parents[2] / "runs" / "train" / "freshcorpus.jsonl"
-    if not train.exists():
-        return  # training file is a build artifact; checked wherever it exists
-    from memo.memory.data import _normalize
+def test_training_set_built_from_committed_pairs_contains_no_eval_question(tmp_path):
+    """Builds the training set the same way the trainer's entrypoint does. It cannot pass
+    vacuously: the committed synthesis output must exist, and every eval file is loaded."""
+    from memo.memory.data import _normalize, build_training_set, load_eval_questions
 
-    held_out = set()
-    for path in (FRESH / "eval").glob("*.json"):
-        data = json.loads(path.read_text())
-        held_out |= {_normalize(q["question"]) for q in data["answerable"] + data["unanswerable"]}
-    for line in train.read_text().splitlines():
-        q = json.loads(line)["messages"][0]["content"]
-        assert _normalize(q) not in held_out, q
+    pairs = Path(__file__).resolve().parents[2] / "runs" / "synth" / "freshcorpus" / "pairs.jsonl"
+    assert pairs.exists(), "runs/synth/freshcorpus/pairs.jsonl must stay committed"
+    report = build_training_set(pairs, tmp_path / "train.jsonl", FRESH / "eval")
+
+    assert report["rows"] > 3000
+    held_out = {_normalize(q) for q in load_eval_questions(FRESH / "eval")}
+    assert len(held_out) >= 56
+    for line in (tmp_path / "train.jsonl").read_text().splitlines():
+        question = json.loads(line)["messages"][0]["content"]
+        assert _normalize(question) not in held_out, question
+    assert report["quarantined"] > 0, "the audit should be catching unattributed allegations"
