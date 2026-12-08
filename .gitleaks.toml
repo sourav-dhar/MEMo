@@ -1,0 +1,8 @@
+title = "MEMo gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthesis resume-state files are JSONL records shaped {\"key\": \"<doc-id>#<chunk>\", ...}. The doc-id values trip the generic-api-key rule (field named 'key', high-entropy slug). Verified false positives; real secrets are still scanned everywhere else, including pairs.jsonl and every source file."
+paths = ['''^runs/synth/[^/]+/step[0-9]\.jsonl$''']

@@ -28,3 +28,4 @@ research/
 review/
 runs/cache.sqlite*
 runs/train/smoke*
+runs/synth/trial/
