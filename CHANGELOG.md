@@ -3,6 +3,16 @@
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), versions per SemVer.
 
 ## [Unreleased]
+### Changed
+- Reflection dataset regenerated with the strict ATTRIBUTION RULE (3,207 pairs, was 3,619).
+  Same audit on both: 0.58% -> 0.19% of pairs flagged as possibly unattributed.
+- `memo.synth.audit` v2: attribution may live in the question; named-actor verbs and source
+  nouns count; bare hedges and generic verbs do not. Fixed a gap where "bullied" was not
+  recognised as allegation language.
+- `SYNTH_CAP` 8 -> 14 USD for the regeneration (cumulative per kind).
+### Added
+- `scripts/synthesize.py --model` with a tested provider resolver (`generator_role`).
+- `scripts/spot_check.py`: human attribution spot-check sheet for real-person pairs.
 
 ## [0.1.0] - 2026-12-08
 ### Added
