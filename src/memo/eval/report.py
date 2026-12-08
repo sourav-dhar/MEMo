@@ -94,104 +94,107 @@ def _na(hid: str, text: str, missing: list[str]) -> dict:
     }
 
 
+def _h(hid: str, text: str, status: str, evidence: str) -> dict:
+    return {"id": hid, "text": text, "status": status, "evidence": evidence}
+
+
 def evaluate_hypotheses(results: dict) -> list[dict]:
-    """Apply the thresholds fixed in docs/EVAL_HYPOTHESES.md. Comparative claims whose direction
-    holds but whose exact McNemar p >= 0.05 are 'unresolved', never 'met'."""
+    """Apply docs/EVAL_HYPOTHESES.md. A difference counts as *real* only when exact McNemar
+    p < 0.05; a proportion threshold is judged on its Wilson interval, not the point estimate.
+    Anything the data cannot settle is 'unresolved' - in both directions."""
     s, pairs = results["systems"], results["pairs"]
     out: list[dict] = []
 
-    def need(hid, text, names):
+    def need(hid: str, text: str, names: list[str]) -> bool:
         missing = [n for n in names if n not in s]
         if missing:
             out.append(_na(hid, text, missing))
         return not missing
 
-    def comparative(hid, text, a, b, strict):
-        """a >= b (or a > b when strict) in direction, resolved only if p < ALPHA."""
+    def comparative(hid: str, text: str, a: str, b: str) -> None:
+        """Does a beat (or at least match) b? met/not met only when the difference is significant."""
         if not need(hid, text, [a, b]):
             return
-        diff = s[a]["acc"] - s[b]["acc"]
-        holds = diff > 0 if strict else diff >= 0
         p = pairs[f"{a}__vs__{b}"]["p"]
         evidence = f"{a} {s[a]['acc']:.0%} vs {b} {s[b]['acc']:.0%}, McNemar p={p:.3f}"
         if max(s[a]["acc"], s[b]["acc"]) <= FLOOR:
             status, evidence = "unresolved (floor effect)", f"both at the floor: {evidence}"
-        elif not holds:
-            status = "not met"
-        elif strict and p >= ALPHA:
-            status = "unresolved"
+        elif p < ALPHA:
+            status = "met" if s[a]["acc"] > s[b]["acc"] else "not met"
         else:
-            status = "met"
-        out.append({"id": hid, "text": text, "status": status, "evidence": evidence})
+            status = "unresolved"
+        out.append(_h(hid, text, status, evidence))
 
-    if need(
-        "H1", "full_protocol beats closed_book by >= 15 points", ["full_protocol", "closed_book"]
-    ):
+    h1 = "full_protocol beats closed_book by >= 15 points"
+    if need("H1", h1, ["full_protocol", "closed_book"]):
         gap = s["full_protocol"]["acc"] - s["closed_book"]["acc"]
-        out.append(
-            {
-                "id": "H1",
-                "text": "full_protocol beats closed_book by >= 15 points",
-                "status": "met" if gap >= 0.15 else "not met",
-                "evidence": f"gap {gap * 100:+.1f} points",
-            }
-        )
-    comparative("H2", "bm25_rag beats full_protocol", "bm25_rag", "full_protocol", strict=True)
-    comparative("H3", "full_protocol >= single_turn", "full_protocol", "single_turn", strict=False)
-    comparative(
-        "H4", "full_protocol >= memory_alone", "full_protocol", "memory_alone", strict=False
-    )
+        p = pairs["full_protocol__vs__closed_book"]["p"]
+        status = "not met" if gap < 0.15 else "met" if p < ALPHA else "unresolved"
+        out.append(_h("H1", h1, status, f"gap {gap * 100:+.1f} points, McNemar p={p:.3f}"))
+    comparative("H2", "bm25_rag beats full_protocol", "bm25_rag", "full_protocol")
+    comparative("H3", "full_protocol >= single_turn", "full_protocol", "single_turn")
+    comparative("H4", "full_protocol >= memory_alone", "full_protocol", "memory_alone")
 
-    present = [m for m in MEMORY_SYSTEMS if m in s]
+    # H5 is judged per memory system: a system at the floor shows nothing about hops and is
+    # excluded, so it can neither pass nor fail the claim on the strength of a 0%-vs-0% tie.
     text5 = "for every memory system, 2+ hop accuracy < 1-hop accuracy"
+    present = [m for m in MEMORY_SYSTEMS if m in s]
     if not present:
         out.append(_na("H5", text5, MEMORY_SYSTEMS))
     else:
-        ev = "; ".join(
-            f"{m}: 1-hop {s[m]['by_hops']['1']['acc']:.0%} vs 2+ {s[m]['by_hops']['2+']['acc']:.0%}"
-            for m in present
-        )
-        if all(s[m]["by_hops"]["1"]["acc"] <= FLOOR for m in present):
+        parts, verdicts = [], []
+        for m in present:
+            h1_, h2_ = s[m]["by_hops"]["1"], s[m]["by_hops"]["2+"]
+            desc = f"{m}: 1-hop {h1_['acc']:.0%} vs 2+ {h2_['acc']:.0%}"
+            if h1_["acc"] <= FLOOR:
+                parts.append(desc + " (at floor, excluded)")
+                continue
+            lo1 = wilson(h1_["k"], h1_["n"])[0]
+            hi2 = wilson(h2_["k"], h2_["n"])[1]
+            if h2_["acc"] >= h1_["acc"]:
+                verdicts.append("not met")
+            elif hi2 < lo1:  # intervals do not overlap
+                verdicts.append("met")
+            else:
+                verdicts.append("unresolved")
+            parts.append(desc)
+        if not verdicts:
             status = "unresolved (floor effect)"
+        elif "not met" in verdicts:
+            status = "not met"
+        elif all(v == "met" for v in verdicts):
+            status = "met"
         else:
-            ok = all(s[m]["by_hops"]["2+"]["acc"] < s[m]["by_hops"]["1"]["acc"] for m in present)
-            status = "met" if ok else "not met"
-        out.append({"id": "H5", "text": text5, "status": status, "evidence": ev})
+            status = "unresolved"
+        out.append(_h("H5", text5, status, "; ".join(parts)))
 
-    if need(
-        "H6", "memory_alone hallucinates on >= 70% of unanswerable questions", ["memory_alone"]
-    ):
-        rate = s["memory_alone"]["unanswerable"]["hallucination_rate"]
+    h6 = "memory_alone hallucinates on >= 70% of unanswerable questions"
+    if need("H6", h6, ["memory_alone"]):
+        un = s["memory_alone"]["unanswerable"]
+        lo, hi = wilson(un["answered"], un["n"])
+        status = "met" if lo >= 0.70 else "not met" if hi < 0.70 else "unresolved"
         out.append(
-            {
-                "id": "H6",
-                "text": "memory_alone hallucinates on >= 70% of unanswerable questions",
-                "status": "met" if rate >= 0.70 else "not met",
-                "evidence": f"{rate:.0%} answered",
-            }
+            _h("H6", h6, status, f"{un['answered']}/{un['n']} answered, 95% CI {lo:.0%}-{hi:.0%}")
         )
-    if need("H7", "closed_book scores < 15%", ["closed_book"]):
-        acc = s["closed_book"]["acc"]
-        out.append(
-            {
-                "id": "H7",
-                "text": "closed_book scores < 15%",
-                "status": "met" if acc < 0.15 else "not met",
-                "evidence": f"{acc:.0%}",
-            }
-        )
-    if need("H8", "gold_docs >= every other system (ceiling)", ["gold_docs"]):
-        beaten_by = [n for n in s if n != "gold_docs" and s[n]["acc"] > s["gold_docs"]["acc"]]
-        out.append(
-            {
-                "id": "H8",
-                "text": "gold_docs >= every other system (ceiling)",
-                "status": "not met" if beaten_by else "met",
-                "evidence": f"beaten by {', '.join(beaten_by)}"
-                if beaten_by
-                else "no system beats it",
-            }
-        )
+
+    h7 = "closed_book scores < 15%"
+    if need("H7", h7, ["closed_book"]):
+        cb = s["closed_book"]
+        lo, hi = cb["ci"]
+        status = "met" if hi < 0.15 else "not met" if lo >= 0.15 else "unresolved"
+        out.append(_h("H7", h7, status, f"{cb['acc']:.0%}, 95% CI {lo:.0%}-{hi:.0%}"))
+
+    h8 = "gold_docs >= every other system (ceiling)"
+    if need("H8", h8, ["gold_docs"]):
+        higher = [n for n in s if n != "gold_docs" and s[n]["acc"] > s["gold_docs"]["acc"]]
+        beaten = [n for n in higher if pairs[f"{n}__vs__gold_docs"]["p"] < ALPHA]
+        if beaten:
+            status, ev = "not met", f"significantly beaten by {', '.join(beaten)}"
+        elif higher:
+            status, ev = "unresolved", f"nominally below {', '.join(higher)}, not significantly"
+        else:
+            status, ev = "met", "no system scores higher"
+        out.append(_h("H8", h8, status, ev))
     return sorted(out, key=lambda h: h["id"])
 
 

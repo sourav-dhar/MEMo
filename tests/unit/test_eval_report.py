@@ -43,6 +43,47 @@ VERD = {
 }
 
 
+# ---- review findings: significance gates in both directions; per-system H5; Wilson on thresholds ----
+
+
+def big(n=20):
+    """n answerable items (half 1-hop, half 2-hop) + 4 unanswerable."""
+    ans = [
+        EvalItem(f"b:ans:{i}", "t", "answerable", f"Q{i}?", f"G{i}", 1 if i < n // 2 else 2)
+        for i in range(n)
+    ]
+    una = [EvalItem(f"b:una:{i}", "t", "unanswerable", f"U{i}?", note="n/a") for i in range(4)]
+    return ans + una
+
+
+def make(items, name, n_correct_ans, hop_pattern=None, una="abstained"):
+    """Build predictions+verdicts for one system: the first n_correct_ans answerables right."""
+    pr, vd = {}, {}
+    k = 0
+    for it in items:
+        pr[it.id] = {"id": it.id, "answer": "a", "exec_calls": 1, "mem_calls": 0, "seconds": 0.0}
+        if it.kind == "answerable":
+            ok = (it.id in hop_pattern) if hop_pattern is not None else (k < n_correct_ans)
+            k += 1
+            vd[(name, it.id)] = "correct" if ok else "incorrect"
+        else:
+            vd[(name, it.id)] = una
+    return pr, vd
+
+
+def results_for(items, systems):
+    preds, verd = {}, {}
+    for name, (n, kw) in systems.items():
+        p, v = make(items, name, n, **kw)
+        preds[name] = p
+        verd.update(v)
+    return build_results(items, preds, verd)
+
+
+def hyp(r):
+    return {h["id"]: h for h in r["hypotheses"]}
+
+
 def test_accuracy_abstention_and_intervals():
     r = build_results(ITEMS, PREDS, VERD)
     full, closed = r["systems"]["full_protocol"], r["systems"]["closed_book"]
@@ -95,11 +136,12 @@ def test_judge_errors_are_reported_and_never_counted_as_correct():
 
 def test_hypotheses_are_evaluated_by_code_not_by_feel():
     r = build_results(ITEMS, PREDS, VERD)
-    hyp = {h["id"]: h for h in evaluate_hypotheses(r)}
-    assert hyp["H1"]["status"] == "met"  # 0.75 - 0.0 >= 0.15
-    assert hyp["H7"]["status"] == "met"  # closed_book 0.0 < 0.15
-    assert hyp["H2"]["status"].startswith("n/a")  # bm25_rag was not run
-    assert hyp["H8"]["status"].startswith("n/a")  # gold_docs was not run
+    hyp_ = {h["id"]: h for h in r["hypotheses"]}
+    # 3 right vs 0 right out of 4 is a 75-point gap, but p = 0.25: four questions cannot settle it
+    assert hyp_["H1"]["status"] == "unresolved"
+    assert hyp_["H7"]["status"] == "unresolved"  # 0/4 has a Wilson upper bound far above 15%
+    assert hyp_["H2"]["status"].startswith("n/a")  # bm25_rag was not run
+    assert hyp_["H8"]["status"].startswith("n/a")  # gold_docs was not run
 
 
 def test_a_directionally_true_comparison_with_p_above_005_is_unresolved_not_met():
@@ -144,5 +186,61 @@ def test_hops_hypothesis_is_unresolved_when_one_hop_accuracy_is_itself_at_the_fl
 
 
 def test_a_real_gap_above_the_floor_is_still_reported_normally():
-    hyp = {h["id"]: h for h in evaluate_hypotheses(build_results(ITEMS, PREDS, VERD))}
-    assert hyp["H1"]["status"] == "met"  # 75% vs 0% is nowhere near the floor
+    items = big(20)
+    r = results_for(items, {"full_protocol": (18, {}), "closed_book": (0, {})})
+    assert hyp(r)["H1"]["status"] == "met"  # 90% vs 0% over 20 questions: p ~ 4e-6
+
+
+def test_a_one_question_loss_is_unresolved_not_not_met():
+    items = big(20)
+    r = results_for(items, {"full_protocol": (10, {}), "single_turn": (11, {})})
+    assert hyp(r)["H3"]["status"] == "unresolved", "11 vs 10 of 20 is not a significant difference"
+
+
+def test_a_significant_loss_is_not_met_and_a_significant_win_is_met():
+    items = big(20)
+    lose = results_for(items, {"full_protocol": (12, {}), "single_turn": (20, {})})
+    win = results_for(items, {"full_protocol": (20, {}), "single_turn": (12, {})})
+    assert hyp(lose)["H3"]["status"] == "not met"
+    assert hyp(win)["H3"]["status"] == "met"
+
+
+def test_h1_needs_both_the_gap_and_significance():
+    items = big(20)
+    ok = results_for(items, {"full_protocol": (18, {}), "closed_book": (2, {})})
+    assert hyp(ok)["H1"]["status"] == "met"
+    small = results_for(items, {"full_protocol": (3, {}), "closed_book": (1, {})})
+    assert hyp(small)["H1"]["status"] == "not met"  # observed gap < 15 points
+
+
+def test_h6_uses_the_wilson_lower_bound_not_the_point_estimate():
+    items = big(20)  # only 4 unanswerable: 4/4 answered has Wilson lower bound ~0.51 < 0.70
+    r = results_for(items, {"memory_alone": (5, {"una": "answered"})})
+    assert hyp(r)["H6"]["status"] == "unresolved"
+
+
+def test_h7_uses_the_wilson_upper_bound():
+    items = big(20)
+    r = results_for(items, {"closed_book": (0, {})})  # 0/20: upper bound ~16% > 15%
+    assert hyp(r)["H7"]["status"] == "unresolved"
+
+
+def test_h8_ceiling_beaten_by_noise_is_unresolved_not_not_met():
+    items = big(20)
+    r = results_for(items, {"gold_docs": (15, {}), "bm25_rag": (16, {})})
+    assert hyp(r)["H8"]["status"] == "unresolved"
+
+
+def test_h5_is_judged_per_system_so_one_system_above_the_floor_cannot_make_floor_ties_count():
+    items = big(20)
+    ones = {i.id for i in items if i.kind == "answerable" and i.hops == 1}
+    good = results_for(
+        items,
+        {
+            "memory_alone": (0, {"hop_pattern": set()}),  # at the floor everywhere
+            "full_protocol": (0, {"hop_pattern": ones}),  # perfect 1-hop, zero 2+ hop
+        },
+    )
+    h5 = hyp(good)["H5"]
+    assert h5["status"] == "met", h5  # full_protocol shows it; memory_alone is floor -> excluded
+    assert "memory_alone" in h5["evidence"] and "floor" in h5["evidence"].lower()
