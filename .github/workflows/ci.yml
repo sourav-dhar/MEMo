@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
       - run: .venv/bin/ruff check src tests scripts
       - run: .venv/bin/ruff format --check src tests scripts
@@ -37,7 +37,7 @@ jobs:
         python: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: uv venv --python ${{ matrix.python }} && uv pip install -e ".[dev]"
       - run: .venv/bin/pytest -m unit -W error::ResourceWarning
 
@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
       - run: .venv/bin/pytest -m integration
 
@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
       - run: .venv/bin/pytest -m e2e
 
@@ -64,7 +64,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
       - run: .venv/bin/pytest -m regression
 
@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: uv venv --python 3.12 && uv pip install -e ".[dev]"
       - run: .venv/bin/pytest --cov --cov-report=xml --cov-report=term-missing
       - uses: actions/upload-artifact@v7
