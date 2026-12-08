@@ -16,7 +16,7 @@ v1 had three problems found while building the harness:
 ## What v2 is
 | | v1 | v2 |
 |---|---|---|
-| answerable | 41 (21 one-hop, 20 two-hop) | **101** (68 one-hop, 33 two-hop) |
+| answerable | 41 (21 one-hop, 20 two-hop) | **101** (72 one-hop, 29 two-hop) |
 | unanswerable | 15 | **30** (6 per topic) |
 | median reference answer | 16 words | **2 words** (max 11) |
 | interval at ~25% accuracy | roughly +/-15 | roughly +/-9 |
