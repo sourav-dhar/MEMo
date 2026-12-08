@@ -2338,3 +2338,4 @@
 {"ts": 1796763089.560578, "kind": "evaldraft", "model": "claude-sonnet-5-5", "usd": 0.014214, "meta": {"prompt_tokens": 4168, "completion_tokens": 114, "usage": "reported"}}
 {"ts": 1796763091.1923032, "kind": "evaldraft", "model": "claude-sonnet-5-5", "usd": 0.013383, "meta": {"prompt_tokens": 3996, "completion_tokens": 93, "usage": "reported"}}
 {"ts": 1796763093.37567, "kind": "evaldraft", "model": "claude-sonnet-5-5", "usd": 0.01425, "meta": {"prompt_tokens": 4350, "completion_tokens": 80, "usage": "reported"}}
+{"ts": 1796763204.2840059, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": 0.08, "meta": {"run": "freshcorpus_div_s2_e10", "status": "cancelled-client-died", "estimate": true, "note": "~6 min of GPU before the local client died and Modal stopped the app; estimated at $0.80/h"}}
