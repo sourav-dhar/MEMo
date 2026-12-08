@@ -23,6 +23,7 @@ from dotenv import load_dotenv
 from memo.config import COLLECT_CAP, TAVILY_USD_PER_SEARCH
 from memo.ledger import BudgetExceeded, Ledger
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 load_dotenv(".env")
 LEDGER = Ledger("runs/ledger.jsonl")
 QUOTA_CODES = {401, 402, 429, 432, 433}  # auth/quota: stop, do not pretend the corpus is complete

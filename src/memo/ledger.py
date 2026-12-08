@@ -17,12 +17,20 @@ class BudgetExceeded(RuntimeError):
     """Raised when accumulated spend for a kind exceeds its cap."""
 
 
+# One lock and one pending-reservation table per ledger FILE, shared by every Ledger object
+# in this process (separate clients and scripts each build their own Ledger). Cross-process
+# reservations are not visible; run one paid job per ledger at a time.
+_SHARED: dict[Path, tuple[threading.Lock, dict[str, float]]] = {}
+_SHARED_GUARD = threading.Lock()
+
+
 class Ledger:
     def __init__(self, path: Path | str):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._lock = threading.Lock()
-        self._pending: dict[str, float] = {}
+        key = self.path.resolve()
+        with _SHARED_GUARD:
+            self._lock, self._pending = _SHARED.setdefault(key, (threading.Lock(), {}))
 
     def record(self, kind: str, model: str, usd: float, meta: dict) -> None:
         entry = {"ts": time.time(), "kind": kind, "model": model, "usd": usd, "meta": meta}

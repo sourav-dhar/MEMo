@@ -44,6 +44,7 @@ class Transcript:
     answer: str = ""
     entity: str | None = None
     confirmed: bool = False
+    degraded: int = 0  # executive calls that returned nothing and fell back
     turns: list[Turn] = field(default_factory=list)
 
 
@@ -94,16 +95,18 @@ def _as_list(value) -> list:
     return value if isinstance(value, list) else []
 
 
-def _ask_exec(executive: Chat, prompt: str, temperature: float) -> str:
-    """Executive call. A failing executive (empty completion, API error) degrades to ''
-    so the protocol can fall back; a blown budget must still stop everything."""
+def _ask_exec(executive: Chat, prompt: str, temperature: float, t: Transcript) -> str:
+    """Executive call. Only an *empty completion* (RuntimeError from the client) degrades to ''
+    and is counted. Budget stops, unpriced models and auth/config errors propagate: a
+    misconfigured executive must crash, not quietly produce a zeroed score."""
     try:
         return executive.complete(
             [{"role": "user", "content": prompt}], temperature=temperature, max_tokens=800
         )
     except BudgetExceeded:
         raise
-    except Exception:
+    except RuntimeError:
+        t.degraded += 1
         return ""
 
 
@@ -138,7 +141,7 @@ def run_protocol(
     tracker = StreakTracker()
 
     # ---- Stage 1: grounding -------------------------------------------------
-    d = _parse(_ask_exec(executive, prompts.STAGE1.format(question=question), T_STAGE1[0]))
+    d = _parse(_ask_exec(executive, prompts.STAGE1.format(question=question), T_STAGE1[0], t))
     subs = [x for x in map(_text, _as_list((d or {}).get("sub_questions"))) if x]
     subs = (subs or [question])[:MAX_SUBQUESTIONS]
     grounding: list[tuple[str, str]] = []
@@ -157,7 +160,7 @@ def run_protocol(
             history=_fmt(history),
             streaks=tracker.describe(),
         )
-        d = _parse(_ask_exec(executive, prompt, T_STAGE2[0]))
+        d = _parse(_ask_exec(executive, prompt, T_STAGE2[0], t))
         if d is None:
             break
         for c in map(_text, _as_list(d.get("candidates"))):
@@ -189,7 +192,7 @@ def run_protocol(
                 grounding=_fmt(grounding),
                 facts=_fmt(facts),
             )
-            d = _parse(_ask_exec(executive, prompt, T_STAGE3[0]))
+            d = _parse(_ask_exec(executive, prompt, T_STAGE3[0], t))
             if d is None:
                 break
             new = _text(d.get("entity"))
@@ -211,5 +214,5 @@ def run_protocol(
         grounding=_fmt([g for g in grounding if not is_uncertain(g[1])]),
         facts=_fmt(facts),
     )
-    t.answer = _ask_exec(executive, final, T_FINAL).strip() or NO_ANSWER
+    t.answer = _ask_exec(executive, final, T_FINAL, t).strip() or NO_ANSWER
     return t

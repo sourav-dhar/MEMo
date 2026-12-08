@@ -116,6 +116,7 @@ def build_training_set(pairs_path: Path, out_path: Path, eval_dir: Path) -> dict
         "duplicates": dupes,
         "quarantined": len(quarantined),
         "eval_fingerprint": eval_fingerprint(load_eval_questions(eval_dir)),
+        "train_sha256": hashlib.sha256(out_path.read_bytes()).hexdigest(),
     }
     _manifest_path(out_path).write_text(json.dumps(report, indent=2))
     return report
@@ -130,6 +131,10 @@ def verify_manifest(train_path: Path, eval_dir: Path) -> dict:
     if manifest["eval_fingerprint"] != eval_fingerprint(load_eval_questions(eval_dir)):
         raise ValueError(
             "eval set changed since this training file was built; rebuild with scripts/build_train.py"
+        )
+    if manifest.get("train_sha256") != hashlib.sha256(Path(train_path).read_bytes()).hexdigest():
+        raise ValueError(
+            "training file changed since its manifest was written; rebuild with scripts/build_train.py"
         )
     return manifest
 

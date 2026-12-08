@@ -81,7 +81,15 @@ def train(
     def encode(row):
         return encode_example(tokenizer, row["messages"], max_len=2048)
 
-    examples = [encode(r) for r in rows]
+    examples, skipped = [], []
+    for r in rows:
+        try:
+            examples.append(encode(r))
+        except ValueError as exc:  # one odd/long row must not kill a paid run
+            skipped.append(str(exc)[:80])
+    print(f"encoded {len(examples)} rows, skipped {len(skipped)}")
+    if len(skipped) > max(1, len(rows) // 100):  # >1% bad rows means the template/data is wrong
+        raise ValueError(f"{len(skipped)}/{len(rows)} rows failed to encode, e.g. {skipped[:3]}")
 
     def collate(batch):
         pad = tokenizer.pad_token_id or 0
@@ -155,15 +163,17 @@ def main(
     ledger = Ledger("runs/ledger.jsonl")
     worst_case = MAX_HOURS * GPU_USD_PER_HOUR
 
+    train_file = train_file or "runs/train/freshcorpus.jsonl"
+    # refuses any file not built by scripts/build_train.py against the current eval set,
+    # smoke runs included: a smoke test must exercise the real, filtered data path
+    manifest = verify_manifest(Path(train_file), Path("data/freshcorpus/eval"))
+    print(f"manifest ok: {manifest['rows']} rows, {manifest['quarantined']} quarantined")
     if smoke:
         run_name = run_name or "smoke"
-        rows = Path(train_file or "runs/train/freshcorpus.jsonl").read_text().splitlines()[:32]
-        jsonl, max_steps, epochs, worst_case = "\n".join(rows), 10, 1, 0.25
+        rows = Path(train_file).read_text().splitlines()[:32]
+        jsonl, max_steps, epochs = "\n".join(rows), 10, 1
     else:
-        assert train_file and run_name, "--train-file and --run-name required"
-        # refuses any file not built by scripts/build_train.py against the current eval set
-        manifest = verify_manifest(Path(train_file), Path("data/freshcorpus/eval"))
-        print(f"manifest ok: {manifest['rows']} rows, {manifest['quarantined']} quarantined")
+        assert run_name, "--run-name required"
         jsonl, max_steps = Path(train_file).read_text(), -1
 
     started = time.time()

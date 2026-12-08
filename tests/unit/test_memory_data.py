@@ -160,3 +160,29 @@ def test_verify_manifest_refuses_a_training_file_without_one(tmp_path):
 
 def test_eval_fingerprint_is_order_and_case_insensitive():
     assert eval_fingerprint(["B?", "a?"]) == eval_fingerprint(["A?", "b?"])
+
+
+def test_manifest_detects_a_training_file_edited_after_the_build(tmp_path):
+    pairs = tmp_path / "pairs.jsonl"
+    write_pairs(pairs, [("Who makes Alpha?", "Acme.", "direct")])
+    evaldir = tmp_path / "eval"
+    evaldir.mkdir()
+    (evaldir / "t.json").write_text(json.dumps({"answerable": [], "unanswerable": []}))
+    out = tmp_path / "train.jsonl"
+    build_training_set(pairs, out, evaldir)
+    verify_manifest(out, evaldir)
+
+    with out.open("a") as f:  # someone appends a held-out-looking row by hand
+        f.write(
+            json.dumps(
+                {
+                    "messages": [
+                        {"role": "user", "content": "x"},
+                        {"role": "assistant", "content": "y"},
+                    ]
+                }
+            )
+            + "\n"
+        )
+    with pytest.raises(ValueError, match="changed"):
+        verify_manifest(out, evaldir)

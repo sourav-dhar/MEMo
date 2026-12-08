@@ -108,3 +108,15 @@ def test_concurrent_reservations_never_exceed_cap(ledger):
     for th in threads:
         th.join()
     assert len(entered) == 2 and len(rejected) == 6
+
+
+def test_two_ledger_objects_on_one_file_share_reservations(tmp_path):
+    """Separate clients/scripts in one process each build a Ledger; capacity must be shared."""
+    path = tmp_path / "shared.jsonl"
+    a, b = Ledger(path), Ledger(path)
+    with (
+        a.reserve("synth", est_usd=0.7, cap=1.0),
+        pytest.raises(BudgetExceeded),
+        b.reserve("synth", est_usd=0.7, cap=1.0),
+    ):
+        pass

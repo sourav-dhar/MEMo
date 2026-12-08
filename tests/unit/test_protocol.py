@@ -260,3 +260,20 @@ def test_budget_exceeded_still_propagates_through_the_protocol():
 
     with pytest.raises(BudgetExceeded):
         run_protocol(RaisingExecutive(BudgetExceeded("cap")), FakeClient({"?": "x"}), Q)
+
+
+# ---- re-review findings ----
+
+
+def test_misconfigured_executive_crashes_instead_of_zeroing_scores():
+    from memo.config import UnknownModelPrice
+
+    with pytest.raises(UnknownModelPrice):
+        run_protocol(RaisingExecutive(UnknownModelPrice("typo-model")), FakeClient({"?": "x"}), Q)
+    with pytest.raises(PermissionError):  # stands in for an auth failure
+        run_protocol(RaisingExecutive(PermissionError("bad key")), FakeClient({"?": "x"}), Q)
+
+
+def test_degraded_executive_turns_are_counted_in_the_transcript():
+    t = run_protocol(RaisingExecutive(RuntimeError("empty completion")), FakeClient({"?": "x"}), Q)
+    assert t.degraded >= 2  # decomposition and final synthesis both fell back

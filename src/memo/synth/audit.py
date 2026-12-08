@@ -16,9 +16,12 @@ ALLEGATION = re.compile(
     r"misconduct|fraud\w*|crimes?|criminal|bully\w*|lawsuit|sued)\b",
     re.I,
 )
+# a *source*: "per NPR" (case-sensitive source name, so "per cent"/"per year" do not count)
+# or a speech/report verb. Bare hedges ("allegedly") name no source and do not count.
+PER_SOURCE = re.compile(r"\b[Pp]er [A-Z]")
 ATTRIBUTION = re.compile(
-    r"\bper [A-Z]|\b(according to|reported|reports|said|told|wrote|announced|confirmed|stated|"
-    r"noted|described|claimed|alleged|allegedly|allegation\w*|testified|filed)\b",
+    r"\b(according to|reported|reports|said|told|wrote|announced|confirmed|stated|noted|"
+    r"described|claimed|testified|filed)\b",
     re.I,
 )
 NAMED_PERSON = re.compile(r"\b[A-Z][a-z]+ [A-Z][a-z]+\b")
@@ -31,7 +34,7 @@ def find_unattributed(pairs: list[QAPair]) -> list[QAPair]:
         if (
             ALLEGATION.search(text)
             and NAMED_PERSON.search(text)
-            and not ATTRIBUTION.search(p.answer)
+            and not (ATTRIBUTION.search(p.answer) or PER_SOURCE.search(p.answer))
         ):
             flagged.append(p)
     return flagged

@@ -50,3 +50,15 @@ def test_audit_treats_official_actions_as_facts_not_allegations():
         "Manchester United announced the sacking in October 2026.",
     )
     assert find_unattributed([official]) == []
+
+
+def test_per_cent_and_per_year_are_not_attribution():
+    p = pair(
+        "What was Jensen Huang accused of?", "He was accused of smuggling, up 40 per cent per year."
+    )
+    assert len(find_unattributed([p])) == 1
+
+
+def test_a_bare_hedge_without_a_source_is_still_unattributed():
+    p = pair("What did Gautam Gambhir allegedly do?", "He allegedly bullied a teammate.")
+    assert len(find_unattributed([p])) == 1

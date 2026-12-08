@@ -325,3 +325,5 @@
 {"ts": 1796722132.1311092, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": 0.0068613363901774095, "meta": {"run": "smoke", "status": "failed", "error": "ModuleNotFoundError"}}
 {"ts": 1796722175.048351, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": 0.006874218887752958, "meta": {"run": "smoke", "status": "failed", "error": "ModuleNotFoundError"}}
 {"ts": 1796722290.657438, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": 0.02031035778257582, "meta": {"run": "smoke", "status": "ok", "wall_seconds": 91.39661908149719, "gpu_seconds": 12.886777639389038, "train_loss": 1.380836057662964}}
+{"ts": 1796722426.784139, "kind": "review", "model": "claude-opus-5-5", "usd": 0.952785, "meta": {"prompt_tokens": 25694, "completion_tokens": 7565, "usage": "reported"}}
+{"ts": 1796722588.269933, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": 0.02072415510813395, "meta": {"run": "smoke", "status": "ok", "wall_seconds": 93.2587058544159, "gpu_seconds": 19.14346933364868, "train_loss": 2.3320993423461913}}
