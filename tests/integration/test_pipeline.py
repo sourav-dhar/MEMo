@@ -128,3 +128,27 @@ def test_adding_a_doc_to_a_group_regenerates_cross_document_pairs(tmp_path):
     assert any("ACROSS documents" in x["messages"][-1]["content"] for x in second.calls), (
         "a changed group must re-run step 5, not replay the stale topic-keyed result"
     )
+
+
+def test_a_variant_pass_is_not_a_replay_of_the_first_pass(tmp_path):
+    docs = [Doc(id="a", title="A", text="Alpha is red.", topics=["models"])]
+    first = FakeClient(SCRIPT)
+    run_pipeline(first, docs, {"models": ["a"]}, out_dir=tmp_path / "p1")
+
+    second = FakeClient(SCRIPT)
+    run_pipeline(
+        second,
+        docs,
+        {"models": ["a"]},
+        out_dir=tmp_path / "p2",
+        variant="Variation 2: prefer why/how questions.",
+        temperature=1.0,
+    )
+    assert len(second.calls) == len(first.calls) > 0
+    sent = " ".join(c["messages"][-1]["content"] for c in second.calls)
+    assert "Variation 2" in sent
+    temps = [c["temperature"] for c in second.calls]
+    # generating steps use the pass temperature; the single verification call keeps its original 0.7
+    assert sorted(set(temps)) == [0.7, 1.0] and temps.count(0.7) == 1
+    # the first pass's prompts carry no variant, so its cache keys cannot collide with pass 2's
+    assert "Variation" not in " ".join(c["messages"][-1]["content"] for c in first.calls)
