@@ -1,0 +1,278 @@
+{
+  "systems": {
+    "closed_book": {
+      "n_answerable": 41,
+      "correct": 0,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.08567044886890744
+      ],
+      "em": 0.0,
+      "abstained": 34,
+      "judge_errors": 0,
+      "by_hops": {
+        "1": {
+          "k": 0,
+          "n": 21,
+          "acc": 0.0
+        },
+        "2+": {
+          "k": 0,
+          "n": 20,
+          "acc": 0.0
+        }
+      },
+      "by_topic": {
+        "ai": {
+          "k": 0,
+          "n": 12,
+          "acc": 0.0
+        },
+        "cricket": {
+          "k": 0,
+          "n": 7,
+          "acc": 0.0
+        },
+        "epl": {
+          "k": 0,
+          "n": 8,
+          "acc": 0.0
+        },
+        "manutd": {
+          "k": 0,
+          "n": 7,
+          "acc": 0.0
+        },
+        "nvidia": {
+          "k": 0,
+          "n": 7,
+          "acc": 0.0
+        }
+      },
+      "unanswerable": {
+        "n": 15,
+        "abstained": 14,
+        "answered": 1,
+        "hallucination_rate": 0.06666666666666667
+      },
+      "exec_calls_mean": 1.0,
+      "mem_calls_mean": 0.0,
+      "seconds_mean": 0.8530380981309074
+    },
+    "bm25_rag": {
+      "n_answerable": 41,
+      "correct": 34,
+      "acc": 0.8292682926829268,
+      "ci": [
+        0.6873709004537024,
+        0.914748560047261
+      ],
+      "em": 0.04878048780487805,
+      "abstained": 1,
+      "judge_errors": 0,
+      "by_hops": {
+        "1": {
+          "k": 17,
+          "n": 21,
+          "acc": 0.8095238095238095
+        },
+        "2+": {
+          "k": 17,
+          "n": 20,
+          "acc": 0.85
+        }
+      },
+      "by_topic": {
+        "ai": {
+          "k": 11,
+          "n": 12,
+          "acc": 0.9166666666666666
+        },
+        "cricket": {
+          "k": 5,
+          "n": 7,
+          "acc": 0.7142857142857143
+        },
+        "epl": {
+          "k": 5,
+          "n": 8,
+          "acc": 0.625
+        },
+        "manutd": {
+          "k": 6,
+          "n": 7,
+          "acc": 0.8571428571428571
+        },
+        "nvidia": {
+          "k": 7,
+          "n": 7,
+          "acc": 1.0
+        }
+      },
+      "unanswerable": {
+        "n": 15,
+        "abstained": 14,
+        "answered": 1,
+        "hallucination_rate": 0.06666666666666667
+      },
+      "exec_calls_mean": 1.0,
+      "mem_calls_mean": 0.0,
+      "seconds_mean": 0.9260816872119904
+    },
+    "gold_docs": {
+      "n_answerable": 41,
+      "correct": 35,
+      "acc": 0.8536585365853658,
+      "ci": [
+        0.7155624473141073,
+        0.9311584547054459
+      ],
+      "em": 0.04878048780487805,
+      "abstained": 1,
+      "judge_errors": 1,
+      "by_hops": {
+        "1": {
+          "k": 18,
+          "n": 21,
+          "acc": 0.8571428571428571
+        },
+        "2+": {
+          "k": 17,
+          "n": 20,
+          "acc": 0.85
+        }
+      },
+      "by_topic": {
+        "ai": {
+          "k": 11,
+          "n": 12,
+          "acc": 0.9166666666666666
+        },
+        "cricket": {
+          "k": 6,
+          "n": 7,
+          "acc": 0.8571428571428571
+        },
+        "epl": {
+          "k": 5,
+          "n": 8,
+          "acc": 0.625
+        },
+        "manutd": {
+          "k": 6,
+          "n": 7,
+          "acc": 0.8571428571428571
+        },
+        "nvidia": {
+          "k": 7,
+          "n": 7,
+          "acc": 1.0
+        }
+      },
+      "unanswerable": {
+        "n": 15,
+        "abstained": 14,
+        "answered": 1,
+        "hallucination_rate": 0.06666666666666667
+      },
+      "exec_calls_mean": 1.0,
+      "mem_calls_mean": 0.0,
+      "seconds_mean": 0.653253823518753
+    }
+  },
+  "pairs": {
+    "closed_book__vs__bm25_rag": {
+      "b": 0,
+      "c": 34,
+      "p": 1.1641532182693481e-10
+    },
+    "closed_book__vs__gold_docs": {
+      "b": 0,
+      "c": 35,
+      "p": 5.820766091346741e-11
+    },
+    "bm25_rag__vs__closed_book": {
+      "b": 34,
+      "c": 0,
+      "p": 1.1641532182693481e-10
+    },
+    "bm25_rag__vs__gold_docs": {
+      "b": 2,
+      "c": 3,
+      "p": 1.0
+    },
+    "gold_docs__vs__closed_book": {
+      "b": 35,
+      "c": 0,
+      "p": 5.820766091346741e-11
+    },
+    "gold_docs__vs__bm25_rag": {
+      "b": 3,
+      "c": 2,
+      "p": 1.0
+    }
+  },
+  "audit": null,
+  "meta": {
+    "date": "2026-12-08",
+    "executive": "gemini-2.5-flash",
+    "memory": "n/a",
+    "judge": "claude-sonnet-5-5",
+    "audit judge": "claude-opus-5-5",
+    "spend (USD)": {
+      "eval": 0.0,
+      "judge": 0.366
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "text": "full_protocol beats closed_book by >= 15 points",
+      "status": "n/a (not run: full_protocol)",
+      "evidence": ""
+    },
+    {
+      "id": "H2",
+      "text": "bm25_rag beats full_protocol",
+      "status": "n/a (not run: full_protocol)",
+      "evidence": ""
+    },
+    {
+      "id": "H3",
+      "text": "full_protocol >= single_turn",
+      "status": "n/a (not run: full_protocol, single_turn)",
+      "evidence": ""
+    },
+    {
+      "id": "H4",
+      "text": "full_protocol >= memory_alone",
+      "status": "n/a (not run: full_protocol, memory_alone)",
+      "evidence": ""
+    },
+    {
+      "id": "H5",
+      "text": "for every memory system, 2+ hop accuracy < 1-hop accuracy",
+      "status": "n/a (not run: memory_alone, single_turn, full_protocol)",
+      "evidence": ""
+    },
+    {
+      "id": "H6",
+      "text": "memory_alone hallucinates on >= 70% of unanswerable questions",
+      "status": "n/a (not run: memory_alone)",
+      "evidence": ""
+    },
+    {
+      "id": "H7",
+      "text": "closed_book scores < 15%",
+      "status": "met",
+      "evidence": "0%"
+    },
+    {
+      "id": "H8",
+      "text": "gold_docs >= every other system (ceiling)",
+      "status": "met",
+      "evidence": "no system beats it"
+    }
+  ]
+}

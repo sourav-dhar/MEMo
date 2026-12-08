@@ -61,7 +61,12 @@ def judge_all(
     """Blind, shuffled judging. The judge never sees system names, and the order is shuffled so
     no run of consecutive calls belongs to one system."""
     path = Path(out_dir) / "verdicts.jsonl"
-    verdicts: dict[Key, str] = {(r["system"], r["id"]): r["verdict"] for r in _read_jsonl(path)}
+    # a recorded judge_error is not a result: drop it so the item is judged again
+    verdicts: dict[Key, str] = {
+        (r["system"], r["id"]): r["verdict"]
+        for r in _read_jsonl(path)
+        if r["verdict"] != "judge_error"
+    }
     by_id = {i.id: i for i in items}
     todo = [
         (system, item_id)

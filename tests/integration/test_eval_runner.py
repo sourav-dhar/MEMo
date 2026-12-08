@@ -111,3 +111,23 @@ def test_audit_reports_agreement_between_two_judges(tmp_path):
     report = audit_judgements(preds, ITEMS, primary, Disagreeing(), tmp_path, n=4, seed=3)
     assert report["n"] == 4 and 0.0 <= report["agreement"] <= 1.0
     assert "kappa" in report and (tmp_path / "audit.jsonl").exists()
+
+
+def test_judge_errors_are_retried_on_resume_not_remembered_forever(tmp_path):
+    preds = run_predictions([EchoSystem("sys_a")], ITEMS[:2], tmp_path)
+
+    class FailsOnce:
+        def __init__(self):
+            self.n = 0
+
+        def complete(self, messages, temperature, max_tokens=300):
+            self.n += 1
+            return "garbage" if self.n <= 2 else '{"verdict": "correct"}'  # item 1 fails both tries
+
+    first = judge_all(preds, ITEMS[:2], FailsOnce(), tmp_path, workers=1, seed=1)
+    assert "judge_error" in first.values()
+
+    healthy = PromptRecorder()
+    second = judge_all(preds, ITEMS[:2], healthy, tmp_path, workers=1, seed=1)
+    assert "judge_error" not in second.values()
+    assert len(healthy.prompts) == 1, "only the errored item is re-judged, the good one is kept"

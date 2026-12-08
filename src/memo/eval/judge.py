@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from memo.clients import Chat
 
@@ -40,16 +41,24 @@ Verdicts:
 Reply with ONLY JSON: {{"verdict": "abstained" | "answered", "rationale": "one sentence"}}"""
 
 
+_LABEL = re.compile(r'"verdict"\s*:\s*"([A-Za-z_]+)"')
+
+
 def parse_verdict(raw: str, allowed: set[str]) -> str:
-    """Extract a verdict label; anything unusable becomes 'judge_error' (never a guess)."""
+    """Extract a verdict label; anything unusable becomes 'judge_error' (never a guess).
+
+    Strict JSON first. If the rationale contains unescaped quotes (seen on a real run) the JSON is
+    invalid but the label is still unambiguous, so fall back to reading just the verdict field.
+    An unknown label is still an error in both paths."""
+    label = ""
     start, end = raw.find("{"), raw.rfind("}")
-    if start == -1 or end <= start:
-        return "judge_error"
-    try:
-        label = json.loads(raw[start : end + 1]).get("verdict", "")
-    except (json.JSONDecodeError, AttributeError):
-        return "judge_error"
-    label = str(label).strip().lower()
+    if start != -1 and end > start:
+        try:
+            label = str(json.loads(raw[start : end + 1]).get("verdict", ""))
+        except (json.JSONDecodeError, AttributeError):
+            m = _LABEL.search(raw)
+            label = m.group(1) if m else ""
+    label = label.strip().lower()
     return label if label in allowed else "judge_error"
 
 

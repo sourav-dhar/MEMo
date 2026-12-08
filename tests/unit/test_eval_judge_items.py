@@ -103,3 +103,16 @@ def test_judge_error_is_retried_once_then_recorded_not_guessed():
     fake = FakeClient(["garbage", "still garbage"])
     assert judge_answerable(fake, "q", "g", "p") == "judge_error"
     assert len(fake.calls) == 2
+
+
+# ---- found on the first real judge run: a reply with an unescaped quote in the rationale ----
+
+
+def test_parse_verdict_recovers_the_label_from_json_with_a_broken_rationale():
+    raw = '{"verdict": "correct", "rationale": "The candidate says "eight series" which matches."}'
+    assert parse_verdict(raw, {"correct", "incorrect", "abstained"}) == "correct"
+
+
+def test_parse_verdict_regex_fallback_still_refuses_unknown_labels():
+    raw = '{"verdict": "maybe", "rationale": "has "quotes" inside"}'
+    assert parse_verdict(raw, {"correct", "incorrect", "abstained"}) == "judge_error"
