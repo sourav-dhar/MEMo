@@ -29,3 +29,13 @@ review/
 runs/cache.sqlite*
 runs/train/smoke*
 runs/synth/trial/
+
+# adapter directories: keep only the small run records (hparams/recall/loss/adapter_config);
+# tokenizer and base-model files are reproducible from the base model and are large
+runs/train/*/tokenizer.json
+runs/train/*/tokenizer_config.json
+runs/train/*/vocab.json
+runs/train/*/merges.txt
+runs/train/*/added_tokens.json
+runs/train/*/special_tokens_map.json
+runs/train/*/README.md
