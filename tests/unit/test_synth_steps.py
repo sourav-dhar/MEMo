@@ -170,3 +170,33 @@ def test_step3_unhashable_or_stringy_index_does_not_crash_or_fail_open():
     assert [p.question for p in out] == ["Who released Qwen3?"], (
         "a stringified index '0' must still apply; a list index must be ignored, not crash"
     )
+
+
+# ---- experiment #20: a "pass" must differ from the first one, not replay it ----
+
+
+def test_variant_text_reaches_every_generating_prompt_and_only_those():
+    from memo.synth.steps import step4_entities, step5_cross
+
+    pair = [QAPair(question="Who released Qwen3?", answer="Alibaba.", kind="direct")]
+    fake = FakeClient(["[]"] * 5)
+    step1_extract(fake, CHUNK, variant="VARIANT-MARK")
+    step2_consolidate(fake, pair, variant="VARIANT-MARK")
+    step3_verify(fake, pair, chunk=CHUNK)  # verification judges self-containment: no variant
+    step4_entities(fake, pair, variant="VARIANT-MARK")
+    step5_cross(fake, pair, variant="VARIANT-MARK")
+    sent = [c["messages"][-1]["content"] for c in fake.calls]
+    assert [("VARIANT-MARK" in s) for s in sent] == [True, True, False, True, True]
+
+
+def test_temperature_is_passed_through_to_the_client():
+    fake = FakeClient(["[]"])
+    step1_extract(fake, CHUNK, temperature=1.0)
+    assert fake.calls[0]["temperature"] == 1.0
+
+
+def test_default_call_is_unchanged_by_the_new_options():
+    fake = FakeClient(["[]"])
+    step1_extract(fake, CHUNK)
+    assert fake.calls[0]["temperature"] == 0.7
+    assert "Variation" not in fake.calls[0]["messages"][-1]["content"]

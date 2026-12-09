@@ -104,6 +104,12 @@ def generator_role(model: str) -> RoleConfig:
             # Sonnet 5.x burns max_tokens on hidden reasoning unless told not to
             extra_body={"thinking": {"type": "between_tools"}} if "sonnet" in model else None,
         )
+    if model.startswith("gemini-"):
+        return RoleConfig(
+            base_url="https://generativelanguage.googleapis.com/v1beta/openai",
+            api_key=os.environ["GEMINI_API_KEY"],
+            model=model,
+        )
     raise ValueError(
         f"no provider mapping for generator model {model!r}; set GEN_* in .env instead"
     )

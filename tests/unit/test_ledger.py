@@ -149,3 +149,12 @@ def test_generator_role_rejects_unknown_provider_prefix():
 
     with pytest.raises(ValueError, match="no provider"):
         generator_role("mystery-model-9")
+
+
+def test_generator_role_maps_gemini_to_its_openai_compatible_endpoint(monkeypatch):
+    from memo.config import generator_role
+
+    monkeypatch.setenv("GEMINI_API_KEY", "g-test")
+    role = generator_role("gemini-2.5-flash")
+    assert role.base_url == "https://generativelanguage.googleapis.com/v1beta/openai"
+    assert role.api_key == "g-test" and role.model == "gemini-2.5-flash"

@@ -5,7 +5,7 @@ unattributed allegations about named people for human review, and writes a manif
 scripts/train_modal.py verifies before spending any GPU money.
 
 Usage:
-    python scripts/build_train.py [--pairs runs/synth/freshcorpus/pairs.jsonl]
+    python scripts/build_train.py [--pairs runs/synth/freshcorpus/pairs.jsonl [more.jsonl ...]]
                                   [--out runs/train/freshcorpus.jsonl]
 """
 
@@ -18,7 +18,13 @@ from memo.memory.data import build_training_set, default_eval_dirs
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--pairs", type=Path, default=Path("runs/synth/freshcorpus/pairs.jsonl"))
+    parser.add_argument(
+        "--pairs",
+        type=Path,
+        nargs="+",
+        default=[Path("runs/synth/freshcorpus/pairs.jsonl")],
+        help="one or more reflection pair files; merged and deduplicated",
+    )
     parser.add_argument("--out", type=Path, default=Path("runs/train/freshcorpus.jsonl"))
     args = parser.parse_args()
     report = build_training_set(args.pairs, args.out, default_eval_dirs())

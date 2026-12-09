@@ -4,6 +4,8 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), ver
 
 ## [Unreleased]
 ### Added
+- Synthesis passes: `--variant` / `--temperature`; near-duplicate eval exclusion; multi-file training sets;
+  trainer `--seed` and `--micro-batch`; gemini generator mapping.
 - Evaluation harness: six systems, blind shuffled judging (Sonnet 5.5, Opus 5.5 audit), Wilson / exact
   McNemar statistics, and eight pre-registered hypotheses evaluated in code (`docs/EVAL_RUBRIC.md`,
   `docs/EVAL_HYPOTHESES.md`). Resumable and fingerprinted; verdicts bound to the answer they judged.
@@ -15,6 +17,8 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), ver
 - LoRA learning rate was the paper's full-SFT rate (2e-5), not its LoRA rate (2e-4): the first memory
   recalled 8% of its own training data (#17).
 ### Findings
+- More varied reflections (2.7x, three extra Gemini passes) lift held-out memory accuracy to ~40% (46%/34%)
+  but only at 10 passes per pair; at matched compute they did nothing (#20).
 - Memory adds +22 points over the executive alone (p = 0.004); BM25 RAG still leads (83% vs 22%).
 - Memorising is not generalising: 78% train recall, 7% held-out at rank 8; rank 32 reaches 27%.
 ### Changed
