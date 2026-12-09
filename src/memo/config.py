@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 SYNTH_CAP = 14.0
 TRAIN_CAP = 10.0
 EVAL_CAP = 5.0
+EVALREVIEW_CAP = 10.0  # two reviewer models over every eval-v2 item
 DRAFT_CAP = 6.0  # drafting eval questions (Sonnet 5.5): generation + unanswerable verification
 JUDGE_CAP = 6.0  # Sonnet 5.5 primary judge + Opus 5.5 audit sample
 COLLECT_CAP = 3.0
@@ -30,6 +31,9 @@ PRICES: dict[str, tuple[float, float]] = {
     "claude-haiku-5-5": (1.0, 5.0),
     "claude-sonnet-5-5": (3.0, 15.0),
     "claude-opus-5-5": (15.0, 75.0),  # estimate
+    # reviewers for eval v2 (prices are conservative ESTIMATES, deliberately on the high side)
+    "gpt-5.2": (2.5, 20.0),
+    "gemini-3.1-pro-preview": (2.5, 15.0),
 }
 
 
@@ -108,6 +112,12 @@ def generator_role(model: str) -> RoleConfig:
         return RoleConfig(
             base_url="https://generativelanguage.googleapis.com/v1beta/openai",
             api_key=os.environ["GEMINI_API_KEY"],
+            model=model,
+        )
+    if model.startswith("gpt-"):
+        return RoleConfig(
+            base_url="https://api.openai.com/v1",
+            api_key=os.environ["OPENAI_API_KEY"],
             model=model,
         )
     raise ValueError(

@@ -158,3 +158,12 @@ def test_generator_role_maps_gemini_to_its_openai_compatible_endpoint(monkeypatc
     role = generator_role("gemini-2.5-flash")
     assert role.base_url == "https://generativelanguage.googleapis.com/v1beta/openai"
     assert role.api_key == "g-test" and role.model == "gemini-2.5-flash"
+
+
+def test_generator_role_maps_gpt_models_to_openai(monkeypatch):
+    from memo.config import generator_role
+
+    monkeypatch.setenv("OPENAI_API_KEY", "o-test")
+    role = generator_role("gpt-5.2")
+    assert role.base_url == "https://api.openai.com/v1"
+    assert role.api_key == "o-test" and role.model == "gpt-5.2"

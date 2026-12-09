@@ -104,13 +104,26 @@ class OpenAICompatClient:
         kwargs = dict(model=self.cfg.model, messages=messages, max_tokens=max_tokens)
         if self.extra_body:
             kwargs["extra_body"] = self.extra_body
-        try:
-            resp = self._sdk.chat.completions.create(temperature=temperature, **kwargs)
-        except Exception as exc:
-            # Newer models (e.g. Claude 5.x) reject `temperature`; retry once without it.
-            if "temperature" not in str(exc).lower():
-                raise
-            resp = self._sdk.chat.completions.create(**kwargs)
+        # Newer models reject parameters older ones need. Adapt once per distinct complaint:
+        # Claude 5.x rejects `temperature`; GPT-5 rejects `max_tokens` (wants max_completion_tokens).
+        send_temperature = True
+        for _ in range(3):
+            try:
+                extra = {"temperature": temperature} if send_temperature else {}
+                resp = self._sdk.chat.completions.create(**extra, **kwargs)
+                break
+            except Exception as exc:
+                msg = str(exc).lower()
+                if send_temperature and "temperature" in msg:
+                    send_temperature = False
+                elif "max_tokens" in kwargs and "max_completion_tokens" in msg:
+                    kwargs["max_completion_tokens"] = kwargs.pop("max_tokens")
+                else:
+                    raise
+        else:  # pragma: no cover - three different rejections in a row
+            raise RuntimeError(
+                f"{self.cfg.model}: request still rejected after adapting parameters"
+            )
         usage = resp.usage
         return (
             resp.choices[0].message.content or "",

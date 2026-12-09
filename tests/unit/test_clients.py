@@ -174,3 +174,38 @@ def test_client_refuses_call_that_would_cross_the_cap(tmp_path, monkeypatch):
     with pytest.raises(BudgetExceeded):
         client.complete(MSGS, 0.1, max_tokens=10_000)  # est ~$0.05 > the remaining $0.01
     assert not called, "the paid call must not happen"
+
+
+# ---- reviewers: GPT-5 models reject max_tokens and want max_completion_tokens ----
+
+
+def test_client_retries_with_max_completion_tokens_when_the_model_demands_it(tmp_path):
+    import types
+
+    seen = []
+
+    class FakeCompletions:
+        def create(self, **kwargs):
+            seen.append(dict(kwargs))
+            if "max_tokens" in kwargs:
+                raise _bad_request(
+                    "Unsupported parameter: 'max_tokens' is not supported with this model. "
+                    "Use 'max_completion_tokens' instead."
+                )
+            msg = types.SimpleNamespace(content="ok")
+            usage = types.SimpleNamespace(prompt_tokens=3, completion_tokens=1)
+            return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg)], usage=usage)
+
+    cfg = RoleConfig(base_url="http://x", api_key="k", model="gpt-5.2")
+    client = OpenAICompatClient(cfg, Ledger(tmp_path / "l.jsonl"), tmp_path / "c.sqlite", "review")
+    client._sdk = types.SimpleNamespace(chat=types.SimpleNamespace(completions=FakeCompletions()))
+
+    assert client.complete(MSGS, temperature=0.0, max_tokens=500) == "ok"
+    assert "max_tokens" in seen[0] and seen[0]["max_tokens"] == 500
+    assert "max_tokens" not in seen[-1] and seen[-1]["max_completion_tokens"] == 500
+
+
+def test_reviewer_models_have_prices_so_the_ledger_can_cap_them():
+    from memo.config import price
+
+    assert price("gpt-5.2", 1_000_000, 0) > 0 and price("gemini-3.1-pro-preview", 1_000_000, 0) > 0
