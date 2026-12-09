@@ -39,3 +39,6 @@ runs/train/*/merges.txt
 runs/train/*/added_tokens.json
 runs/train/*/special_tokens_map.json
 runs/train/*/README.md
+
+# run logs (noisy, machine-local)
+runs/*.log

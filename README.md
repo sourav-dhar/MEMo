@@ -61,7 +61,7 @@ Six systems answered the same 41 held-out questions, graded blind by Claude Sonn
 
 <img src="assets/results.svg" alt="Fig. 3 — Judged accuracy of six systems on 41 held-out questions. Closed book 0%, memory alone 27%, single turn 20%, full protocol 22%, BM25 RAG 83%, gold documents 83%." width="100%"/>
 
-**The memory adds real knowledge.** The executive alone answers none of the 41 questions — it cannot know what happened in December 2026 — and says so 34 times. With the memory behind it, it gets 22% right: **+22 points, McNemar p = 0.004**. The trained memory, asked directly, reaches 27%.
+**The memory adds real knowledge.** The executive alone answers none of the 41 questions — it cannot know what happened in December 2026 — and says so 34 times. With the memory behind it, it gets 22% right: **+22 points, McNemar p = 0.004**. The trained memory, asked directly, reaches 27% with the first recipe, and about **40%** (46% and 34% on two seeds) once it is trained on 2.7× more varied reflections for enough passes.
 
 **Retrieval still wins here, by a lot.** BM25 over the same 60 documents scores 83%. That matches the one careful reproduction already in the wild ([memo-vs-rag](https://github.com/FareedKhan-dev/memo-vs-rag)): on a corpus this small, retrieval is easy. The case for MeMo rests on axes this study has not tested yet — noise robustness, corpus size, no index to maintain.
 
@@ -74,13 +74,15 @@ Six systems answered the same 41 held-out questions, graded blind by Claude Sonn
 - **The first memory scored 2%, and the bug was mine.** I trained LoRA at a learning rate of 2×10⁻⁵ — the paper's rate for *full* fine-tuning. Its LoRA rate is 2×10⁻⁴. A control that asked the memory questions it had been *trained on* caught it: it recalled 8%. ([Write-up](docs/experiments/001-lora-recipe.md).)
 - **Fixing the rate was not enough.** At the paper's four epochs, recall of training questions was 12%. The paper trains on 600,000 or more pairs; we have 3,198. Ten epochs reached 78–80% recall.
 - **Memorising is not generalising.** The rank-8 model recalled 78% of its training pairs and answered 7% of held-out questions about the same facts — it learned the wordings, not the knowledge. Rank 32 reached 27%, but one seed on 41 questions cannot establish that.
+- **More varied data helps — but only if you train on it long enough.** Giving the memory 2.7× more reflections, written with different phrasings, did nothing at matched compute (26% against 23%). At the same ten passes per pair as the baseline it reached 40%, roughly double. No single comparison is significant on 41 questions; the direction held on both seeds. ([Write-up](docs/experiments/002-reflection-diversity.md).)
 
 | run | LoRA rank | epochs | recalls its training questions | held-out accuracy |
 |---|---|---|---|---|
 | the bug (LR 2e-5) | 32 | 4 | 8% | 2% |
 | paper's LoRA recipe | 8 | 4 | 12% | 10% |
 | paper's recipe, longer | 8 | 10 | 78% | 7% |
-| **best** | **32** | **10** | **80%** | **27%** |
+| best of the first recipe | 32 | 10 | 80% | 27% |
+| **2.7× more varied data, 10 epochs** | **32** | **10** | **80–90%** | **40%** (46%, 34%) |
 
 ### How sure are we
 

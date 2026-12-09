@@ -12,11 +12,13 @@ GEN_TEMPERATURE = 0.7
 MAX_TOKENS = 12000
 
 
-def _ask(client: Chat, prompt: str) -> str:
+def _ask(client: Chat, prompt: str, temperature: float = GEN_TEMPERATURE, variant: str = "") -> str:
+    """`variant` is appended to generating prompts so a later synthesis pass explores different
+    angles instead of replaying the first (cache keys include the prompt, so it is a new call)."""
+    if variant:
+        prompt = f"{prompt}\n\n{variant}"
     return client.complete(
-        [{"role": "user", "content": prompt}],
-        temperature=GEN_TEMPERATURE,
-        max_tokens=MAX_TOKENS,
+        [{"role": "user", "content": prompt}], temperature=temperature, max_tokens=MAX_TOKENS
     )
 
 
@@ -24,15 +26,24 @@ def _pairs_json(pairs: list[QAPair]) -> str:
     return json.dumps([p.to_dict() for p in pairs], indent=1)
 
 
-def step1_extract(client: Chat, chunk: str) -> list[QAPair]:
-    text = _ask(client, prompts.STEP1_EXTRACT.replace("{chunk}", chunk))
+def step1_extract(
+    client: Chat, chunk: str, temperature: float = GEN_TEMPERATURE, variant: str = ""
+) -> list[QAPair]:
+    text = _ask(client, prompts.STEP1_EXTRACT.replace("{chunk}", chunk), temperature, variant)
     return parse_qa_json(text, allowed_kinds={"direct", "indirect"})
 
 
-def step2_consolidate(client: Chat, pairs: list[QAPair]) -> list[QAPair]:
+def step2_consolidate(
+    client: Chat, pairs: list[QAPair], temperature: float = GEN_TEMPERATURE, variant: str = ""
+) -> list[QAPair]:
     if not pairs:
         return []
-    text = _ask(client, prompts.STEP2_CONSOLIDATE.replace("{pairs}", _pairs_json(pairs)))
+    text = _ask(
+        client,
+        prompts.STEP2_CONSOLIDATE.replace("{pairs}", _pairs_json(pairs)),
+        temperature,
+        variant,
+    )
     return parse_qa_json(text, allowed_kinds={"merged"})
 
 
@@ -78,15 +89,26 @@ def step3_verify(client: Chat, pairs: list[QAPair], chunk: str) -> list[QAPair]:
     return kept
 
 
-def step4_entities(client: Chat, pairs: list[QAPair]) -> list[QAPair]:
+def step4_entities(
+    client: Chat, pairs: list[QAPair], temperature: float = GEN_TEMPERATURE, variant: str = ""
+) -> list[QAPair]:
     if not pairs:
         return []
-    text = _ask(client, prompts.STEP4_ENTITIES.replace("{pairs}", _pairs_json(pairs)))
+    text = _ask(
+        client, prompts.STEP4_ENTITIES.replace("{pairs}", _pairs_json(pairs)), temperature, variant
+    )
     return parse_qa_json(text, allowed_kinds={"entity"})
 
 
-def step5_cross(client: Chat, group_pairs: list[QAPair]) -> list[QAPair]:
+def step5_cross(
+    client: Chat, group_pairs: list[QAPair], temperature: float = GEN_TEMPERATURE, variant: str = ""
+) -> list[QAPair]:
     if not group_pairs:
         return []
-    text = _ask(client, prompts.STEP5_CROSS.replace("{pairs}", _pairs_json(group_pairs)))
+    text = _ask(
+        client,
+        prompts.STEP5_CROSS.replace("{pairs}", _pairs_json(group_pairs)),
+        temperature,
+        variant,
+    )
     return parse_qa_json(text, allowed_kinds={"cross"})

@@ -18,6 +18,7 @@ from memo.clients import Chat
 from memo.corpus import Doc, chunk
 from memo.synth.schemas import QAPair
 from memo.synth.steps import (
+    GEN_TEMPERATURE,
     step1_extract,
     step2_consolidate,
     step3_verify,
@@ -70,6 +71,8 @@ def run_pipeline(
     out_dir: Path,
     max_chars: int = 6000,
     workers: int = 1,
+    variant: str = "",
+    temperature: float = GEN_TEMPERATURE,
 ) -> PipelineStats:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -84,12 +87,12 @@ def run_pipeline(
 
             extracted = steps["step1"].get(key)
             if extracted is None:
-                extracted = step1_extract(client, text)
+                extracted = step1_extract(client, text, temperature, variant)
                 steps["step1"].put(key, extracted)
 
             merged = steps["step2"].get(key)
             if merged is None:
-                merged = step2_consolidate(client, extracted)
+                merged = step2_consolidate(client, extracted, temperature, variant)
                 steps["step2"].put(key, merged)
 
             verified = steps["step3"].get(key)
@@ -101,7 +104,7 @@ def run_pipeline(
         key4 = f"{doc.id}@{_h(_pairs_blob(doc_verified))}"
         entity_pairs = steps["step4"].get(key4)
         if entity_pairs is None:
-            entity_pairs = step4_entities(client, doc_verified)
+            entity_pairs = step4_entities(client, doc_verified, temperature, variant)
             steps["step4"].put(key4, entity_pairs)
         return doc_verified, entity_pairs
 
@@ -118,7 +121,9 @@ def run_pipeline(
         key5 = f"{topic}@{_h(','.join(sorted(doc_ids)), _pairs_blob(group_pairs))}"
         done = steps["step5"].get(key5)
         if done is None:
-            done = step5_cross(client, group_pairs) if len(doc_ids) > 1 else []
+            done = (
+                step5_cross(client, group_pairs, temperature, variant) if len(doc_ids) > 1 else []
+            )
             steps["step5"].put(key5, done)
         return done
 

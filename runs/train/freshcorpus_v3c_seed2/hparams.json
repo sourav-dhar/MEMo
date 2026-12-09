@@ -1,0 +1,11 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lr": 0.0002,
+  "seed": 2,
+  "epochs": 10,
+  "rows": 3198,
+  "skipped_rows": 0,
+  "final_loss": 0.4383080336153507
+}
