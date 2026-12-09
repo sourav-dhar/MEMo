@@ -3343,3 +3343,4 @@
 {"ts": 1796797190.419449, "kind": "judge", "model": "claude-sonnet-5-5", "usd": 0.003042, "meta": {"prompt_tokens": 534, "completion_tokens": 96, "usage": "reported"}}
 {"ts": 1796797190.6053948, "kind": "judge", "model": "claude-sonnet-5-5", "usd": 0.002178, "meta": {"prompt_tokens": 276, "completion_tokens": 90, "usage": "reported"}}
 {"ts": 1796797190.6903172, "kind": "judge", "model": "claude-sonnet-5-5", "usd": 0.002082, "meta": {"prompt_tokens": 269, "completion_tokens": 85, "usage": "reported"}}
+{"ts": 1796797358.925504, "kind": "train", "model": "modal/L4/Qwen/Qwen2.5-1.5B-Instruct", "usd": -1.548, "meta": {"run": "freshcorpus_div_s42_e10", "status": "correction", "note": "reverses my manual 'ok-recovered' estimate of $1.548: the client's own failure handler had already recorded the measured wall-clock cost ($1.318) for this run, so the estimate double-counted it"}}
