@@ -73,7 +73,7 @@
       ]
     },
     {
-      "question": "On what date was the share price drop that preceded the securities class action against NVIDIA and Jensen Huang, in the same week NVIDIA announced Huang's resignation as CEO, recorded?",
+      "question": "What was the date of the share price drop that preceded the securities class action filed against NVIDIA and Jensen Huang the same week the company announced his resignation as CEO?",
       "answer": "9 November 2026",
       "context": "Document B says the suit followed a 4.27% share price fall on 9 November after the board opened an investigation, and Document A says NVIDIA's 17 November results came five days after announcing Huang's resignation (12 November), linking the events.",
       "hops": 2,
@@ -93,8 +93,8 @@
       ]
     },
     {
-      "question": "How many months after the start of 2026 did Jensen Huang acknowledge his affair with the former Megaspeed director, whom CNN identified in US travel records as Huang Le, continued until, per The Sling's opinion piece?",
-      "answer": "Until the start of 2026 (roughly zero months into the year)",
+      "question": "According to The Sling's opinion piece, until when did Jensen Huang acknowledge his affair with the former Megaspeed director, whom CNN identified in US travel records as Huang Le, continue?",
+      "answer": "The start of 2026",
       "context": "CNN's profile identifies Alice Huang as Huang Le, the alleged affair partner, while The Sling says Jensen Huang acknowledged the affair lasted until the start of 2026.",
       "hops": 2,
       "docs": [
@@ -131,14 +131,6 @@
     {
       "question": "What was Nvidia's actual revenue for the fourth quarter of fiscal 2027, reported in February 2027?",
       "why_unanswerable": "The documents give only the next earnings date (24 February 2027) and an analyst EPS projection of $2.88; no actual Q4 revenue is reported."
-    },
-    {
-      "question": "What was the total dollar value of Megaspeed's chip purchases from Nvidia as established by any investigation?",
-      "why_unanswerable": "Only an analyst estimate of more than $4 billion is cited; no investigation's figure is given, and Huang could not recall the number in his interview."
-    },
-    {
-      "question": "Which court or judge has been assigned to the Kistenmacher class action, and who was ultimately appointed lead plaintiff?",
-      "why_unanswerable": "The documents give only the filing court and the 8 January 2027 lead-plaintiff application deadline; no judge or lead plaintiff is named."
     },
     {
       "question": "What are the names of the four other law firms that announced investigations of Nvidia on the same day as the Kistenmacher complaint?",

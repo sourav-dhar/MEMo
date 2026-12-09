@@ -38,7 +38,7 @@
     },
     {
       "question": "Who wrote the Google Cloud post announcing the availability of Gemini 4 Argon on 13 October 2026?",
-      "answer": "Michael Gerstenhaber, VP of Product Management for Gemini",
+      "answer": "Michael Gerstenhaber",
       "context": "The post was written by Michael Gerstenhaber, VP of Product Management for Gemini.",
       "hops": 1,
       "docs": [
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "question": "Which standards body's Post-Quantum Cryptography algorithms did the companies in the December 2026 joint statement urge organizations to migrate to?",
+      "question": "Which standards body's Post-Quantum Cryptography algorithms did the companies in the joint statement issued on 2 December 2026 urge organizations to migrate to?",
       "answer": "National Institute of Standards and Technology (NIST)",
       "context": "The companies said they strongly support guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography standards.",
       "hops": 1,
@@ -137,7 +137,7 @@
     },
     {
       "question": "Who founded the Chinese AI startup Moonshot AI, maker of the Kimi assistant, in 2023?",
-      "answer": "Yang Zhilin, a former Google Brain researcher",
+      "answer": "Yang Zhilin",
       "context": "A later explainer from Penchan described Moonshot AI as founded in 2023 by former Google Brain researcher Yang Zhilin.",
       "hops": 1,
       "docs": [
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "question": "What was the valuation of Moonshot AI at the beginning of the funding round that Bloomberg reported was expected to close in July 2026?",
+      "question": "What was the valuation of Moonshot AI at the beginning of the funding round that an Investing.com article reported was expected to close in July 2026?",
       "answer": "$31.5 billion",
       "context": "The article said Moonshot was expected to close a round, begun earlier that summer at a $31.5 billion valuation, within days.",
       "hops": 1,
@@ -191,17 +191,16 @@
       ]
     },
     {
-      "question": "The company that launched Businesses in ChatGPT with a Business Hub in beta in November 2026 issued a joint statement with Anthropic on cryptography; by which half-year did these two companies say they would complete migration of their own systems to post-quantum cryptography?",
+      "question": "To which half-year did OpenAI and Anthropic say, in their 5 December 2026 joint statement on cryptography, they were bringing forward the migration of their own systems?",
       "answer": "The first half of 2027",
       "context": "Document A identifies OpenAI as the launcher of Businesses in ChatGPT (10 November 2026), and Document B states OpenAI and Anthropic are bringing their own systems' migration forward to the first half of 2027.",
-      "hops": 2,
+      "hops": 1,
       "docs": [
-        "businesses-in-chatgpt",
         "openai-anthropic-cryptography-weaknesses"
       ]
     },
     {
-      "question": "By how many billions of parameters did Alibaba's Qwen4-Max backbone exceed the Kimi K3 model from the Beijing startup that reportedly moved its incorporation to mainland China?",
+      "question": "By how many billions of parameters did the Kimi K3 model from the Beijing startup that reportedly moved its incorporation to mainland China exceed the backbone of Alibaba's Qwen4-Max?",
       "answer": "About 400 billion parameters",
       "context": "Document A says Qwen4-Max has a 2.4-trillion-parameter backbone, while Document B says Moonshot AI's Kimi K3 has 2.8 trillion total parameters (note: Kimi K3 is larger by roughly 400 billion), so the difference in magnitude is 400 billion.",
       "hops": 2,
@@ -211,18 +210,8 @@
       ]
     },
     {
-      "question": "How many more languages does Google DeepMind's Gemma 4 open model family support than the number of languages covered by live translation in Google's Gemini 4 Live Translate (counting that model as supporting more than 70 languages)?",
-      "answer": "70",
-      "context": "Document A states Gemini 4 Live and Live Translate support more than 70 languages, while Document B's Hugging Face card says Gemma 4 supports over 140 languages, a difference of 70.",
-      "hops": 2,
-      "docs": [
-        "gemini-4-live-translate",
-        "gemma-4-open-models"
-      ]
-    },
-    {
-      "question": "How many months passed between the release of Moonshot AI's open-weights Kimi K3 model and the announcement of Google's Gemini 4 Neon model?",
-      "answer": "Four months",
+      "question": "About how many months passed between the release of Moonshot AI's open-weights Kimi K3 model (July 2026) and the announcement of Google's Gemini 4 Neon model?",
+      "answer": "About four months",
       "context": "Document B says Kimi K3 was released in July 2026; Document A says Gemini 4 Neon was announced on 18 November 2026.",
       "hops": 2,
       "docs": [

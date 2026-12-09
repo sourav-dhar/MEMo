@@ -91,7 +91,7 @@
       ]
     },
     {
-      "question": "Which Sri Lankan bowler dismissed Virat Kohli lbw in his India ODI debut at Dambulla on 18 August 2008?",
+      "question": "Which bowler dismissed Virat Kohli lbw in his India ODI debut at Dambulla on 18 August 2008?",
       "answer": "Nuwan Kulasekara",
       "context": "On 18 August 2008 a 19-year-old Kohli opened at Rangiri Dambulla International Stadium in Sri Lanka, faced 22 balls, made 12 and was lbw to Nuwan Kulasekara.",
       "hops": 1,
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "question": "In the Test series that a RevSports report said carried no real threat to Gautam Gambhir's job security whatever the result, what was India's margin of victory in the Galle Test?",
+      "question": "What was India's margin of victory in the opening match of the Test series that a RevSports report said carried no real threat to Gautam Gambhir's job security whatever the result?",
       "answer": "165 runs",
       "context": "Document B identifies the Sri Lanka series (Galle opener) as the one where Gambhir's job was reportedly safe, and Document A states India won in Galle against Sri Lanka by 165 runs.",
       "hops": 2,
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "question": "Which commentator whom Gautam Gambhir apparently targeted in his 1 December 2026 outburst after the drawn Christchurch Test was described by Willow Sports as having a Border-Gavaskar Trophy named partly after him?",
+      "question": "Which commentator, whom Gautam Gambhir apparently targeted in his 1 December 2026 outburst after the drawn Christchurch Test, shares his surname with a trophy that Willow Sports noted India lost to Australia?",
       "answer": "Sunil Gavaskar",
       "context": "AFP said Gambhir's remarks were an apparent reference to Gavaskar, who declared himself an NRI in 2014; Willow Sports mentioned the Border-Gavaskar Trophy loss to Australia under Gambhir.",
       "hops": 2,
@@ -147,8 +147,8 @@
       ]
     },
     {
-      "question": "In which Test series under head coach Gautam Gambhir did India lose all three matches at home, in the same country where Gambhir criticised commentators after a rain-affected draw in Christchurch on 1 December 2026?",
-      "answer": "The home series against New Zealand (0-3)",
+      "question": "Against which country did India lose all three matches of a home Test series under head coach Gautam Gambhir, which is also the country where Gambhir criticised commentators after a rain-affected draw in Christchurch on 1 December 2026?",
+      "answer": "New Zealand",
       "context": "Document A places Gambhir's outburst after the drawn Christchurch Test in New Zealand; Document B reports India lost all three home Tests to New Zealand in Bengaluru, Pune and Mumbai.",
       "hops": 2,
       "docs": [
@@ -157,8 +157,8 @@
       ]
     },
     {
-      "question": "Against which team did India play away, in the series that Cricinfo cites as one of Gautam Gambhir's only three World Test Championship series wins, and in which Test series in that country had India not lost since 2008 according to The Cricket News?",
-      "answer": "Sri Lanka",
+      "question": "According to The Cricket News, since what year had India gone unbeaten in Test series in the country where they recorded their only away World Test Championship series win under Gautam Gambhir, per Cricinfo?",
+      "answer": "2008",
       "context": "Document A lists Sri Lanka away as one of the only WTC series wins under Gambhir, and Document B says India had not lost a Test series in Sri Lanka since 2008.",
       "hops": 2,
       "docs": [
@@ -185,10 +185,6 @@
     {
       "question": "What exactly did Sunil Gavaskar say after the BCCI source and others commented on Gambhir's remarks, once he ended his silence?",
       "why_unanswerable": "The text only says Gavaskar chose to stay silent for the time being; no later statement is given."
-    },
-    {
-      "question": "What did Mohammad Azharuddin actually say about Gambhir's comments regarding Gavaskar?",
-      "why_unanswerable": "The article text supplied for Hindustan Times did not include his quotes, only a headline characterisation."
     },
     {
       "question": "What was the outcome of the BCCI's conversation with Gambhir after he returned from the New Zealand tour?",

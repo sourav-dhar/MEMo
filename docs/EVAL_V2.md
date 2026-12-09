@@ -45,3 +45,7 @@ sees only the minimal gold. The judge, rubric and statistics are unchanged ([doc
 - Questions were drafted by one model family; a human reviews each before use (review UI:
   `python scripts/build_review.py data/freshcorpus/eval_v2`).
 - Still one corpus, one dataset.
+
+## Update: review
+
+The set was subsequently reviewed by two independent models and adjudicated; it now has 99 answerable and 25 unanswerable items. See `docs/EVAL_V2_REVIEW.md` for the method, every change, and the limits (it is a model review, not a human one).

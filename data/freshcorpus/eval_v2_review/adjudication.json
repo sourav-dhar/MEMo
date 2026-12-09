@@ -1,0 +1,207 @@
+{
+ "ai:ans:66c60765": {
+  "do": "edit",
+  "a": "Michael Gerstenhaber",
+  "why": "answer carried a job title the question did not ask for (both reviewers)"
+ },
+ "ai:ans:5e5354d0": {
+  "do": "edit",
+  "q": "Which standards body's Post-Quantum Cryptography algorithms did the companies in the joint statement issued on 2 December 2026 urge organizations to migrate to?",
+  "why": "two December 2026 joint statements exist; date added (gemini; verified in ai-09/ai-10)"
+ },
+ "ai:ans:4c61ef2e": {
+  "do": "keep",
+  "why": "gpt's 'add the unit' is cosmetic; '1.2 billion' answers 'how many' unambiguously"
+ },
+ "ai:ans:712e1412": {
+  "do": "edit",
+  "a": "Yang Zhilin",
+  "why": "answer carried an unrequested biography (both reviewers)"
+ },
+ "ai:ans:f0306e73": {
+  "do": "edit",
+  "q": "What was the valuation of Moonshot AI at the beginning of the funding round that an Investing.com article reported was expected to close in July 2026?",
+  "why": "'expected to close' is attributed to the Investing.com article, not to the Bloomberg report it cites (gemini; verified in ai-13)"
+ },
+ "ai:ans:2ef0e5c9": {
+  "do": "demote",
+  "q": "To which half-year did OpenAI and Anthropic say, in their 5 December 2026 joint statement on cryptography, they were bringing forward the migration of their own systems?",
+  "keep_doc": "cryptography-weaknesses",
+  "why": "the joint-statement clue identifies ai-10 alone, so it was never a two-document question (gemini; verified); relabelled one-hop"
+ },
+ "ai:ans:1dd2c43c": {
+  "do": "edit",
+  "q": "By how many billions of parameters did the Kimi K3 model from the Beijing startup that reportedly moved its incorporation to mainland China exceed the backbone of Alibaba's Qwen4-Max?",
+  "why": "comparison was backwards: Qwen4-Max has 2.4T, Kimi K3 2.8T (both reviewers; verified in ai-11/ai-13)"
+ },
+ "ai:ans:c7e37cf3": {
+  "do": "keep",
+  "why": "22 Sep to 2 Dec is 71 days by ordinary date subtraction; gpt's inclusive-count objection is not a real ambiguity"
+ },
+ "ai:ans:936105c5": {
+  "do": "drop",
+  "why": "both quantities are lower bounds ('over 140', 'more than 70'), so no exact difference exists; not repairable without changing the question's meaning (both reviewers)"
+ },
+ "ai:ans:a1c19640": {
+  "do": "edit",
+  "q": "About how many months passed between the release of Moonshot AI's open-weights Kimi K3 model (July 2026) and the announcement of Google's Gemini 4 Neon model?",
+  "a": "About four months",
+  "why": "the K3 date is given only as 'July 2026', so the gap is approximate (gpt)"
+ },
+ "cricket:ans:77400e1e": {
+  "do": "edit",
+  "q": "Which bowler dismissed Virat Kohli lbw in his India ODI debut at Dambulla on 18 August 2008?",
+  "why": "'Sri Lankan' was not stated in the text (gemini)"
+ },
+ "cricket:ans:c3cf5f49": {
+  "do": "edit",
+  "q": "What was India's margin of victory in the opening match of the Test series that a RevSports report said carried no real threat to Gautam Gambhir's job security whatever the result?",
+  "why": "naming 'Galle' let a reader find the margin in cricket-03 without the RevSports document (gemini; verified)"
+ },
+ "cricket:ans:22f9700c": {
+  "do": "edit",
+  "q": "Against which country did India lose all three matches of a home Test series under head coach Gautam Gambhir, which is also the country where Gambhir criticised commentators after a rain-affected draw in Christchurch on 1 December 2026?",
+  "a": "New Zealand",
+  "why": "original was self-contradictory ('at home, in the same country as Christchurch'); rewritten to ask for the opponent (gemini)"
+ },
+ "cricket:ans:9f83a87c": {
+  "do": "edit",
+  "q": "Which commentator, whom Gautam Gambhir apparently targeted in his 1 December 2026 outburst after the drawn Christchurch Test, shares his surname with a trophy that Willow Sports noted India lost to Australia?",
+  "why": "the documents never say a trophy is 'named partly after' him; the surname link is what they support (both reviewers; verified in cricket-01/07)"
+ },
+ "cricket:una:362dd78e": {
+  "do": "drop",
+  "why": "the cricket-05 headline reports Azharuddin's gist ('demeaning', BCCI would interfere), so the question is partly answerable (gemini)"
+ },
+ "cricket:ans:026692f1": {
+  "do": "edit",
+  "q": "According to The Cricket News, since what year had India gone unbeaten in Test series in the country where they recorded their only away World Test Championship series win under Gautam Gambhir, per Cricinfo?",
+  "a": "2008",
+  "why": "original was convoluted and its answer sat in one document; rewritten so Cricinfo gives the country and The Cricket News the year (gemini; verified)"
+ },
+ "epl:ans:18b42569": {
+  "do": "edit",
+  "q": "Which team did the English club sitting top of the Premier League on 31 points after 14 matchweeks of 2026/27 beat 1-0 to kick off its Champions League league phase?",
+  "a": "Napoli",
+  "why": "either clue alone identified Arsenal; the rewrite needs both documents (gemini)"
+ },
+ "epl:ans:c0b78ff1": {
+  "do": "edit",
+  "q": "Which club secured promotion to the Premier League alongside the team that Tottenham Hotspur beat at home on the Monday before their 24 October 2026 win at Chelsea, to be joined by the playoff winner?",
+  "a": "Ipswich Town",
+  "why": "the promotion clause was non-restrictive, so one document sufficed; rewrite needs epl-08 for Coventry and epl-03 for its fellow promotee (gemini; verified)"
+ },
+ "epl:ans:c995d0eb": {
+  "do": "edit",
+  "q": "By how many points did Manchester United's tally on 6 December 2026 (19th place in the table) fall short of the number of points that, per premierleague.com, have on average been enough to stay up in the Premier League since 1995/96?",
+  "why": "stating '36' in the question removed the need for the premierleague.com document (gemini; verified)"
+ },
+ "epl:ans:9f365138": {
+  "do": "edit",
+  "q": "Which team drew 1-1 on 6 December 2026 with the club that hosted Everton on the final day of the 2025/26 season?",
+  "a": "Arsenal",
+  "why": "original contained a visible self-correction ('... no:') and two questions in one; Tottenham hosted Everton (epl-01) and drew 1-1 with Arsenal (epl-06) (both reviewers; verified)"
+ },
+ "epl:ans:1766d9a7": {
+  "do": "edit",
+  "q": "If West Ham United beat Leeds United on the final day of the 2025/26 season, would their points total exceed the Premier League record for most points by a relegated club in a 38-match season?",
+  "a": "No, their total of 39 points would be below the record of 42.",
+  "why": "'one more point than they had' contradicted the 3 points a win earns (gemini; verified: 36+3=39, record 42)"
+ },
+ "epl:una:3716898a": {
+  "do": "drop",
+  "why": "epl-09 gives the Matchday 6 schedule and states results are not included, i.e. the match 'has not yet been played' is a supported negative (gemini); conservative"
+ },
+ "epl:ans:3ab8f1cf": {
+  "do": "keep",
+  "why": "gpt's rejection does not hold: Chelsea (Alonso) lost at home to Tottenham (epl-08), and Arsenal drew 1-1 with Tottenham on 6 Dec (epl-06)"
+ },
+ "manutd:ans:3af74455": {
+  "do": "edit",
+  "q": "Which Manchester United player was reportedly benched for the next game after his comments following a 4-1 Champions League defeat at Como?",
+  "why": "the document says 'benched', not 'dropped from the squad' (gemini; verified)"
+ },
+ "manutd:ans:bd16f804": {
+  "do": "edit",
+  "a": "2030",
+  "why": "question asks for a year (both reviewers)"
+ },
+ "manutd:ans:24f42835": {
+  "do": "edit",
+  "q": "Which Newcastle United player scored both goals in the 2-1 win over Manchester United in late 2026?",
+  "why": "the document dates the reaction (2 Dec), not the match itself (gemini; verified)"
+ },
+ "manutd:ans:fdde87d5": {
+  "do": "edit",
+  "q": "According to the BBC, how much did Manchester United pay for midfielder Carlos Baleba on 25 August after missing out on Elliott Anderson and Mateus Fernandes?",
+  "why": "ESPN reports the structure as 65m plus 5m add-ons, so the source must be named (both reviewers)"
+ },
+ "manutd:ans:5a8a6065": {
+  "do": "demote",
+  "q": "How many minutes late did Manchester United's 5 December 2026 league game versus Coventry City kick off, according to BBC Sport?",
+  "keep_doc": "coventry-protest",
+  "why": "naming Coventry made manutd-10 sufficient; gemini's 'next match' rewrite would need an ordering the documents never state; relabelled one-hop"
+ },
+ "manutd:ans:b2f910f1": {
+  "do": "edit",
+  "q": "By the time of their 2-1 defeat at Newcastle in late 2026, under the manager who replaced Michael Carrick, how many consecutive matches had Manchester United gone without a win?",
+  "why": "the 11-game run belongs to the club, not the manager (gemini; verified in manutd-08)"
+ },
+ "manutd:ans:d0b2e78a": {
+  "do": "demote",
+  "q": "Which manager left behind transfer plans for a January window in which Calvin Bassey was being monitored?",
+  "keep_doc": "january-transfer-targets",
+  "why": "the 'three of 15' clause was non-restrictive, so manutd-03 suffices (gemini); relabelled one-hop"
+ },
+ "manutd:ans:8f6a8ede": {
+  "do": "demote",
+  "q": "Which Manchester United player did United pay 70m pounds for on 25 August?",
+  "keep_doc": "wilcox-exit",
+  "why": "the BBC document alone identifies the player (gpt); relabelled one-hop"
+ },
+ "manutd:ans:ba3a73bb": {
+  "do": "edit",
+  "q": "From which club did Manchester United sign the midfielder who Gary Neville said needs a more physical partner alongside Kobbie Mainoo?",
+  "why": "grammar and stranded preposition; the answer (Aston Villa, via Tielemans) is supported (gemini)"
+ },
+ "manutd:una:051e65e4": {
+  "do": "drop",
+  "why": "manutd-04 says United 'began a search for a successor', a supported negative to 'who was appointed' (gemini)"
+ },
+ "manutd:ans:c91551c2": {
+  "do": "drop",
+  "why": "the question conflates Fulham (Arbeloa's club) with Liverpool (the 4-0 opponent); unsupported premise (both reviewers); no clean repair"
+ },
+ "manutd:una:2bafec5f": {
+  "do": "edit",
+  "q": "Who were the scorers in Manchester United's 3-1 win over Coventry City?",
+  "why": "grammar only; verified the documents give the score but no scorers, so it stays unanswerable (gemini)"
+ },
+ "nvidia:ans:cf8503aa": {
+  "do": "edit",
+  "q": "What was the date of the share price drop that preceded the securities class action filed against NVIDIA and Jensen Huang the same week the company announced his resignation as CEO?",
+  "why": "dangling modifier removed (gemini)"
+ },
+ "nvidia:ans:95e501a6": {
+  "do": "keep",
+  "why": "4.5bn - 0.29bn = 4.21bn exactly; gpt's objection is about rounding that does not arise"
+ },
+ "nvidia:ans:f777543c": {
+  "do": "edit",
+  "q": "According to The Sling's opinion piece, until when did Jensen Huang acknowledge his affair with the former Megaspeed director, whom CNN identified in US travel records as Huang Le, continue?",
+  "a": "The start of 2026",
+  "why": "'how many months after the start of 2026' leaked the answer and produced a zero-month answer (both reviewers)"
+ },
+ "nvidia:una:d9f4957a": {
+  "do": "drop",
+  "why": "partly answerable: nvidia-10 names the court (N.D. Cal.), so the first half is answerable (gemini)"
+ },
+ "nvidia:una:0de6bf46": {
+  "do": "drop",
+  "why": "nvidia-07 cites an analyst estimate of more than $4bn, which supports an answer unless the phrase 'established by any investigation' is read strictly; too soft (gpt)"
+ },
+ "nvidia:una:22576581": {
+  "do": "keep",
+  "why": "false-premise question: the documents record no September board decision on a CEO, so it is unanswerable; gemini's concern is that it is a different kind of unanswerable, noted in the review doc"
+ }
+}

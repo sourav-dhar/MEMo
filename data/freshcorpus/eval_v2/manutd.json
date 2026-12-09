@@ -10,7 +10,7 @@
       ]
     },
     {
-      "question": "Which Manchester United player was reportedly dropped from the squad after criticising teammates following a 4-1 Champions League defeat at Como?",
+      "question": "Which Manchester United player was reportedly benched for the next game after his comments following a 4-1 Champions League defeat at Como?",
       "answer": "Bruno Fernandes",
       "context": "The piece noted that captain Bruno Fernandes criticised his team after the 4-1 Champions League loss at Como... NBC reported that Fernandes was benched for the next game because of his comments.",
       "hops": 1,
@@ -38,8 +38,8 @@
     },
     {
       "question": "Until what year does Everton defender Jarrad Branthwaite's contract run, according to Sky Sports' November 2026 report?",
-      "answer": "Summer 2030",
-      "context": "Sky noted United had two bids rejected in 2024, the second worth around \u00a350m, and that Everton were in a strong negotiating position because the 24-year-old's contract runs until summer 2030.",
+      "answer": "2030",
+      "context": "Sky noted United had two bids rejected in 2024, the second worth around £50m, and that Everton were in a strong negotiating position because the 24-year-old's contract runs until summer 2030.",
       "hops": 1,
       "docs": [
         "pochettino-manchester-united-january-transfer-targets"
@@ -64,9 +64,9 @@
       ]
     },
     {
-      "question": "How much did Manchester United pay for midfielder Carlos Baleba on 25 August after missing out on Elliott Anderson and Mateus Fernandes?",
-      "answer": "\u00a370m",
-      "context": "United missed their preferred targets Elliott Anderson and Mateus Fernandes and instead paid \u00a370m for Carlos Baleba on 25 August.",
+      "question": "According to the BBC, how much did Manchester United pay for midfielder Carlos Baleba on 25 August after missing out on Elliott Anderson and Mateus Fernandes?",
+      "answer": "£70m",
+      "context": "United missed their preferred targets Elliott Anderson and Mateus Fernandes and instead paid £70m for Carlos Baleba on 25 August.",
       "hops": 1,
       "docs": [
         "wilcox-exit-bbc-analysis-recruitment-blame"
@@ -75,7 +75,7 @@
     {
       "question": "From which club did Manchester United sign midfielder Andrey Santos in summer 2026?",
       "answer": "Chelsea",
-      "context": "Andrey Santos was signed from Chelsea for \u00a348 million with \u00a32 million in potential add-ons.",
+      "context": "Andrey Santos was signed from Chelsea for £48 million with £2 million in potential add-ons.",
       "hops": 1,
       "docs": [
         "united-summer-signings-baleba-santos-tielemans"
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "question": "Which Newcastle United player scored both goals in the 2-1 win over Manchester United in December 2026?",
+      "question": "Which Newcastle United player scored both goals in the 2-1 win over Manchester United in late 2026?",
       "answer": "Harvey Barnes",
       "context": "Two goals by Harvey Barnes, following defensive mistakes by Luke Shaw and Leny Yoro, gave Newcastle victory at St James' Park, with Shaw scoring a late consolation for United.",
       "hops": 1,
@@ -182,27 +182,25 @@
       ]
     },
     {
-      "question": "How many minutes late did Manchester United's league game against Coventry City kick off, according to BBC Sport, in the match that followed the Newcastle defeat in which Harvey Barnes scored twice?",
+      "question": "How many minutes late did Manchester United's 5 December 2026 league game versus Coventry City kick off, according to BBC Sport?",
       "answer": "95 minutes",
       "context": "Document A identifies the Newcastle defeat (Barnes's two goals) and says United's next match was at home to Coventry City; Document B says BBC Sport reported the Coventry kickoff delay as 95 minutes.",
-      "hops": 2,
+      "hops": 1,
       "docs": [
-        "pochettino-third-defeat-newcastle-clinical-january",
         "coventry-protest-carrington-delayed-kickoff"
       ]
     },
     {
-      "question": "Which Manchester United player, signed for \u00a370m on 25 August, was reportedly acquired in a summer when the club chose not to pursue a left-back, a position where five different players were used with limited success?",
+      "question": "Which Manchester United player did United pay 70m pounds for on 25 August?",
       "answer": "Carlos Baleba",
-      "context": "Document A says United decided not to pursue a left-back in the summer and used five players there with limited success; Document B says the BBC criticised the summer decision to target only midfield and that United paid \u00a370m for Carlos Baleba on 25 August.",
-      "hops": 2,
+      "context": "Document A says United decided not to pursue a left-back in the summer and used five players there with limited success; Document B says the BBC criticised the summer decision to target only midfield and that United paid £70m for Carlos Baleba on 25 August.",
+      "hops": 1,
       "docs": [
-        "pochettino-manchester-united-january-transfer-targets",
         "wilcox-exit-bbc-analysis-recruitment-blame"
       ]
     },
     {
-      "question": "How many consecutive matches had the Manchester United manager who took charge after Michael Carrick's dismissal gone without a win by the time of the 2-1 defeat at Newcastle in December 2026?",
+      "question": "By the time of their 2-1 defeat at Newcastle in late 2026, under the manager who replaced Michael Carrick, how many consecutive matches had Manchester United gone without a win?",
       "answer": "11 games",
       "context": "Document A says Carrick and his staff were dismissed after the Como and Bournemouth defeats and Mauricio Pochettino then arrived; Document B says United's winless run reached 11 games after the Newcastle loss.",
       "hops": 2,
@@ -212,9 +210,9 @@
       ]
     },
     {
-      "question": "Which club did the midfielder whom Gary Neville said needs a more physical partner alongside Kobbie Mainoo join Manchester United from?",
+      "question": "From which club did Manchester United sign the midfielder who Gary Neville said needs a more physical partner alongside Kobbie Mainoo?",
       "answer": "Aston Villa",
-      "context": "Document B has Neville saying Mainoo and Youri Tielemans needed someone more physical alongside them, while Document A states Tielemans came from Aston Villa after his \u00a335 million release clause was triggered.",
+      "context": "Document B has Neville saying Mainoo and Youri Tielemans needed someone more physical alongside them, while Document A states Tielemans came from Aston Villa after his £35 million release clause was triggered.",
       "hops": 2,
       "docs": [
         "united-summer-signings-baleba-santos-tielemans",
@@ -222,13 +220,12 @@
       ]
     },
     {
-      "question": "Which manager, who had won three of 15 matches before being dismissed as Manchester United head coach, left behind transfer plans for a January window in which Calvin Bassey was being monitored?",
+      "question": "Which manager left behind transfer plans for a January window in which Calvin Bassey was being monitored?",
       "answer": "Michael Carrick",
       "context": "Document A says Sky reported United already had January plans under former head coach Michael Carrick (sacked the previous month), and Document B says Michael Carrick won just three of 15 matches before his dismissal.",
-      "hops": 2,
+      "hops": 1,
       "docs": [
-        "pochettino-manchester-united-january-transfer-targets",
-        "manchester-united-rb-leipzig-champions-league-preview"
+        "pochettino-manchester-united-january-transfer-targets"
       ]
     },
     {
@@ -240,26 +237,12 @@
         "como-4-1-manchester-united-fernandes-carrick-clash",
         "manchester-united-worst-start-since-1986-nbc-analysis"
       ]
-    },
-    {
-      "question": "Which Premier League club, whose head coach Alvaro Arbeloa called one of its defenders among the best in the world, did Manchester United's Mauricio Pochettino lose to 4-0 in his first league game in charge?",
-      "answer": "Liverpool",
-      "context": "Document A says Fulham head coach Alvaro Arbeloa described Calvin Bassey as one of the best defenders in the world (a United target); Document B says Pochettino's first two league defeats, to Liverpool and Brentford, were both 4-0. Note: this requires identifying the first defeat, which Document B lists as Liverpool first.",
-      "hops": 2,
-      "docs": [
-        "pochettino-manchester-united-january-transfer-targets",
-        "pochettino-third-defeat-newcastle-clinical-january"
-      ]
     }
   ],
   "unanswerable": [
     {
       "question": "What was the final score of the Manchester United vs RB Leipzig Champions League match on 8 December 2026?",
       "why_unanswerable": "Documents only preview the match; no result is reported."
-    },
-    {
-      "question": "Who did Manchester United appoint as Jason Wilcox's permanent successor as director of football?",
-      "why_unanswerable": "Texts only say a search began and mention Paul Mitchell as an early name; no appointment is stated."
     },
     {
       "question": "How much compensation, if any, did Manchester United pay to the USA national team to secure Mauricio Pochettino?",
@@ -274,7 +257,7 @@
       "why_unanswerable": "The texts say Fernandes was benched but never name his replacement."
     },
     {
-      "question": "What was the scoreline details (scorers) in Manchester United's 3-1 win over Coventry City?",
+      "question": "Who were the scorers in Manchester United's 3-1 win over Coventry City?",
       "why_unanswerable": "Only the final score is given; goalscorers are not named."
     }
   ]

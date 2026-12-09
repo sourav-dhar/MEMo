@@ -100,8 +100,8 @@
       ]
     },
     {
-      "question": "Which club, relegated with 37 points in 2015/16, was cited as the last team to go down with 36 or more points before the 2025/26 relegation fight, and which club did that same team's replacement at Arsenal's Emirates... no: which club drew 1-1 with Arsenal on 6 December 2026 and also was the club that, on the final day of 2025/26, hosted Everton in a survival battle?",
-      "answer": "Tottenham Hotspur",
+      "question": "Which team drew 1-1 on 6 December 2026 with the club that hosted Everton on the final day of the 2025/26 season?",
+      "answer": "Arsenal",
       "context": "Document A says Spurs were to host Everton on the final day of the 2025/26 relegation battle; Document B says Arsenal drew 1-1 with Tottenham Hotspur the weekend after 29 November 2026.",
       "hops": 2,
       "docs": [
@@ -110,8 +110,8 @@
       ]
     },
     {
-      "question": "Which club, promoted to the Premier League after the 2025/26 season, did Tottenham Hotspur beat at home in the league on the Monday before their 24 October 2026 win at Chelsea?",
-      "answer": "Coventry City",
+      "question": "Which club secured promotion to the Premier League alongside the team that Tottenham Hotspur beat at home on the Monday before their 24 October 2026 win at Chelsea, to be joined by the playoff winner?",
+      "answer": "Ipswich Town",
       "context": "Document A says Coventry City secured promotion from the Championship in 2025/26; Document B says Spurs got off the mark in the league the previous Monday at home to Coventry City.",
       "hops": 2,
       "docs": [
@@ -120,8 +120,8 @@
       ]
     },
     {
-      "question": "Which English club, sitting top of the Premier League on 31 points after 14 matchweeks of 2026/27, kicked off its Champions League league phase with a 1-0 win at Napoli?",
-      "answer": "Arsenal",
+      "question": "Which team did the English club sitting top of the Premier League on 31 points after 14 matchweeks of 2026/27 beat 1-0 to kick off its Champions League league phase?",
+      "answer": "Napoli",
       "context": "VAVEL's 6 December 2026 table had Arsenal first on 31 points, and UEFA's Matchday 1 round-up shows Arsenal winning 1-0 at Napoli through Martin Odegaard's 75th-minute goal.",
       "hops": 2,
       "docs": [
@@ -130,8 +130,8 @@
       ]
     },
     {
-      "question": "If West Ham United beat Leeds United on the final day of 2025/26 and finish on one more point than they had before it, would that total exceed the Premier League record for most points by a relegated club in a 38-match season?",
-      "answer": "No, 39 points is below the record of 42",
+      "question": "If West Ham United beat Leeds United on the final day of the 2025/26 season, would their points total exceed the Premier League record for most points by a relegated club in a 38-match season?",
+      "answer": "No, their total of 39 points would be below the record of 42.",
       "context": "Document A says West Ham were on 36 points with one match left (a win would give 39); Document B says West Ham's own 42 points in 2002/03 is the record for a relegated side in a 38-match season.",
       "hops": 2,
       "docs": [
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "question": "By how many points did Manchester United's tally on 6 December 2026 (19th place in the table) fall short of the 36 points that, per premierleague.com, have on average been enough to stay up in the Premier League since 1995/96?",
+      "question": "By how many points did Manchester United's tally on 6 December 2026 (19th place in the table) fall short of the number of points that, per premierleague.com, have on average been enough to stay up in the Premier League since 1995/96?",
       "answer": "25 points",
       "context": "Document B has VAVEL's 6 December 2026 table showing Manchester United 19th on 11 points, while Document A says an average of 36 points has been enough to stay up; 36 minus 11 is 25.",
       "hops": 2,
@@ -164,10 +164,6 @@
     {
       "question": "What was the final score of Tottenham Hotspur's last-day home match against Everton?",
       "why_unanswerable": "The documents explicitly say they do not report the final-day result."
-    },
-    {
-      "question": "What was the final score of the Matchday 6 Champions League game between Arsenal and Real Madrid?",
-      "why_unanswerable": "The documents say Matchday 6 results are not included."
     },
     {
       "question": "How many goals did Arsenal score in the Premier League 2025/26 season in total?",
