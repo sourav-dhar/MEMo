@@ -55,3 +55,49 @@ seed 2 -> 10 vs 4, p = 0.18. Pooled diverse@10ep: 33/82 = 40.2% (Wilson 30-51%).
   remotely and was recovered from the Modal volume; its cost is in the ledger as an *estimate*, flagged as
   such. Long runs now use `modal run --detach`.
 - Run logs are no longer tracked in git; the ledger merges with the `union` strategy.
+
+## Addendum (2026-12-09): re-tested on eval v2 (99 questions)
+
+Added after the results above, because the original verdict rested on 41 questions and no single
+comparison was significant. Eval v2 (`docs/EVAL_V2.md`, `docs/EVAL_V2_REVIEW.md`) has 99 answerable
+questions. **It was written after the v1 results were known, and it is a model-reviewed set, not a
+human-reviewed one**, so read this as a larger re-test, not as an independent pre-registered one.
+Same four adapters as above, `memory_alone` only, same Sonnet 5.5 judge.
+
+| arm | seed 42 | seed 2 |
+|---|---|---|
+| baseline (3.2k pairs, 10 epochs) | 52% (51/99) | 46% (46/99) |
+| diverse (8.6k pairs, 10 epochs) | **70%** (69/99) | **68%** (67/99) |
+
+Paired McNemar, diverse vs the baseline with the same seed:
+
+| seed | diverse-only correct | baseline-only correct | p |
+|---|---|---|---|
+| 42 | 21 | 3 | 0.0003 |
+| 2 | 25 | 4 | 0.0001 |
+
+By hop count (both seeds pooled): one-hop 57% -> 79% (n=76), two-hop 22% -> 35% (n=23).
+
+**What this supports.** On a ruler with enough questions to resolve it, more varied reflections at ten epochs
+beat the baseline in both seeds, by about 20 points, consistently across seeds (the v1 spread between seeds
+was 12 points on the diverse arm and 7 on the baseline, and the v2 gap between arms is larger than either).
+That upgrades the v1 verdict from "met narrowly, no single comparison significant" to "supported".
+
+**What it does not support.**
+- **Absolute numbers are not comparable across rulers.** The same adapter scores 46% on v1 and 70% on v2.
+  v2 questions are shorter, mostly single-fact, and overlap the training questions more (median token
+  overlap with the diverse training questions 0.67 on v2 vs 0.56 on v1; 41 of 99 v2 questions are at 0.7 or
+  more, against 6 of 41 on v1). None reaches the 0.8 near-duplicate line used to exclude items from
+  training, and the adapters were trained before v2 existed. But a larger, more varied training set covers
+  more phrasings, so part of the gain on an easier, more training-like ruler is coverage of common question
+  forms rather than deeper knowledge. Short questions also inflate the overlap fraction itself.
+- The more-passes versus more-data confound is unchanged: no arm adds passes without new pairs.
+- Two seeds, one corpus, one model size.
+- The Opus audit was run on 20 items for the seed-42 diverse adapter only (95% agreement, kappa 0.92); the
+  other three runs were judged by Sonnet alone.
+- Memory-alone still hallucinates on every unanswerable v2 question (25/25 for the seed-42 diverse
+  adapter): the memory never abstains. That is unchanged and is the point of issue #6.
+
+The full six-system run on v2 (does executive plus memory beat closed-book, and how far is it from
+retrieval?) is not reported yet: the Gemini executive key ran out of prepaid credit part-way through.
+

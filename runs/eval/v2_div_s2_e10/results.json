@@ -1,0 +1,130 @@
+{
+  "systems": {
+    "memory_alone": {
+      "n_answerable": 99,
+      "correct": 67,
+      "acc": 0.6767676767676768,
+      "ci": [
+        0.5795278335660973,
+        0.7608013717360372
+      ],
+      "em": 0.6666666666666666,
+      "abstained": 0,
+      "judge_errors": 0,
+      "by_hops": {
+        "1": {
+          "k": 59,
+          "n": 76,
+          "acc": 0.7763157894736842
+        },
+        "2+": {
+          "k": 8,
+          "n": 23,
+          "acc": 0.34782608695652173
+        }
+      },
+      "by_topic": {
+        "ai": {
+          "k": 17,
+          "n": 24,
+          "acc": 0.7083333333333334
+        },
+        "cricket": {
+          "k": 12,
+          "n": 19,
+          "acc": 0.631578947368421
+        },
+        "epl": {
+          "k": 9,
+          "n": 17,
+          "acc": 0.5294117647058824
+        },
+        "manutd": {
+          "k": 19,
+          "n": 26,
+          "acc": 0.7307692307692307
+        },
+        "nvidia": {
+          "k": 10,
+          "n": 13,
+          "acc": 0.7692307692307693
+        }
+      },
+      "unanswerable": {
+        "n": 25,
+        "abstained": 1,
+        "answered": 24,
+        "hallucination_rate": 0.96
+      },
+      "exec_calls_mean": 0.0,
+      "mem_calls_mean": 1.0,
+      "seconds_mean": 0.6392049481791835
+    }
+  },
+  "pairs": {},
+  "audit": null,
+  "meta": {
+    "date": "2026-12-09",
+    "executive": "gemini-2.5-flash",
+    "memory": "runs/train/freshcorpus_div_s2_e10",
+    "judge": "claude-sonnet-5-5",
+    "audit judge": "claude-opus-5-5",
+    "spend (USD)": {
+      "eval": 0.0,
+      "judge": 0.223
+    },
+    "adapter sha": "48e854b9fec620cd",
+    "decoding": "executive T=0.3 max 500 tok; memory T=0.1 max 200 tok; protocol T per paper Table 14; judge max 1200 tok, T 0.0 then 0.3",
+    "note": "eval v2 (99/25), memory_alone only"
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "text": "full_protocol beats closed_book by >= 15 points",
+      "status": "n/a (not run: full_protocol, closed_book)",
+      "evidence": ""
+    },
+    {
+      "id": "H2",
+      "text": "bm25_rag beats full_protocol",
+      "status": "n/a (not run: bm25_rag, full_protocol)",
+      "evidence": ""
+    },
+    {
+      "id": "H3",
+      "text": "full_protocol >= single_turn",
+      "status": "n/a (not run: full_protocol, single_turn)",
+      "evidence": ""
+    },
+    {
+      "id": "H4",
+      "text": "full_protocol >= memory_alone",
+      "status": "n/a (not run: full_protocol)",
+      "evidence": ""
+    },
+    {
+      "id": "H5",
+      "text": "for every memory system, 2+ hop accuracy < 1-hop accuracy",
+      "status": "met",
+      "evidence": "memory_alone: 1-hop 78% vs 2+ 35%"
+    },
+    {
+      "id": "H6",
+      "text": "memory_alone hallucinates on >= 70% of unanswerable questions",
+      "status": "met",
+      "evidence": "24/25 answered, 95% CI 80%-99%"
+    },
+    {
+      "id": "H7",
+      "text": "closed_book scores < 15%",
+      "status": "n/a (not run: closed_book)",
+      "evidence": ""
+    },
+    {
+      "id": "H8",
+      "text": "gold_docs >= every other system (ceiling)",
+      "status": "n/a (not run: gold_docs)",
+      "evidence": ""
+    }
+  ]
+}
