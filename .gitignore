@@ -42,3 +42,6 @@ runs/train/*/README.md
 
 # run logs (noisy, machine-local)
 runs/*.log
+
+# session handoff notes (local only)
+.handoff.md

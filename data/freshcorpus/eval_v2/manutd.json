@@ -1,0 +1,264 @@
+{
+  "answerable": [
+    {
+      "question": "How many games long was Manchester United's winless run across all competitions after their 4-1 Champions League defeat to Como?",
+      "answer": "Seven games",
+      "context": "Manchester United lost 4-1 to Como in the Champions League on 21 October 2026, a result that extended their winless run across all competitions to seven games, per Sky Sports.",
+      "hops": 1,
+      "docs": [
+        "como-4-1-manchester-united-fernandes-carrick-clash"
+      ]
+    },
+    {
+      "question": "Which Manchester United player was reportedly benched for the next game after his comments following a 4-1 Champions League defeat at Como?",
+      "answer": "Bruno Fernandes",
+      "context": "The piece noted that captain Bruno Fernandes criticised his team after the 4-1 Champions League loss at Como... NBC reported that Fernandes was benched for the next game because of his comments.",
+      "hops": 1,
+      "docs": [
+        "manchester-united-worst-start-since-1986-nbc-analysis"
+      ]
+    },
+    {
+      "question": "How many Premier League goals had Manchester United conceded by the November 2026 international break, matching newly promoted Coventry City?",
+      "answer": "19",
+      "context": "United had conceded 19 goals in the Premier League, the same number as newly promoted Coventry City, whose squad NBC said costs about one-third as much.",
+      "hops": 1,
+      "docs": [
+        "manchester-united-worst-start-since-1986-nbc-analysis"
+      ]
+    },
+    {
+      "question": "Which Fulham defender, described by head coach Alvaro Arbeloa as one of the best in the world, was being monitored by Manchester United in November 2026?",
+      "answer": "Calvin Bassey",
+      "context": "On defenders, Sky said United were monitoring Fulham's Calvin Bassey, who has six months left on his contract, though Fulham can extend it by a further year. Fulham head coach Alvaro Arbeloa described the 26-year-old as one of the best defenders in the world.",
+      "hops": 1,
+      "docs": [
+        "pochettino-manchester-united-january-transfer-targets"
+      ]
+    },
+    {
+      "question": "Until what year does Everton defender Jarrad Branthwaite's contract run, according to Sky Sports' November 2026 report?",
+      "answer": "2030",
+      "context": "Sky noted United had two bids rejected in 2024, the second worth around £50m, and that Everton were in a strong negotiating position because the 24-year-old's contract runs until summer 2030.",
+      "hops": 1,
+      "docs": [
+        "pochettino-manchester-united-january-transfer-targets"
+      ]
+    },
+    {
+      "question": "Who did ESPN's sources say made the final decision to remove Manchester United's director of football Jason Wilcox?",
+      "answer": "Sir Jim Ratcliffe",
+      "context": "ESPN, citing sources, said the final decision was made by Ratcliffe, and that the head coach review raised questions about whether Wilcox had intervened quickly enough.",
+      "hops": 1,
+      "docs": [
+        "jason-wilcox-leaves-manchester-united-official-statement"
+      ]
+    },
+    {
+      "question": "Which goalkeeper did Jason Wilcox sign for Manchester United after blocking Ruben Amorim's demand for Aston Villa's Emi Martinez?",
+      "answer": "Senne Lammens",
+      "context": "On recruitment, the BBC pointed out that Wilcox blocked Amorim's demand for Aston Villa goalkeeper Emi Martinez and signed Senne Lammens instead.",
+      "hops": 1,
+      "docs": [
+        "wilcox-exit-bbc-analysis-recruitment-blame"
+      ]
+    },
+    {
+      "question": "According to the BBC, how much did Manchester United pay for midfielder Carlos Baleba on 25 August after missing out on Elliott Anderson and Mateus Fernandes?",
+      "answer": "£70m",
+      "context": "United missed their preferred targets Elliott Anderson and Mateus Fernandes and instead paid £70m for Carlos Baleba on 25 August.",
+      "hops": 1,
+      "docs": [
+        "wilcox-exit-bbc-analysis-recruitment-blame"
+      ]
+    },
+    {
+      "question": "From which club did Manchester United sign midfielder Andrey Santos in summer 2026?",
+      "answer": "Chelsea",
+      "context": "Andrey Santos was signed from Chelsea for £48 million with £2 million in potential add-ons.",
+      "hops": 1,
+      "docs": [
+        "united-summer-signings-baleba-santos-tielemans"
+      ]
+    },
+    {
+      "question": "Against which club did Manchester United's Carlos Baleba suffer a hamstring strain on 3 November?",
+      "answer": "Roma",
+      "context": "The BBC reported that Baleba was injured when he arrived and made just seven appearances before a hamstring strain against Roma on 3 November.",
+      "hops": 1,
+      "docs": [
+        "united-summer-signings-baleba-santos-tielemans"
+      ]
+    },
+    {
+      "question": "Which Newcastle United player scored both goals in the 2-1 win over Manchester United in late 2026?",
+      "answer": "Harvey Barnes",
+      "context": "Two goals by Harvey Barnes, following defensive mistakes by Luke Shaw and Leny Yoro, gave Newcastle victory at St James' Park, with Shaw scoring a late consolation for United.",
+      "hops": 1,
+      "docs": [
+        "pochettino-third-defeat-newcastle-clinical-january"
+      ]
+    },
+    {
+      "question": "Which team did Manchester United face at home after Mauricio Pochettino's defeat at Newcastle United?",
+      "answer": "Coventry City",
+      "context": "United's next match was a home game against Coventry City on Saturday.",
+      "hops": 1,
+      "docs": [
+        "pochettino-third-defeat-newcastle-clinical-january"
+      ]
+    },
+    {
+      "question": "According to Opta's supercomputer, what percentage chance of relegation did Manchester United have after their 2-1 defeat at Newcastle?",
+      "answer": "39.4 per cent",
+      "context": "Sky said Opta's supercomputer gave United a 39.4 per cent chance of relegation after the 2-1 defeat.",
+      "hops": 1,
+      "docs": [
+        "neville-pochettino-selections-relegation-fears"
+      ]
+    },
+    {
+      "question": "Until which month and year could Manchester United extend Bruno Fernandes' contract using their one-year option?",
+      "answer": "June 2028",
+      "context": "His current deal expires at the end of the season, but United hold a one-year option to extend it until June 2028, which would buy time to agree fresh terms.",
+      "hops": 1,
+      "docs": [
+        "bruno-fernandes-contract-talks-on-hold"
+      ]
+    },
+    {
+      "question": "Which head coach did Mauricio Pochettino replace at Manchester United after that coach was sacked?",
+      "answer": "Michael Carrick",
+      "context": "New head coach Mauricio Pochettino, who had arrived in Manchester the previous Wednesday to replace the sacked Michael Carrick, said he planned to keep Fernandes as captain.",
+      "hops": 1,
+      "docs": [
+        "bruno-fernandes-contract-talks-on-hold"
+      ]
+    },
+    {
+      "question": "Which group organised the main fan protest that delayed Manchester United's December 2026 match against Coventry City?",
+      "answer": "Retro Reds 1878",
+      "context": "The Retro Reds 1878 group organised the main protest, per ESPN.",
+      "hops": 1,
+      "docs": [
+        "coventry-protest-carrington-delayed-kickoff"
+      ]
+    },
+    {
+      "question": "In what year did the Glazer family complete the leveraged takeover of Manchester United that Sports Illustrated says the Carrington protest traced back to?",
+      "answer": "2005",
+      "context": "Sports Illustrated argued on 5 December 2026 that the protest at Manchester United's Carrington training ground traced back to the Glazer family's leveraged takeover of the club in 2005.",
+      "hops": 1,
+      "docs": [
+        "glazer-ownership-history-and-anti-ownership-protests"
+      ]
+    },
+    {
+      "question": "Who is the spokesperson for the 1958 fan group that protested before Manchester United's match with Fulham?",
+      "answer": "Steve Crompton",
+      "context": "Group spokesperson Steve Crompton said ticket pricing was a particular grievance, adding that the group would always back the team but \"let's not punish these supporters... for a quick buck.\"",
+      "hops": 1,
+      "docs": [
+        "glazer-ownership-history-and-anti-ownership-protests"
+      ]
+    },
+    {
+      "question": "Which manager did Manchester United have in charge when they beat Coventry City 3-1 after failing to win their first four games?",
+      "answer": "Mauricio Pochettino",
+      "context": "It reported that Michael Carrick won just three of 15 matches before his dismissal, and that Mauricio Pochettino failed to win his first four games before a 3-1 victory over Coventry City.",
+      "hops": 1,
+      "docs": [
+        "manchester-united-rb-leipzig-champions-league-preview"
+      ]
+    },
+    {
+      "question": "Which manager was reportedly expected to lose his job during Manchester United's November 2026 international break and whose sacking was later linked to the departure of director of football Jason Wilcox?",
+      "answer": "Michael Carrick",
+      "context": "Document A says Michael Carrick was expected to be relieved of his duties during the international break after United's worst start since 1986; Document B says Jason Wilcox was sacked following the early-November review that ended with Carrick's dismissal.",
+      "hops": 2,
+      "docs": [
+        "manchester-united-worst-start-since-1986-nbc-analysis",
+        "jason-wilcox-leaves-manchester-united-official-statement"
+      ]
+    },
+    {
+      "question": "How many minutes late did Manchester United's 5 December 2026 league game versus Coventry City kick off, according to BBC Sport?",
+      "answer": "95 minutes",
+      "context": "Document A identifies the Newcastle defeat (Barnes's two goals) and says United's next match was at home to Coventry City; Document B says BBC Sport reported the Coventry kickoff delay as 95 minutes.",
+      "hops": 1,
+      "docs": [
+        "coventry-protest-carrington-delayed-kickoff"
+      ]
+    },
+    {
+      "question": "Which Manchester United player did United pay 70m pounds for on 25 August?",
+      "answer": "Carlos Baleba",
+      "context": "Document A says United decided not to pursue a left-back in the summer and used five players there with limited success; Document B says the BBC criticised the summer decision to target only midfield and that United paid £70m for Carlos Baleba on 25 August.",
+      "hops": 1,
+      "docs": [
+        "wilcox-exit-bbc-analysis-recruitment-blame"
+      ]
+    },
+    {
+      "question": "By the time of their 2-1 defeat at Newcastle in late 2026, under the manager who replaced Michael Carrick, how many consecutive matches had Manchester United gone without a win?",
+      "answer": "11 games",
+      "context": "Document A says Carrick and his staff were dismissed after the Como and Bournemouth defeats and Mauricio Pochettino then arrived; Document B says United's winless run reached 11 games after the Newcastle loss.",
+      "hops": 2,
+      "docs": [
+        "wilcox-exit-bbc-analysis-recruitment-blame",
+        "neville-pochettino-selections-relegation-fears"
+      ]
+    },
+    {
+      "question": "From which club did Manchester United sign the midfielder who Gary Neville said needs a more physical partner alongside Kobbie Mainoo?",
+      "answer": "Aston Villa",
+      "context": "Document B has Neville saying Mainoo and Youri Tielemans needed someone more physical alongside them, while Document A states Tielemans came from Aston Villa after his £35 million release clause was triggered.",
+      "hops": 2,
+      "docs": [
+        "united-summer-signings-baleba-santos-tielemans",
+        "neville-pochettino-selections-relegation-fears"
+      ]
+    },
+    {
+      "question": "Which manager left behind transfer plans for a January window in which Calvin Bassey was being monitored?",
+      "answer": "Michael Carrick",
+      "context": "Document A says Sky reported United already had January plans under former head coach Michael Carrick (sacked the previous month), and Document B says Michael Carrick won just three of 15 matches before his dismissal.",
+      "hops": 1,
+      "docs": [
+        "pochettino-manchester-united-january-transfer-targets"
+      ]
+    },
+    {
+      "question": "By what scoreline did Manchester United lose the home match against Bournemouth that followed the Champions League defeat at Como, in which Bruno Fernandes was benched, and at which league position were they sitting when the November international break began?",
+      "answer": "3-0; 18th",
+      "context": "Document A (BBC Sport) says United lost to Bournemouth 3-0 on 25 October, and Document B (NBC) says United were 18th in the Premier League at the November international break.",
+      "hops": 2,
+      "docs": [
+        "como-4-1-manchester-united-fernandes-carrick-clash",
+        "manchester-united-worst-start-since-1986-nbc-analysis"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "What was the final score of the Manchester United vs RB Leipzig Champions League match on 8 December 2026?",
+      "why_unanswerable": "Documents only preview the match; no result is reported."
+    },
+    {
+      "question": "How much compensation, if any, did Manchester United pay to the USA national team to secure Mauricio Pochettino?",
+      "why_unanswerable": "The documents mention Pochettino leaving the USMNT job but give no financial terms."
+    },
+    {
+      "question": "What were the terms (salary and length) of Mauricio Pochettino's contract with Manchester United?",
+      "why_unanswerable": "His contract length and pay are never mentioned."
+    },
+    {
+      "question": "Which player replaced Bruno Fernandes in the starting lineup for the Bournemouth match after he was benched?",
+      "why_unanswerable": "The texts say Fernandes was benched but never name his replacement."
+    },
+    {
+      "question": "Who were the scorers in Manchester United's 3-1 win over Coventry City?",
+      "why_unanswerable": "Only the final score is given; goalscorers are not named."
+    }
+  ]
+}

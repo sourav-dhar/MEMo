@@ -22,11 +22,17 @@ def test_freshcorpus_loads_and_groups():
     assert len(shared) >= 8, "step 5 needs real cross-document links"
 
 
-def test_freshcorpus_eval_sets_are_well_formed_and_do_not_leak():
+import pytest  # noqa: E402
+
+EVAL_DIRS = [d for d in (FRESH / "eval", FRESH / "eval_v2") if d.is_dir()]
+
+
+@pytest.mark.parametrize("eval_dir", EVAL_DIRS, ids=lambda p: p.name)
+def test_freshcorpus_eval_sets_are_well_formed_and_do_not_leak(eval_dir):
     docs = {d.id: d.text for d in load_corpus(FRESH)}
     corpus_words = {i: " " + " ".join(_words(t)) + " " for i, t in docs.items()}
     answerable = 0
-    for path in sorted((FRESH / "eval").glob("*.json")):
+    for path in sorted(eval_dir.glob("*.json")):
         data = json.loads(path.read_text())
         assert len(data["unanswerable"]) >= 3, path.name
         for q in data["answerable"]:
@@ -44,15 +50,20 @@ def test_freshcorpus_eval_sets_are_well_formed_and_do_not_leak():
 def test_training_set_built_from_committed_pairs_contains_no_eval_question(tmp_path):
     """Builds the training set the same way the trainer's entrypoint does. It cannot pass
     vacuously: the committed synthesis output must exist, and every eval file is loaded."""
-    from memo.memory.data import _normalize, build_training_set, load_eval_questions
+    from memo.memory.data import (
+        _normalize,
+        build_training_set,
+        default_eval_dirs,
+        load_eval_questions,
+    )
 
     pairs = Path(__file__).resolve().parents[2] / "runs" / "synth" / "freshcorpus" / "pairs.jsonl"
     assert pairs.exists(), "runs/synth/freshcorpus/pairs.jsonl must stay committed"
-    report = build_training_set(pairs, tmp_path / "train.jsonl", FRESH / "eval")
+    report = build_training_set(pairs, tmp_path / "train.jsonl", default_eval_dirs(FRESH))
 
     assert report["rows"] > 3000
-    held_out = {_normalize(q) for q in load_eval_questions(FRESH / "eval")}
-    assert len(held_out) >= 56
+    held_out = {_normalize(q) for q in load_eval_questions(default_eval_dirs(FRESH))}
+    assert len(held_out) >= 56  # v1 alone has 56; v2 adds ~130 more
     for line in (tmp_path / "train.jsonl").read_text().splitlines():
         question = json.loads(line)["messages"][0]["content"]
         assert _normalize(question) not in held_out, question

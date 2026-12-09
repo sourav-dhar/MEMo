@@ -13,9 +13,7 @@ import argparse
 import json
 from pathlib import Path
 
-from memo.memory.data import build_training_set
-
-EVAL_DIR = Path("data/freshcorpus/eval")
+from memo.memory.data import build_training_set, default_eval_dirs
 
 
 def main() -> None:
@@ -29,7 +27,7 @@ def main() -> None:
     )
     parser.add_argument("--out", type=Path, default=Path("runs/train/freshcorpus.jsonl"))
     args = parser.parse_args()
-    report = build_training_set(args.pairs, args.out, EVAL_DIR)
+    report = build_training_set(args.pairs, args.out, default_eval_dirs())
     print(json.dumps(report, indent=2))
     if report["quarantined"]:
         print(f"review quarantined pairs: {args.out.with_suffix('.quarantined.jsonl')}")

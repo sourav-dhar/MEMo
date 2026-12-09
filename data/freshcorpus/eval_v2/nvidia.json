@@ -1,0 +1,144 @@
+{
+  "answerable": [
+    {
+      "question": "How much money did NVIDIA return to shareholders through buybacks and dividends during fiscal 2026?",
+      "answer": "$41.1 billion",
+      "context": "NVIDIA said it returned $41.1 billion to shareholders during fiscal 2026 through share repurchases and cash dividends.",
+      "hops": 1,
+      "docs": [
+        "nvidia-q4-fiscal-2026-results"
+      ]
+    },
+    {
+      "question": "To what amount per share did NVIDIA raise its quarterly cash dividend in May 2026?",
+      "answer": "$0.25 per share",
+      "context": "The company also raised its quarterly cash dividend from $0.01 to $0.25 per share, payable on 26 June 2026 to shareholders of record on 4 June 2026.",
+      "hops": 1,
+      "docs": [
+        "nvidia-q1-fiscal-2027-results"
+      ]
+    },
+    {
+      "question": "What revenue did NVIDIA guide to for its third quarter of fiscal 2027, before the plus or minus 2% range?",
+      "answer": "$108.0 billion",
+      "context": "For the third quarter of fiscal 2027, NVIDIA guided to revenue of $108.0 billion, plus or minus 2%, with gross margins of 74.0%, plus or minus 50 basis points.",
+      "hops": 1,
+      "docs": [
+        "nvidia-q2-fiscal-2027-results"
+      ]
+    },
+    {
+      "question": "Who was named interim chief executive of NVIDIA after Jensen Huang resigned in November 2026?",
+      "answer": "Colette Kress",
+      "context": "The company said Colette Kress, executive vice president and chief financial officer since September 2013, would serve as interim CEO while remaining CFO.",
+      "hops": 1,
+      "docs": [
+        "nvidia-ceo-resignation-november-2026"
+      ]
+    },
+    {
+      "question": "Which judge certified the class in the NVIDIA cryptocurrency-mining securities class action on 25 March 2026?",
+      "answer": "Judge Haywood S. Gilliam, Jr.",
+      "context": "The class was certified on 25 March 2026 by Judge Haywood S. Gilliam, Jr.",
+      "hops": 1,
+      "docs": [
+        "nvidia-crypto-securities-settlement"
+      ]
+    },
+    {
+      "question": "Which Nvidia executive did Jensen Huang say he relied on for export compliance, according to a House committee Republican press release?",
+      "answer": "General Counsel Tim Teter",
+      "context": "It said he acknowledged having seen reports of chip smuggling, whereas in 2025 he had said there was \"no evidence of any AI chip diversion,\" and that he relied on General Counsel Tim Teter for export compliance.",
+      "hops": 1,
+      "docs": [
+        "huang-house-interview-december-2026"
+      ]
+    },
+    {
+      "question": "In what month and year did the Biden-era Commerce Department open an export-control investigation into Megaspeed?",
+      "answer": "May 2024",
+      "context": "The timeline states: in May 2024 the Biden Commerce Department opened a Megaspeed export-control investigation.",
+      "hops": 1,
+      "docs": [
+        "trump-administration-nvidia-china-timeline"
+      ]
+    },
+    {
+      "question": "What percentage payment to the US government accompanied the BIS approval of resumed Nvidia H20 sales to China in August 2025?",
+      "answer": "15%",
+      "context": "In August 2025 the BIS approved resumed H20 sales to China with a 15% payment to the US government.",
+      "hops": 1,
+      "docs": [
+        "trump-administration-nvidia-china-timeline"
+      ]
+    },
+    {
+      "question": "What was the date of the share price drop that preceded the securities class action filed against NVIDIA and Jensen Huang the same week the company announced his resignation as CEO?",
+      "answer": "9 November 2026",
+      "context": "Document B says the suit followed a 4.27% share price fall on 9 November after the board opened an investigation, and Document A says NVIDIA's 17 November results came five days after announcing Huang's resignation (12 November), linking the events.",
+      "hops": 2,
+      "docs": [
+        "nvidia-q3-fiscal-2027-results-interim-ceo",
+        "kistenmacher-securities-class-action"
+      ]
+    },
+    {
+      "question": "By how many dollars did NVIDIA's agreed settlement of the investor class action over cryptocurrency-mining demand disclosures fall short of the charge it took in the quarter when the US first required licenses for H20 exports to China?",
+      "answer": "$4.21 billion",
+      "context": "Document A says NVIDIA took a $4.5 billion H20 charge in the quarter of April 2025 license requirements; Document B says NVIDIA agreed to pay $290 million to settle the securities class action (4.5 billion - 0.29 billion = 4.21 billion).",
+      "hops": 2,
+      "docs": [
+        "nvidia-china-export-controls-2026",
+        "nvidia-crypto-securities-settlement"
+      ]
+    },
+    {
+      "question": "According to The Sling's opinion piece, until when did Jensen Huang acknowledge his affair with the former Megaspeed director, whom CNN identified in US travel records as Huang Le, continue?",
+      "answer": "The start of 2026",
+      "context": "CNN's profile identifies Alice Huang as Huang Le, the alleged affair partner, while The Sling says Jensen Huang acknowledged the affair lasted until the start of 2026.",
+      "hops": 2,
+      "docs": [
+        "megaspeed-alice-huang-profile",
+        "nvidia-antitrust-case-cuda"
+      ]
+    },
+    {
+      "question": "Who was serving as interim CEO of the company that The Sling's opinion piece says holds 75 to 81 percent of the 2026 AI accelerator revenue market?",
+      "answer": "Colette Kress",
+      "context": "Document A says NVIDIA named Colette Kress interim CEO after Jensen Huang resigned on 12 November 2026, while Document B cites estimates that Nvidia's 2026 share of AI accelerator revenue is 75 to 81 percent.",
+      "hops": 2,
+      "docs": [
+        "nvidia-ceo-resignation-november-2026",
+        "nvidia-antitrust-case-cuda"
+      ]
+    },
+    {
+      "question": "In what month and year did the Biden-era Commerce Department open an export-control investigation into the company where Alice Huang was a director from March to November 2023?",
+      "answer": "May 2024",
+      "context": "CNN says Alice Huang was a director at Megaspeed International from March to November 2023, and Just Security's timeline says the Biden Commerce Department opened a Megaspeed export-control investigation in May 2024.",
+      "hops": 2,
+      "docs": [
+        "megaspeed-alice-huang-profile",
+        "trump-administration-nvidia-china-timeline"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "What specific reason did the Nvidia board give for reinstating Jensen Huang as CEO after his November 2026 resignation?",
+      "why_unanswerable": "The documents mention only AP's report that he was reinstated after Trump intervened; the board's stated rationale and the formal reinstatement terms are not given."
+    },
+    {
+      "question": "What was Nvidia's actual revenue for the fourth quarter of fiscal 2027, reported in February 2027?",
+      "why_unanswerable": "The documents give only the next earnings date (24 February 2027) and an analyst EPS projection of $2.88; no actual Q4 revenue is reported."
+    },
+    {
+      "question": "What are the names of the four other law firms that announced investigations of Nvidia on the same day as the Kistenmacher complaint?",
+      "why_unanswerable": "TechCrunch is reported only as saying at least four other firms announced investigations, without naming them."
+    },
+    {
+      "question": "What was the outcome of Nvidia's September 2026 board decision on who would succeed as permanent CEO, and who was the successful candidate?",
+      "why_unanswerable": "The documents say only that a search was starting and Huang was later reportedly brought back; no permanent selection process outcome is described."
+    }
+  ]
+}

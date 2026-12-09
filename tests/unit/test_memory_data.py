@@ -250,3 +250,51 @@ def test_build_training_set_merges_several_pair_files_and_dedupes_across_them(tm
     report = build_training_set([a, b], tmp_path / "train.jsonl", evaldir)
     assert report["rows"] == 3 and report["duplicates"] == 1
     assert report["sources"] == 2
+
+
+# ---- eval v2: future training sets must exclude questions from EVERY eval directory ----
+
+
+def test_eval_questions_load_from_multiple_directories(tmp_path):
+    a, b = tmp_path / "eval", tmp_path / "eval_v2"
+    a.mkdir()
+    b.mkdir()
+    (a / "t.json").write_text(
+        json.dumps(
+            {"answerable": [{"question": "A1?", "answer": "x", "docs": []}], "unanswerable": []}
+        )
+    )
+    (b / "t.json").write_text(
+        json.dumps(
+            {
+                "answerable": [{"question": "B1?", "answer": "y", "docs": []}],
+                "unanswerable": [{"question": "B2?", "why_unanswerable": "n"}],
+            }
+        )
+    )
+    assert sorted(load_eval_questions([a, b])) == ["A1?", "B1?", "B2?"]
+    assert load_eval_questions(a) == ["A1?"]  # a single directory still works
+
+
+def test_training_set_excludes_v2_questions_and_manifest_tracks_both_sets(tmp_path):
+    pairs = tmp_path / "pairs.jsonl"
+    write_pairs(pairs, [("Held out in v2?", "x", "direct"), ("Kept question?", "y", "direct")])
+    a, b = tmp_path / "eval", tmp_path / "eval_v2"
+    for d in (a, b):
+        d.mkdir()
+    (a / "t.json").write_text(json.dumps({"answerable": [], "unanswerable": []}))
+    (b / "t.json").write_text(
+        json.dumps(
+            {
+                "answerable": [{"question": "Held out in v2?", "answer": "x", "docs": []}],
+                "unanswerable": [],
+            }
+        )
+    )
+    out = tmp_path / "train.jsonl"
+    report = build_training_set(pairs, out, [a, b])
+    assert report["rows"] == 1 and report["eval_excluded"] == 1
+    verify_manifest(out, [a, b])
+    (b / "t.json").write_text(json.dumps({"answerable": [], "unanswerable": []}))
+    with pytest.raises(ValueError, match="eval"):
+        verify_manifest(out, [a, b])  # changing EITHER eval set invalidates the file

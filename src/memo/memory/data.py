@@ -51,13 +51,21 @@ import hashlib  # noqa: E402
 from memo.eval.metrics import normalize_text  # noqa: E402
 
 
-def load_eval_questions(eval_dir: Path) -> list[str]:
-    """Every held-out question: answerable and unanswerable, across all eval files."""
+def default_eval_dirs(root: Path = Path("data/freshcorpus")) -> list[Path]:
+    """Every eval directory that exists: v1 and, once drafted, v2. Training sets must exclude all."""
+    return [p for p in (Path(root) / "eval", Path(root) / "eval_v2") if p.is_dir()]
+
+
+def load_eval_questions(eval_dir: Path | list[Path]) -> list[str]:
+    """Every held-out question (answerable and unanswerable) across all eval files of one or
+    several eval directories."""
+    dirs = eval_dir if isinstance(eval_dir, list) else [eval_dir]
     questions: list[str] = []
-    for path in sorted(Path(eval_dir).glob("*.json")):
-        data = json.loads(path.read_text())
-        questions += [q["question"] for q in data.get("answerable", [])]
-        questions += [q["question"] for q in data.get("unanswerable", [])]
+    for directory in dirs:
+        for path in sorted(Path(directory).glob("*.json")):
+            data = json.loads(path.read_text())
+            questions += [q["question"] for q in data.get("answerable", [])]
+            questions += [q["question"] for q in data.get("unanswerable", [])]
     return questions
 
 
@@ -77,7 +85,9 @@ def _jaccard(a: set[str], b: set[str]) -> float:
 NEAR_DUPLICATE = 0.8  # token-overlap at or above this counts as the same question
 
 
-def build_training_set(pairs_path: Path | list[Path], out_path: Path, eval_dir: Path) -> dict:
+def build_training_set(
+    pairs_path: Path | list[Path], out_path: Path, eval_dir: Path | list[Path]
+) -> dict:
     """Dedupe, exclude every held-out question, quarantine unattributed allegations,
     and write a manifest binding the file to the eval set it was filtered against."""
     from memo.synth.audit import find_unattributed
@@ -141,7 +151,7 @@ def build_training_set(pairs_path: Path | list[Path], out_path: Path, eval_dir: 
     return report
 
 
-def verify_manifest(train_path: Path, eval_dir: Path) -> dict:
+def verify_manifest(train_path: Path, eval_dir: Path | list[Path]) -> dict:
     """Refuse to train on a file that was not filtered against the *current* eval set."""
     mp = _manifest_path(train_path)
     if not mp.exists():

@@ -185,7 +185,7 @@ def main(
 ):
     from memo.config import TRAIN_CAP
     from memo.ledger import Ledger
-    from memo.memory.data import verify_manifest
+    from memo.memory.data import default_eval_dirs, verify_manifest
 
     ledger = Ledger("runs/ledger.jsonl")
     worst_case = MAX_HOURS * GPU_USD_PER_HOUR
@@ -193,7 +193,7 @@ def main(
     train_file = train_file or "runs/train/freshcorpus.jsonl"
     # refuses any file not built by scripts/build_train.py against the current eval set,
     # smoke runs included: a smoke test must exercise the real, filtered data path
-    manifest = verify_manifest(Path(train_file), Path("data/freshcorpus/eval"))
+    manifest = verify_manifest(Path(train_file), default_eval_dirs())
     print(f"manifest ok: {manifest['rows']} rows, {manifest['quarantined']} quarantined")
     if smoke:
         run_name = run_name or "smoke"

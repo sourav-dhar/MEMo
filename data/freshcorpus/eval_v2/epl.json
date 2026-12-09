@@ -1,0 +1,185 @@
+{
+  "answerable": [
+    {
+      "question": "Which club did Tottenham Hotspur lose 2-1 to at Stamford Bridge on 19 May 2026?",
+      "answer": "Chelsea",
+      "context": "Tottenham, managed by Roberto De Zerbi, instead lost 2-1 at Stamford Bridge on Tuesday 19 May.",
+      "hops": 1,
+      "docs": [
+        "spurs-west-ham-relegation-final-day-2026"
+      ]
+    },
+    {
+      "question": "Which club's goalless draw at Crystal Palace on 20 April 2026 made Wolverhampton Wanderers' Premier League relegation mathematically certain?",
+      "answer": "West Ham United",
+      "context": "Premierleague.com said that West Ham United's goalless draw at Crystal Palace's Selhurst Park on 20 April 2026 made it mathematically impossible for Wolves to finish higher than 18th.",
+      "hops": 1,
+      "docs": [
+        "burnley-wolves-relegated-2025-26"
+      ]
+    },
+    {
+      "question": "Which team beat Burnley 1-0 at Turf Moor on 22 April 2026, sealing Burnley's Premier League relegation?",
+      "answer": "Manchester City",
+      "context": "Burnley's relegation followed on 22 April 2026, after a narrow 1-0 home defeat to Manchester City at Turf Moor.",
+      "hops": 1,
+      "docs": [
+        "burnley-wolves-relegated-2025-26"
+      ]
+    },
+    {
+      "question": "Which Arsenal player scored the only goal in the 1-0 win over Newcastle United at the Emirates Stadium reported on 25 April 2026?",
+      "answer": "Eberechi Eze",
+      "context": "USA TODAY Sports said Arsenal had taken back first place by beating Newcastle United 1-0 at the Emirates Stadium, thanks to a goal from Eberechi Eze.",
+      "hops": 1,
+      "docs": [
+        "arsenal-2025-26-premier-league-champions"
+      ]
+    },
+    {
+      "question": "Which club did Manchester City draw 1-1 with in the Premier League weekend reported by Sports Illustrated on 6 December 2026?",
+      "answer": "Brentford",
+      "context": "Sports Illustrated reported on 6 December 2026 that both Arsenal and Manchester City dropped points that weekend, each drawing 1-1 (City against Brentford, Arsenal against Tottenham Hotspur in the north London derby).",
+      "hops": 1,
+      "docs": [
+        "epl-2026-27-table-early-december"
+      ]
+    },
+    {
+      "question": "Which Arsenal player headed in the equaliser to make it 1-1 against Manchester City at the Emirates Stadium on 29 November 2026?",
+      "answer": "Kai Havertz",
+      "context": "Kai Havertz headed Arsenal level six minutes later.",
+      "hops": 1,
+      "docs": [
+        "arsenal-man-city-2-2-emirates-november-2026"
+      ]
+    },
+    {
+      "question": "Which player scored twice for Newcastle United in their 2-1 win at Manchester United in December 2026?",
+      "answer": "Harvey Barnes",
+      "context": "United fell to a third straight league defeat under him, losing 2-1 at home to Newcastle United, with Harvey Barnes scoring twice and Luke Shaw replying.",
+      "hops": 1,
+      "docs": [
+        "man-united-pochettino-winless-run-2026"
+      ]
+    },
+    {
+      "question": "Which referee sent off Chelsea's Cole Palmer during Tottenham Hotspur's 2-0 win at Stamford Bridge on 24 October 2026?",
+      "answer": "Chris Kavanagh",
+      "context": "Palmer was then sent off by referee Chris Kavanagh for a late tackle on former Chelsea midfielder Conor Gallagher, his second booking.",
+      "hops": 1,
+      "docs": [
+        "tottenham-first-stamford-bridge-win-since-2018"
+      ]
+    },
+    {
+      "question": "Which goalkeeper made his first league start for Chelsea against Tottenham Hotspur on 24 October 2026, replacing the injured Emiliano Martinez?",
+      "answer": "Mike Penders",
+      "context": "Chelsea goalkeeper Mike Penders, making his first league start in place of the injured Emiliano Martinez, punched the ball into his own net.",
+      "hops": 1,
+      "docs": [
+        "tottenham-first-stamford-bridge-win-since-2018"
+      ]
+    },
+    {
+      "question": "Which Manchester City player scored twice in City's 2-0 Champions League win at Porto on Matchday 1 of the 2026/27 league phase?",
+      "answer": "Erling Haaland",
+      "context": "Manchester City won 2-0 at Porto through an Erling Haaland brace.",
+      "hops": 1,
+      "docs": [
+        "champions-league-2026-27-league-phase-english-clubs"
+      ]
+    },
+    {
+      "question": "Which team did Manchester United beat 4-0 on 10 September 2026 in the Champions League league phase?",
+      "answer": "Sabah",
+      "context": "On 10 September, Manchester United beat debutants Sabah 4-0 under Michael Carrick.",
+      "hops": 1,
+      "docs": [
+        "champions-league-2026-27-league-phase-english-clubs"
+      ]
+    },
+    {
+      "question": "Which team drew 1-1 on 6 December 2026 with the club that hosted Everton on the final day of the 2025/26 season?",
+      "answer": "Arsenal",
+      "context": "Document A says Spurs were to host Everton on the final day of the 2025/26 relegation battle; Document B says Arsenal drew 1-1 with Tottenham Hotspur the weekend after 29 November 2026.",
+      "hops": 2,
+      "docs": [
+        "spurs-west-ham-relegation-final-day-2026",
+        "arsenal-man-city-2-2-emirates-november-2026"
+      ]
+    },
+    {
+      "question": "Which club secured promotion to the Premier League alongside the team that Tottenham Hotspur beat at home on the Monday before their 24 October 2026 win at Chelsea, to be joined by the playoff winner?",
+      "answer": "Ipswich Town",
+      "context": "Document A says Coventry City secured promotion from the Championship in 2025/26; Document B says Spurs got off the mark in the league the previous Monday at home to Coventry City.",
+      "hops": 2,
+      "docs": [
+        "burnley-wolves-relegated-2025-26",
+        "tottenham-first-stamford-bridge-win-since-2018"
+      ]
+    },
+    {
+      "question": "Which team did the English club sitting top of the Premier League on 31 points after 14 matchweeks of 2026/27 beat 1-0 to kick off its Champions League league phase?",
+      "answer": "Napoli",
+      "context": "VAVEL's 6 December 2026 table had Arsenal first on 31 points, and UEFA's Matchday 1 round-up shows Arsenal winning 1-0 at Napoli through Martin Odegaard's 75th-minute goal.",
+      "hops": 2,
+      "docs": [
+        "epl-2026-27-table-early-december",
+        "champions-league-2026-27-league-phase-english-clubs"
+      ]
+    },
+    {
+      "question": "If West Ham United beat Leeds United on the final day of the 2025/26 season, would their points total exceed the Premier League record for most points by a relegated club in a 38-match season?",
+      "answer": "No, their total of 39 points would be below the record of 42.",
+      "context": "Document A says West Ham were on 36 points with one match left (a win would give 39); Document B says West Ham's own 42 points in 2002/03 is the record for a relegated side in a 38-match season.",
+      "hops": 2,
+      "docs": [
+        "spurs-west-ham-relegation-final-day-2026",
+        "relegation-points-history-premier-league"
+      ]
+    },
+    {
+      "question": "Which team, managed by Xabi Alonso, suffered a home defeat to the club that Arsenal later drew 1-1 with on 6 December 2026?",
+      "answer": "Chelsea",
+      "context": "Document A says Arsenal drew 1-1 with Tottenham Hotspur in the following weekend's fixtures (reported 6 December 2026), while Document B says Tottenham beat Chelsea 2-0 at Stamford Bridge, handing Alonso's Chelsea its first home defeat in charge.",
+      "hops": 2,
+      "docs": [
+        "arsenal-man-city-2-2-emirates-november-2026",
+        "tottenham-first-stamford-bridge-win-since-2018"
+      ]
+    },
+    {
+      "question": "By how many points did Manchester United's tally on 6 December 2026 (19th place in the table) fall short of the number of points that, per premierleague.com, have on average been enough to stay up in the Premier League since 1995/96?",
+      "answer": "25 points",
+      "context": "Document B has VAVEL's 6 December 2026 table showing Manchester United 19th on 11 points, while Document A says an average of 36 points has been enough to stay up; 36 minus 11 is 25.",
+      "hops": 2,
+      "docs": [
+        "relegation-points-history-premier-league",
+        "man-united-pochettino-winless-run-2026"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "What was the final score of Tottenham Hotspur's last-day home match against Everton?",
+      "why_unanswerable": "The documents explicitly say they do not report the final-day result."
+    },
+    {
+      "question": "How many goals did Arsenal score in the Premier League 2025/26 season in total?",
+      "why_unanswerable": "Only points totals are given; no goals tally for the season appears."
+    },
+    {
+      "question": "What was the final score of Arsenal's last match of 2025/26 at Crystal Palace?",
+      "why_unanswerable": "The match is mentioned only as Arsenal's final fixture, with no result given."
+    },
+    {
+      "question": "What was the result of Arsenal's Champions League semifinal against Atletico Madrid in 2026?",
+      "why_unanswerable": "The semifinal is mentioned only as an upcoming fixture; no result or aggregate score is given."
+    },
+    {
+      "question": "Who scored Tottenham's goal in the 1-1 north London derby against Arsenal on 6 December 2026 weekend?",
+      "why_unanswerable": "The derby is reported only as a 1-1 draw, with no scorers named."
+    }
+  ]
+}
