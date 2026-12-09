@@ -1,0 +1,23 @@
+{"id": "ai:ans:9b633498", "answer": "Eight flagship frontier models.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.5806341171264648, "transcript": "", "context_chars": 2448}
+{"id": "ai:ans:317b4e54", "answer": "$0.20 per million tokens", "exec_calls": 1, "mem_calls": 0, "seconds": 0.5148410797119141, "transcript": "", "context_chars": 2108}
+{"id": "ai:ans:d120beff", "answer": "According to Google, Gemini 4 Neon received a score of 56.3% on Zapier's AutomationBench.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.8516311645507812, "transcript": "", "context_chars": 2037}
+{"id": "ai:ans:fa5eb1be", "answer": "$15 per million output tokens.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.5044968128204346, "transcript": "", "context_chars": 2037}
+{"id": "ai:ans:66c60765", "answer": "Michael Gerstenhaber, VP of Product Management for Gemini.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.4751551151275635, "transcript": "", "context_chars": 1959}
+{"id": "ai:ans:3e1a7950", "answer": "Based on the context, Google said Gemini 4 Argon leads Harvey's Legal Agent Benchmark for legal research and drafting.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.8345699310302734, "transcript": "", "context_chars": 1959}
+{"id": "ai:ans:35e9be98", "answer": "At launch, OpenAI said dots are powered by GPT-6 Astra.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.7904701232910156, "transcript": "", "context_chars": 1937}
+{"id": "ai:ans:6273b5f4", "answer": "Business Hub", "exec_calls": 1, "mem_calls": 0, "seconds": 0.7738146781921387, "transcript": "", "context_chars": 1930}
+{"id": "ai:ans:4c61ef2e", "answer": "Based on the provided context, 1.2 billion people use ChatGPT each week.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.6010558605194092, "transcript": "", "context_chars": 1930}
+{"id": "ai:ans:0470f619", "answer": "AWS AI Factories", "exec_calls": 1, "mem_calls": 0, "seconds": 0.6278939247131348, "transcript": "", "context_chars": 2179}
+{"id": "ai:ans:ed9d2f60", "answer": "Based on the provided context, the companies urged organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography standards.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.8429231643676758, "transcript": "", "context_chars": 1616}
+{"id": "ai:ans:ed42809e", "answer": "Based on the context, OpenAI and Anthropic said they would move their systems to the first half of 2027, with critical systems finishing earlier.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.5503988265991211, "transcript": "", "context_chars": 2084}
+{"id": "ai:ans:0f25c084", "answer": "A 1M-token context.", "exec_calls": 1, "mem_calls": 0, "seconds": 1.0063002109527588, "transcript": "", "context_chars": 1884}
+{"id": "ai:ans:137c0c67", "answer": "Apache 2.0 license", "exec_calls": 1, "mem_calls": 0, "seconds": 0.5174689292907715, "transcript": "", "context_chars": 1905}
+{"id": "ai:ans:0f1c0e8e", "answer": "The Gemma 4 E4B model has 4.5B effective parameters (8B with embeddings).", "exec_calls": 1, "mem_calls": 0, "seconds": 0.6251411437988281, "transcript": "", "context_chars": 1905}
+{"id": "ai:ans:712e1412", "answer": "Yang Zhilin", "exec_calls": 1, "mem_calls": 0, "seconds": 0.8084688186645508, "transcript": "", "context_chars": 2121}
+{"id": "ai:ans:506e6aba", "answer": "$31.5 billion", "exec_calls": 1, "mem_calls": 0, "seconds": 0.5316839218139648, "transcript": "", "context_chars": 2121}
+{"id": "ai:ans:7c5029dc", "answer": "Kyber Galaxy", "exec_calls": 1, "mem_calls": 0, "seconds": 0.6374819278717041, "transcript": "", "context_chars": 1788}
+{"id": "ai:ans:6c9fe08b", "answer": "Pam Bondi", "exec_calls": 1, "mem_calls": 0, "seconds": 0.8899111747741699, "transcript": "", "context_chars": 2226}
+{"id": "ai:ans:d2018dd9", "answer": "12 policy planks.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.5008809566497803, "transcript": "", "context_chars": 2226}
+{"id": "ai:ans:c7e37cf3", "answer": "71 days", "exec_calls": 1, "mem_calls": 0, "seconds": 0.8882238864898682, "transcript": "", "context_chars": 4289}
+{"id": "ai:ans:547f45fd", "answer": "Based on the context, OpenAI and Anthropic are bringing forward the migration of their own systems to the first half of 2027.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.6459598541259766, "transcript": "", "context_chars": 2084}
+{"id": "ai:ans:c703496b", "answer": "The Kimi K3 model has 2.8 trillion total parameters (and about 104 billion activated per token), while Alibaba's Qwen4-Max has a 2.4-trillion-parameter backbone. By total parameters, Kimi K3 exceeds Qwen4-Max by 0.4 trillion parameters.", "exec_calls": 1, "mem_calls": 0, "seconds": 0.9279019832611084, "transcript": "", "context_chars": 4007}
